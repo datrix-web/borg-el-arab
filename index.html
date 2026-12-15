@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برج العرب · تذاكر المباريات</title>
+<meta name="description" content="اختر قسمك في استاد برج العرب، شوف منظر مقعدك قبل ما تدفع، واحجز تذكرتك.">
+<style>
+@font-face{font-family:'Cairo';src:url('cairo-400.woff2') format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Cairo';src:url('cairo-600.woff2') format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:'Cairo';src:url('cairo-800.woff2') format('woff2');font-weight:800;font-display:block}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05070d;color:#e8eef7;font-family:'Cairo',system-ui,'Noto Sans Arabic',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;
+    padding:clamp(14px,2.2vmin,26px);z-index:5}
+#ui>*{pointer-events:auto}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:clamp(34px,4.4vmin,46px);height:clamp(34px,4.4vmin,46px);border-radius:13px;
+  background:linear-gradient(160deg,#123a5c,#0a1b2c);border:1px solid #1e4d6b;
+  display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,180,255,.18)}
+.mark svg{width:66%;height:66%}
+.brand h1{font-size:clamp(17px,2.6vmin,26px);font-weight:800;letter-spacing:-.2px;line-height:1.1}
+.brand p{font-size:clamp(10px,1.35vmin,13px);color:#8ea6bf;font-weight:600;margin-top:2px}
+.match{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:right;
+  background:rgba(10,20,32,.62);border:1px solid rgba(120,190,255,.16);border-radius:14px;
+  padding:8px 12px;backdrop-filter:blur(14px)}
+.match .pill{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.3px;color:#0a1a12;
+  background:linear-gradient(180deg,#5ff0b6,#25c98a);border-radius:999px;padding:2px 9px}
+.match .m{display:flex;align-items:center;gap:7px;font-size:clamp(12px,1.75vmin,16px);font-weight:800}
+.match .m span{color:#5d7d99;font-weight:600}
+.match small{font-size:clamp(9px,1.2vmin,12px);color:#8ea6bf;font-weight:600}
+
+/* ---------- bottom ---------- */
+.bottom{display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{font-family:inherit;font-size:clamp(11px,1.5vmin,14px);font-weight:700;color:#cfe1f2;
+  background:rgba(9,18,29,.7);border:1px solid rgba(120,190,255,.18);border-radius:999px;
+  padding:8px 14px;cursor:pointer;transition:.18s;backdrop-filter:blur(10px);white-space:nowrap}
+.chip:hover{border-color:rgba(120,220,255,.5);color:#fff}
+.chip.on{background:linear-gradient(180deg,rgba(0,190,255,.22),rgba(0,140,220,.12));border-color:#3fd2ff;color:#fff;
+  box-shadow:0 0 0 1px rgba(63,210,255,.25),0 8px 26px rgba(0,170,255,.2)}
+.hint{text-align:center;font-size:clamp(10px,1.3vmin,12.5px);color:#7c93aa;font-weight:600}
+
+/* ---------- panel ---------- */
+.panel{position:fixed;top:50%;left:clamp(14px,2.2vmin,26px);transform:translateY(-50%) translateX(-16px);
+  width:clamp(240px,30vmin,320px);background:rgba(8,16,26,.82);border:1px solid rgba(120,190,255,.18);
+  border-radius:18px;padding:16px;backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.panel.on{opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0)}
+.panel .tag{font-size:10.5px;font-weight:800;color:#4fd6ff;letter-spacing:.4px}
+.panel h2{font-size:clamp(16px,2.2vmin,21px);font-weight:800;margin:4px 0 2px}
+.panel .sub{font-size:11.5px;color:#8ea6bf;font-weight:600}
+.panel .rows{margin:12px 0 14px;display:grid;gap:7px}
+.panel .row{display:flex;justify-content:space-between;font-size:12px;color:#a9bfd3;font-weight:600;
+  border-bottom:1px dashed rgba(120,190,255,.13);padding-bottom:6px}
+.panel .row b{color:#eaf3ff;font-weight:800}
+.panel .price{display:flex;align-items:baseline;gap:6px;margin-bottom:12px}
+.panel .price b{font-size:clamp(20px,3vmin,28px);font-weight:800;color:#fff}
+.panel .price span{font-size:11.5px;color:#8ea6bf;font-weight:600}
+.panel button{font-family:inherit;width:100%;border:0;border-radius:12px;padding:11px;font-size:13.5px;font-weight:800;
+  color:#04121c;background:linear-gradient(180deg,#6fe6ff,#22b6e8);cursor:pointer;transition:.18s}
+.panel button:hover{filter:brightness(1.08)}
+.panel .ghost{background:transparent;border:1px solid rgba(120,190,255,.25);color:#cfe1f2;margin-top:8px}
+.panel .ghost:hover{border-color:rgba(120,220,255,.55)}
+
+/* ---------- facts ---------- */
+.facts-btn{position:fixed;right:clamp(14px,2.2vmin,26px);bottom:clamp(14px,2.2vmin,26px);
+  font-family:inherit;font-size:12px;font-weight:700;color:#cfe1f2;background:rgba(9,18,29,.7);
+  border:1px solid rgba(120,190,255,.18);border-radius:999px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(10px)}
+.sheet{position:fixed;inset:auto 0 0 0;max-height:70%;overflow:auto;background:rgba(6,12,20,.94);
+  border-top:1px solid rgba(120,190,255,.18);backdrop-filter:blur(20px);transform:translateY(101%);
+  transition:transform .38s cubic-bezier(.4,0,.2,1);padding:22px clamp(18px,4vw,44px) 30px;z-index:9}
+.sheet.on{transform:translateY(0)}
+.sheet h3{font-size:15px;font-weight:800;margin-bottom:12px;color:#fff}
+.sheet .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sheet .f{background:rgba(12,22,34,.8);border:1px solid rgba(120,190,255,.13);border-radius:12px;padding:10px 12px}
+.sheet .f b{display:block;font-size:15px;font-weight:800;color:#6fe6ff}
+.sheet .f span{font-size:11px;color:#93a9bd;font-weight:600;line-height:1.5}
+.sheet .close{position:absolute;top:14px;left:22px;font-family:inherit;background:transparent;border:0;color:#8ea6bf;
+  font-size:20px;cursor:pointer}
+
+/* ---------- reel ---------- */
+body.reel{background:#04060a}
+body.reel #ui{position:absolute;width:1280px;height:800px;left:0;top:0;right:auto;bottom:auto;transform-origin:0 0;
+  padding:26px 30px;pointer-events:none}
+body.reel .hint,body.reel .facts-btn{display:none}
+body.reel .panel{position:absolute;top:auto;bottom:76px;left:30px;transform:none;width:330px;opacity:0}
+body.reel .panel.on{transform:none}
+#stage{position:fixed;inset:0;display:none}
+body.reel #stage{display:block}
+body.reel canvas#gl{position:absolute;inset:0;width:1440px;height:2560px}
+.caption{position:absolute;top:250px;left:0;right:0;text-align:center;font-size:52px;font-weight:800;
+  color:#fff;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.55);z-index:20}
+.caption span{margin-inline-start:10px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="ui">
+  <header class="top">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="26" rx="19" ry="13" stroke="#6fe6ff" stroke-width="2.4"/><path d="M8 30c6-3 26-3 32 0" stroke="#6fe6ff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><path d="M14 21h20" stroke="#9df3ff" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h1>برج العرب</h1>
+        <p>ستاد الجيش المصري · الإسكندرية</p>
+      </div>
+    </div>
+    <div class="match">
+      <span class="pill">التذاكر متاحة</span>
+      <div class="m"><b>سموحة</b><span>×</span><b>الأهلي</b></div>
+      <small>الجمعة 8 يناير · 8:00 م</small>
+    </div>
+  </header>
+
+  <div class="bottom">
+    <div class="chips" id="chips"></div>
+    <div class="hint" id="hint">اسحب لتدوير الاستاد · اضغط على قسم تشوف منظر مقعدك</div>
+  </div>
+</div>
+
+<aside class="panel" id="panel">
+  <div class="tag" id="pTag">المقصورة الرئيسية</div>
+  <h2 id="pTitle">بلوك A · صف 12</h2>
+  <div class="sub" id="pSub">تحت المظلة · على خط التماس</div>
+  <div class="rows" id="pRows"></div>
+  <div class="price"><b id="pPrice">450</b><span>جنيه / مقعد</span></div>
+  <button id="pGo">شوف منظر المقعد</button>
+  <button class="ghost" id="pBack">رجوع للاستاد</button>
+</aside>
+
+<button class="facts-btn" id="factsBtn">معلومات الاستاد</button>
+<div class="sheet" id="sheet">
+  <button class="close" id="sheetClose">×</button>
+  <h3>استاد برج العرب · الأرقام الرسمية</h3>
+  <div class="grid">
+    <div class="f"><b>86,000</b><span>مقعد · أكبر ملعب في مصر بعد ستاد مصر، وتالت أكبر ملعب في إفريقيا</span></div>
+    <div class="f"><b>105 × 70 م</b><span>أبعاد الملعب · مضمار ألعاب قوى 8 حارات حواليه</span></div>
+    <div class="f"><b>200 × 62 م</b><span>المظلة المعدنية فوق المقصورة والدرجة الأولى · أكبر مظلة في الشرق الأوسط</span></div>
+    <div class="f"><b>35%</b><span>من المدرجات تحت المظلة · 18 عمود خرساني بارتفاع 32 م</span></div>
+    <div class="f"><b>17 بوابة</b><span>و136 ماكينة إلكترونية تدخّل 800 متفرج في الدقيقة</span></div>
+    <div class="f"><b>145 فدان</b><span>مساحة الأرض · سور بطول 3.5 كم وطرق داخلية 6 كم</span></div>
+    <div class="f"><b>5,000 سيارة</b><span>و200 أتوبيس · مهبط طائرات هليكوبتر</span></div>
+    <div class="f"><b>8 مصاعد</b><span>لكبار الزوار والإعلاميين وذوي الاحتياجات</span></div>
+    <div class="f"><b>2,000 مقعد</b><span>لكل ملعب من ملعبي التدريب · فندق 200 سرير</span></div>
+    <div class="f"><b>طريق مصر–إسكندرية الصحراوي</b><span>الكيلو 31 · 10 كم من مطار برج العرب</span></div>
+  </div>
+</div>
+
+<div id="stage">
+  <div class="caption" id="caption">مستقبل التذاكر <span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iI0VBNTk2RSIgZD0iTTI2Ljc1MSA4LjAwN2MxLjM2NCAxLjM2NSAzLjM2NCAxLjcwOCA1LjA0NiAxLjAzMmwzLjYxMyAzLjYxMWMuNzM3Ljc0LjczOCAxLjkzOC0uMDA0IDIuNjhMMTUuMzE5IDM1LjQwNWMtLjc0My43MzktMS45NC43MzctMi42ODEgMGwtMy42MDYtMy42MTJjLjY3Mi0xLjY4NC4zMy0zLjY4Mi0xLjAzMi01LjA0Ny0xLjM2Ny0xLjM2NS0zLjM2NC0xLjcwNy01LjA0Ny0xLjAzMmwtMi4zNTktMi4zNmMtLjc0LS43MzctLjc0Mi0xLjkzOCAwLTIuNjhMMjAuNjc4LjU5NmMuNzM5LS43NCAxLjkzNi0uNzQxIDIuNjc5LjAwMmwyLjM2MSAyLjM2MWMtLjY3NyAxLjY4My0uMzMxIDMuNjgxIDEuMDMzIDUuMDQ4eiIvPjxwYXRoIGZpbGw9IiNCRTE5MzEiIGQ9Ik01LjQyIDE4LjUyN2wtMi4xNDkgMi4xNDhjLS43MzkuNzM5LS43NDEgMS45MzktLjAwMyAyLjY4bC41NDIuNTQxYzEuODk2LS41MDUgMy45OTktLjAxOCA1LjQ4MiAxLjQ2OCAxLjQ4OCAxLjQ4NiAxLjk3MSAzLjU4OSAxLjQ2NyA1LjQ4MWwxLjg3OCAxLjg4M2MuNzQxLjczOSAxLjk0MS43MzkgMi42ODItLjAwMmwyLjE4OS0yLjE4N0w1LjQyIDE4LjUyN3ptMTMuNTIxIDEwLjU4bDEwLjE1OC0xMC4xNTJMMTcuMDA4IDYuOTQzIDYuODU0IDE3LjA5NWwxMi4wODcgMTIuMDEyem0xLjk5LTEzLjk5M2MyLjI0NSAyLjIyOCAyLjc0NSA1LjM1NiAxLjEyMSA2Ljk4OS0xLjYyNyAxLjYzNS00Ljc2MiAxLjE1MS03LjAwMS0xLjA3NS0yLjIzOS0yLjIyOC0yLjczOC01LjM1OC0xLjExNC02Ljk5MSAxLjYyNS0xLjYzIDQuNzU1LTEuMTUgNi45OTQgMS4wNzd6bTExLjgtMi40NjRsLTEuODgxLTEuODgxYy0xLjg5NS41MDMtMy45OTguMDIxLTUuNDgzLTEuNDY4LTEuNDg4LTEuNDg0LTEuOTc2LTMuNTkxLTEuNDctNS40ODRsLS41NDEtLjU0NmMtLjc0LS43MzUtMS45NC0uNzM1LTIuNjc4LjAwM0wxOC40NDIgNS41MWwxMi4wOTIgMTIuMDExIDIuMTk2LTIuMTk1Yy43NC0uNzM3Ljc0LTEuOTM2LjAwMS0yLjY3NnoiLz48L3N2Zz4=" width="46" height="46" alt=""><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PGNpcmNsZSBmaWxsPSIjRjVGOEZBIiBjeD0iMTgiIGN5PSIxOCIgcj0iMTgiLz48cGF0aCBkPSJNMTggMTFjLS41NTIgMC0xLS40NDgtMS0xVjNjMC0uNTUyLjQ0OC0xIDEtMXMxIC40NDggMSAxdjdjMCAuNTUyLS40NDggMS0xIDF6bS02LjU4MyA0LjVjLS4xIDAtLjIwMi0uMDE1LS4zMDItLjA0N2wtOC4wNDEtMi41NDJjLS41MjctLjE2Ny0uODE5LS43MjgtLjY1Mi0xLjI1NS4xNjYtLjUyNy43My0uODE4IDEuMjU1LS42NTJsOC4wNDIgMi41NDJjLjUyNy4xNjcuODE5LjcyOS42NTIgMS4yNTUtLjEzNi40MjYtLjUzLjY5OS0uOTU0LjY5OXptMTMuNjI1LS4yOTFjLS40MzQgMC0uODMzLS4yODUtLjk2LS43MjItLjE1NC0uNTMxLjE1MS0xLjA4NS42ODItMS4yMzlsNi43NS0xLjk1OGMuNTMxLS4xNTMgMS4wODUuMTUzIDEuMjM4LjY4Mi4xNTQuNTMxLS4xNTEgMS4wODUtLjY4MiAxLjIzOWwtNi43NSAxLjk1OGMtLjA5Mi4wMjctLjE4Ni4wNC0uMjc4LjA0em0yLjAwMSAxNC45NThjLS4zMDYgMC0uNjA2LS4xNC0uODAzLS40MDNsLTUuNDU5LTcuMzMzYy0uMzMtLjQ0Mi0uMjM4LTEuMDY5LjIwNS0xLjM5OS40NDItLjMzMSAxLjA2OS0uMjM4IDEuMzk5LjIwNWw1LjQ1OSA3LjMzM2MuMzMuNDQyLjIzOCAxLjA2OS0uMjA1IDEuMzk5LS4xNzkuMTM0LS4zODkuMTk4LS41OTYuMTk4em0tMTguMjk0LS4wODNjLS4xOTcgMC0uMzk1LS4wNTgtLjU3LS4xNzktLjQ1NC0uMzE2LS41NjUtLjkzOC0uMjUtMS4zOTJsNS4xMjUtNy4zNzVjLjMxNS0uNDU0LjkzOC0uNTY2IDEuMzkyLS4yNTEuNDU0LjMxNS41NjUuOTM5LjI1IDEuMzkybC01LjEyNSA3LjM3NWMtLjE5NC4yODEtLjUwNi40My0uODIyLjQzek0zLjUgMjcuMDYyYy0uNDQgMC0uODQ0LS4yOTMtLjk2NS0uNzM4TC4zNDcgMTguMjYyYy0uMTQ1LS41MzMuMTctMS4wODIuNzA0LTEuMjI3LjUzNS0uMTQxIDEuMDgzLjE3MSAxLjIyNy43MDRsMi4xODggOC4wNjJjLjE0NS41MzMtLjE3IDEuMDgyLS43MDQgMS4yMjYtLjA4OC4wMjUtLjE3Ni4wMzUtLjI2Mi4wMzV6TTIyIDM0aC05Yy0uNTUyIDAtMS0uNDQ3LTEtMXMuNDQ4LTEgMS0xaDljLjU1MyAwIDEgLjQ0NyAxIDFzLS40NDcgMS0xIDF6bTEwLjEyNi02Ljg3NWMtLjA3OSAwLS4xNi0uMDA5LS4yNC0uMDI5LS41MzYtLjEzMi0uODY0LS42NzQtLjczMS0xLjIxbDIuMTI1LTguNjI1Yy4xMzMtLjUzNi42NzktLjg2MiAxLjIxLS43MzIuNTM2LjEzMi44NjQuNjc0LjczMSAxLjIxMWwtMi4xMjUgOC42MjVjLS4xMTMuNDU1LS41MjEuNzYtLjk3Ljc2ek0zMC4zMTIgNy42ODhjLS4xNyAwLS4zNDItLjA0My0uNS0uMTM0TDIyLjI1IDMuMTc5Yy0uNDc4LS4yNzctLjY0Mi0uODg4LS4zNjQtMS4zNjcuMjc1LS40NzguODg2LS42NDMgMS4zNjYtLjM2NWw3LjU2MiA0LjM3NWMuNDc4LjI3Ny42NDIuODg4LjM2NCAxLjM2Ny0uMTg1LjMyLS41MjEuNDk5LS44NjYuNDk5em0tMjQuODExIDBjLS4zMTIgMC0uNjE4LS4xNDUtLjgxMy0uNDE3LS4zMjItLjQ1LS4yMi0xLjA3NC4yMjktMS4zOTZsNi4xODgtNC40MzhjLjQ0OS0uMzIyIDEuMDc0LS4yMTkgMS4zOTYuMjI5LjMyMi40NDkuMjE5IDEuMDc0LS4yMjkgMS4zOTZMNi4wODMgNy41Yy0uMTc3LjEyNi0uMzguMTg4LS41ODIuMTg4eiIgZmlsbD0iI0NDRDZERCIvPjxwYXRoIGQ9Ik0yNS40OTMgMTMuNTE2bC03LjIwOC01LjA4M2MtLjM0OC0uMjQ1LS44MTQtLjI0My0xLjE2MS4wMDZsLTcuMTY3IDUuMTY3Yy0uMzQzLjI0OC0uNDk0LjY4NC0uMzc1IDEuMDkxbDIuNSA4LjU4M2MuMTI0LjQyNi41MTUuNzIuOTYuNzJIMjJjLjQzIDAgLjgxLS4yNzQuOTQ4LS42ODFsMi45MTctOC42NjdjLjE0MS0uNDE5LS4wMTEtLjg4MS0uMzcyLTEuMTM2ek0xLjI5MiAxOS41NDJjLjA1OCAwIC4xMTctLjAwNS4xNzUtLjAxNi4yOTQtLjA1Mi41NS0uMjMzLjY5Ny0uNDk0bDMuMzc1LTZjLjA1MS0uMDkxLjA4Ny0uMTg4LjEwOC0uMjkxTDYuOTggNi4yYy4wNi0uMjk0LS4wMTYtLjYtLjIwNi0uODMyQzYuNTg0IDUuMTM1IDYuMyA1IDYgNWgtLjQyOEMyLjE0NSA4LjI3NyAwIDEyLjg4NCAwIDE4YzAgLjI2Ni4wMjguNTI1LjA0Ljc4OGwuNjAyLjUxNGMuMTgyLjE1Ni40MTMuMjQuNjUuMjR6bTkuMzI1LTE2LjU0N2MuMTA2LjIxOS4zMTMuMzczLjU1My40MTJsNi4zNzUgMS4wNDJjLjA0LjAwNi4wODEuMDEuMTIxLjAxLjA0IDAgLjA4MS0uMDAzLjEyMi0uMDFsNi4wODQtMWMuMi0uMDMzLjM4LS4xNDYuNDk1LS4zMTQuMTE2LS4xNjguMTU4LS4zNzUuMTE4LS41NzVsLS4yOTItMS40NDNDMjIuMjYuNDA3IDIwLjE4IDAgMTggMGMtMi40MjUgMC00LjczNC40ODYtNi44NDUgMS4zNTZsLS41MjEuOTVjLS4xMTcuMjEzLS4xMjMuNDctLjAxNy42ODl6bTIwLjUxNyAyLjcyNGwtMS41MDQtLjA5NWMtLjIyOC0uMDEzLS40NTUuMDc2LS42MDkuMjQ5LS4xNTIuMTczLS4yMTguNDAyLS4xNzUuNjNsMS4xNjcgNi4xOThjLjAxNy4wODYuMDQ4LjE0OC4wOTMuMjI0IDEuNDkyIDIuNTA0IDMuMTUyIDUuMzAxIDMuMzgxIDUuNzgyLjAyNC4wODQuMDYyLjA3OS4xMTQuMTUxLjE0LjE5NS4zNzIuMTQyLjYxMi4xNDJoLjAwN2MuMTk4IDAgLjMyMy4wOTQgMS43NjgtLjc1My4wMDEtLjA4My4wMTItLjE2NC4wMTItLjI0NyAwLTQuNzUzLTEuODU2LTkuMDY0LTQuODY2LTEyLjI4MXpNMTQuNTQxIDMzLjM3NmMuMDExLS4xOTktLjA1OC0uMzk1LS4xOTEtLjU0NGwtNC41LTVjLS4wNi0uMDY2LS4xMzEtLjEyMi0uMjExLS4xNjMtNS44ODUtMy4wNjktNS45OTQtMy4xMDUtNi4wNjYtMy4xMy0uMDc4LS4wMjUtLjE2MS0uMDM5LS4yNDItLjAzOS0uNTM3IDAtLjY5NS4wNjUtMS4xODUgMi4wMjQgMi4yMzYgNC4xNDkgNi4wNTMgNy4zMTYgMTAuNjQ0IDguNzAzbDEuNS0xLjMzM2MuMTQ5LS4xMzIuMjM5LS4zMTkuMjUxLS41MTh6bTE3LjgzMy04LjU2N2MtLjE4OS0uMDgtLjQwNS0uMDc4LS41OTIuMDA1bC02LjA4MyAyLjY2N2MtLjEwNi4wNDYtLjIuMTE2LS4yNzQuMjA1bC00LjI1IDUuMDgzYy0uMTI5LjE1NC0uMTkuMzUyLS4xNzIuNTUyLjAyLjIuMTE3LjM4NC4yNzIuNTEuNjgzLjU1OSAxLjI2MSAxLjAzIDEuNzY3IDEuNDQgNC40MzctMS4yOTQgOC4xNTQtNC4yNDggMTAuNDU0LTguMTQ2bC0uNzEyLTEuODg5Yy0uMDcyLS4xOTMtLjIyMS0uMzQ3LS40MS0uNDI3eiIgZmlsbD0iIzMxMzczRCIvPjwvc3ZnPg==" width="46" height="46" alt=""></span></div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
