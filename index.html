@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بطولة الأمم ٢٠٣٤ — اختر مقعدك</title>
+<style>
+@font-face{font-family:Cairo;src:url(cairo-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url(cairo-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Cairo;src:url(cairo-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--ink:#f2f7f6;--dim:#a8bfc4;--teal:#2bffc8;--teal-d:#12a98a;--card:rgba(6,12,15,.86)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#04070a;overflow:hidden}
+body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans-serif;color:var(--ink)}
+.stage{position:fixed;inset:0;overflow:hidden}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+       filter:contrast(1.06) saturate(.93) brightness(.90) sepia(.05)}
+.haze{position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(180deg,rgba(6,16,22,.66) 0%,rgba(6,16,22,.30) 13%,rgba(6,16,22,0) 30%)}
+.vig{position:absolute;inset:0;pointer-events:none;
+     background:radial-gradient(120% 90% at 50% 46%,rgba(0,0,0,0) 44%,rgba(0,0,0,.44) 100%)}
+.scrim{position:absolute;inset:0;pointer-events:none;
+       background:linear-gradient(to top,rgba(3,7,9,.94) 0%,rgba(3,7,9,.80) 14%,rgba(3,7,9,.40) 34%,rgba(3,7,9,0) 56%)}
+.grain{position:absolute;inset:-40px;pointer-events:none;opacity:.075;mix-blend-mode:overlay;
+       background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+
+.top{position:absolute;top:14px;right:14px;left:14px;display:flex;align-items:center;justify-content:space-between;z-index:4}
+.pill{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;
+      background:rgba(6,14,17,.80);border:1px solid rgba(43,255,200,.22);
+      font-size:11px;color:#dff3ee;backdrop-filter:blur(6px)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px rgba(43,255,200,.9)}
+.mark{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.4px;color:#eaf7f2}
+.mark i{width:18px;height:18px;border-radius:4px;display:block;
+        background:linear-gradient(135deg,#2bffc8,#0f7d68);box-shadow:0 0 12px rgba(43,255,200,.55)}
+
+.scr{position:absolute;inset:0;z-index:3;display:none;padding:58px 14px 260px}
+.scr.on{display:block}
+.t{margin:0;font-size:19px;line-height:1.3;font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.sub{margin:4px 0 0;font-size:11px;color:#cfe2e2;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.list{margin-top:12px;max-height:calc(100vh - 320px);overflow:auto;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;
+     background:rgba(6,14,17,.72);border:1px solid rgba(140,200,205,.14);backdrop-filter:blur(8px)}
+.row.sel{border-color:rgba(43,255,200,.55);background:rgba(10,32,30,.80)}
+.row .n{font-size:13px;font-weight:600}
+.row .m{font-size:10px;color:var(--dim);margin-top:2px}
+.row .p{font-size:12px;font-weight:700;color:#dff7ef;white-space:nowrap}
+.grid{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.blk{height:56px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+     background:rgba(6,14,17,.74);border:1px solid rgba(140,200,205,.14);font-size:13px;font-weight:600;
+     backdrop-filter:blur(8px)}
+.blk small{font-size:9px;font-weight:400;color:var(--dim);margin-top:2px}
+.blk.sel{border-color:rgba(43,255,200,.6);background:rgba(10,34,31,.85)}
+.blk.out{opacity:.34}
+
+.seathead{position:absolute;top:52%;right:0;left:0;text-align:center;z-index:3}
+.seathead h1{margin:0;font-size:19px;line-height:1.25;font-weight:700;
+             text-shadow:0 1px 10px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6)}
+.pin{width:8px;height:8px;margin:9px auto 0;border-radius:50%;background:var(--teal);
+     box-shadow:0 0 0 4px rgba(43,255,200,.16),0 0 14px rgba(43,255,200,.8)}
+
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;margin-top:9px;
+     background:rgba(6,14,17,.74);border:1px solid rgba(140,200,205,.14);backdrop-filter:blur(8px)}
+.opt.sel{border-color:rgba(43,255,200,.55);background:rgba(10,32,30,.82)}
+.opt h3{margin:0;font-size:13px;font-weight:600}
+.opt p{margin:3px 0 0;font-size:10px;color:var(--dim);line-height:1.6}
+.opt .price{margin-inline-start:auto;font-size:12px;font-weight:700;white-space:nowrap}
+
+.card{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;
+      background:var(--card);border:1px solid rgba(140,200,205,.13);border-radius:14px;
+      padding:9px 11px 9px;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.r{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.m2{font-size:13.5px;font-weight:700}
+.s2{font-size:10.5px;color:var(--dim)}
+.d{margin-top:4px;font-size:10px;color:var(--dim);letter-spacing:.2px}
+.d2{margin-top:1px;font-size:9px;color:var(--dim);letter-spacing:.2px}
+.demo{margin-top:7px;font-size:9.5px;color:#9fd8c8;background:rgba(43,255,200,.08);
+      border:1px solid rgba(43,255,200,.18);border-radius:7px;padding:5px 8px;line-height:1.5}
+.prow{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prow b{font-size:15px;font-weight:800;white-space:nowrap}
+.prow .lbl{font-size:9.5px;font-weight:600;color:var(--dim);margin-inline-end:4px}
+.go{flex:0 0 60%;margin:0;height:32px;border:0;border-radius:9px;
+    background:linear-gradient(180deg,#31f0c0,#12a98a);color:#04231d;
+    font-size:12.5px;font-weight:800;font-family:inherit;
+    box-shadow:0 4px 14px rgba(20,200,165,.28)}
+.go:disabled{background:rgba(120,150,150,.18);color:rgba(220,240,240,.45);box-shadow:none}
+.back{position:absolute;top:14px;right:14px;z-index:6;display:none;width:26px;height:26px;border-radius:50%;
+      background:rgba(6,14,17,.8);border:1px solid rgba(140,200,205,.2);color:#dff3ee;font-size:14px;line-height:24px;
+      text-align:center;font-family:inherit}
+.back.on{display:block}
+.credit{position:absolute;bottom:2px;left:0;right:0;text-align:center;z-index:6;font-size:9px;letter-spacing:.2px;color:rgba(205,222,222,.42)}
+.tick{width:44px;height:44px;border-radius:50%;margin:6px auto 0;background:rgba(43,255,200,.14);
+      border:1px solid rgba(43,255,200,.45);color:var(--teal);font-size:22px;line-height:42px;text-align:center}
+</style>
+</head>
+<body>
+<div class="stage">
+  <img class="photo" src="photo.jpg" alt="">
+  <div class="haze"></div><div class="vig"></div><div class="scrim"></div><div class="grain"></div>
+
+  <header class="top">
+    <div class="mark"><i></i>K34</div>
+    <div class="pill"><span class="dot"></span><span id="crumb">بطولة الأمم ٢٠٣٤ · اختر مدرجك</span></div>
+  </header>
+  <div class="back" id="back">‹</div>
+
+  <section class="scr on" id="s-stands">
+    <h1 class="t">اختر المدرج</h1>
+    <p class="sub">نصف النهائي · ١٢ يوليو · كامب نو</p>
+    <div class="list" id="stands"></div>
+  </section>
+
+  <section class="scr" id="s-blocks">
+    <h1 class="t" id="blockTitle">البلوكات</h1>
+    <p class="sub">اختر البلوك اللي تحب تقعد فيه</p>
+    <div class="grid" id="blocks"></div>
+  </section>
+
+  <section class="scr" id="s-seat">
+    <div class="seathead">
+      <h1 id="seatLabel">بلوك ١٠٢ · اختر مقعدك</h1>
+      <div class="pin"></div>
+    </div>
+  </section>
+
+  <section class="scr" id="s-vip">
+    <h1 class="t">نوع التذكرة</h1>
+    <p class="sub">نفس المقعد · تجربة مختلفة</p>
+    <div id="opts"></div>
+  </section>
+
+  <section class="scr" id="s-checkout">
+    <h1 class="t">مراجعة الحجز</h1>
+    <p class="sub">راجع بياناتك قبل التأكيد</p>
+    <div class="list" id="review"></div>
+  </section>
+
+  <section class="scr" id="s-done">
+    <h1 class="t">تم تأكيد مقعدك</h1>
+    <p class="sub">التذكرة في حسابك · هتوصلك رسالة</p>
+    <div class="tick">✓</div>
+    <div class="list" id="doneList"></div>
+  </section>
+
+  <div class="card" id="card"></div>
+  <div class="credit">صورة: Markus Unger · Camp Nou · CC BY 2.0</div>
+</div>
+<script>
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=n=>String(n).replace(/\d/g,d=>AR[+d]);
+const money=n=>ar(n.toLocaleString('en-US'))+' جنيه';
+
+const STANDS=[
+ {id:'N',name:'المدرج الشمالي',tier:'الطابق الأول والثاني',from:1800},
+ {id:'S',name:'المدرج الجنوبي',tier:'الطابق الأول',from:2400},
+ {id:'E',name:'المدرج الشرقي',tier:'الطابق الأول',from:2100},
+ {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900}
+];
+const SOLD=[104,109,111];
+const st={stand:null,block:null,row:11,seat:8,vip:false,scr:'stands'};
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+
+function nav(s){
+  st.scr=s;
+  document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
+  $('#back').classList.toggle('on',s!=='stands');
+  if(s!=='seat'){document.querySelector('.seathead')||0;}
+  render();
+}
+
+function renderStands(){
+  const box=$('#stands'); box.innerHTML='';
+  STANDS.forEach(s=>{
+    const r=el('div','row'+(st.stand===s.id?' sel':''));
+    r.appendChild(el('div','',`<div class="n">${s.name}</div><div class="m">${s.tier}</div>`));
+    r.appendChild(el('div','p','من '+money(s.from)));
+    r.onclick=()=>{st.stand=s.id;st.block=null;nav('blocks');};
+    box.appendChild(r);
+  });
+}
+function renderBlocks(){
+  const s=STANDS.find(x=>x.id===st.stand);
+  $('#blockTitle').textContent=s?s.name:'البلوكات';
+  const g=$('#blocks'); g.innerHTML='';
+  for(let i=101;i<=112;i++){
+    const sold=SOLD.includes(i);
+    const b=el('div','blk'+(st.block===i?' sel':'')+(sold?' out':''));
+    b.innerHTML=`${ar(i)}<small>${sold?'مكتمل':'متاح'}</small>`;
+    if(!sold) b.onclick=()=>{st.block=i;st.row=8+(i%7);st.seat=3+(i%11);nav('seat');};
+    g.appendChild(b);
+  }
+}
+function price(){
+  const s=STANDS.find(x=>x.id===st.stand);
+  return (s?s.from:2400)+(st.vip?900:0);
+}
+function renderCard(){
+  const c=$('#card');
+  if(st.scr==='stands'){
+    c.innerHTML=`<div class="r"><div class="m2">مصر × البرازيل</div><div class="s2">نصف النهائي</div></div>
+      <div class="d">بطولة الأمم ٢٠٣٤ · ١٢ يوليو · كامب نو</div>
+      <div class="prow"><b><span class="lbl">يبدأ من</span> ١٨٠٠ جنيه</b><button class="go" ${st.stand?'':'disabled'} onclick="nav('blocks')">اختر البلوك</button></div>`;
+  } else if(st.scr==='blocks'){
+    c.innerHTML=`<div class="r"><div class="m2">مصر × البرازيل</div><div class="s2">نصف النهائي</div></div>
+      <div class="d">${standName()} · اختار البلوك</div>
+      <div class="prow"><b>${money(price())}</b><button class="go" ${st.block?'':'disabled'} onclick="nav('seat')">شوف المقعد</button></div>`;
+  } else if(st.scr==='seat'){
+    c.innerHTML=`<div class="r"><div class="m2">مصر × البرازيل</div><div class="s2">نصف النهائي · ١٢ يوليو</div></div>
+      <div class="d">${standName()} · بلوك ${ar(st.block)} · صف ${ar(st.row)} · مقعد ${ar(st.seat)}</div>
+      <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="nav('vip')">تأكيد المقعد</button></div>`;
+  } else if(st.scr==='vip'){
+    c.innerHTML=`<div class="r"><div class="m2">${st.vip?'VIP':'تذكرة عادية'}</div><div class="s2">بلوك ${ar(st.block)}</div></div>
+      <div class="d">صف ${ar(st.row)} · مقعد ${ar(st.seat)}</div>
+      <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="nav('checkout')">كمل الحجز</button></div>`;
+  } else if(st.scr==='checkout'){
+    c.innerHTML=`<div class="r"><div class="m2">${money(price())}</div><div class="s2">إجمالي</div></div>
+      <div class="demo">دفع تجريبي — الصفحة دي عرض، ومفيش أي مبلغ بيتحصل.</div>
+      <div class="prow"><b>${st.vip?'VIP':'عادي'}</b><button class="go" onclick="nav('done')">تأكيد الحجز</button></div>`;
+  } else {
+    c.innerHTML=`<div class="r"><div class="m2">تذكرتك جاهزة</div><div class="s2">${ar(st.block)} · ${ar(st.row)} · ${ar(st.seat)}</div></div>
+      <div class="d">${standName()} · بلوك ${ar(st.block)} · صف ${ar(st.row)} · مقعد ${ar(st.seat)}</div>
+      <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="reset()">حجز تاني</button></div>`;
+  }
+}
+function standName(){const s=STANDS.find(x=>x.id===st.stand);return s?s.name:'المدرج';}
+function renderVip(){
+  const box=$('#opts'); box.innerHTML='';
+  [false,true].forEach(v=>{
+    const o=el('div','opt'+(st.vip===v?' sel':''));
+    o.innerHTML=`<div><h3>${v?'تجربة VIP':'تذكرة عادية'}</h3><p>${v?'مدخل منفصل، صالة ضيافة، ومقعد في الصفوف الأولى':'مقعد في المدرج مع مدخل عادي'}</p></div>
+      <div class="price">${v?'+٩٠٠ جنيه':'مشمولة'}</div>`;
+    o.onclick=()=>{st.vip=v;render();};
+    box.appendChild(o);
+  });
+}
+function renderReview(){
+  const box=$('#review'); box.innerHTML='';
+  [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · كامب نو'],
+   ['المدرج',standName()],['البلوك',ar(st.block)],['الصف',ar(st.row)],['المقعد',ar(st.seat)],
+   ['التذكرة',st.vip?'VIP':'عادية']].forEach(([k,v])=>{
+    const r=el('div','row'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
+  });
+}
+function renderDone(){
+  const box=$('#doneList'); box.innerHTML='';
+  [['المدرج',standName()],['البلوك',ar(st.block)],['الصف',ar(st.row)],['المقعد',ar(st.seat)],['الإجمالي',money(price())]].forEach(([k,v])=>{
+    const r=el('div','row'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
+  });
+}
+function render(){
+  const crumb={stands:'بطولة الأمم ٢٠٣٤ · اختر مدرجك',blocks:'اختر البلوك',seat:'اختر مقعدك',vip:'نوع التذكرة',checkout:'مراجعة الحجز',done:'تأكيد'};
+  $('#crumb').textContent=crumb[st.scr]||'';
+  if(st.scr==='stands')renderStands();
+  if(st.scr==='blocks')renderBlocks();
+  if(st.scr==='seat')$('#seatLabel').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';
+  if(st.scr==='vip')renderVip();
+  if(st.scr==='checkout')renderReview();
+  if(st.scr==='done')renderDone();
+  renderCard();
+}
+function reset(){st.stand=null;st.block=null;st.vip=false;nav('stands');}
+$('#back').onclick=()=>{const o={blocks:'stands',seat:'blocks',vip:'seat',checkout:'vip'};nav(o[st.scr]||'stands');};
+// deep link for rendering: ?s=seat&stand=N&block=102&vip=1
+(function(){const q=new URLSearchParams(location.search);
+ const S=q.get('s'),sd=q.get('stand'),b=q.get('block'),v=q.get('vip');
+ if(sd)st.stand=sd; if(b)st.block=+b; if(v)st.vip=v==='1';
+ if(S)nav(S); else nav('stands');})();
+</script>
+</body>
+</html>
