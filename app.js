@@ -898,7 +898,7 @@ let camState = { pos: new THREE.Vector3(), tgt: new THREE.Vector3(), fov: 56 };
 let fly = null, flyEnd = null;
 function stepFly(dt) {
   if (!fly) return;
-  if (fly.k === 0 && fly.t0 && performance.now() - fly.t0 > 300) {
+  if (fly.t0 && performance.now() - fly.t0 > 1600) {
     camera.position.copy(fly.to);
     camera.lookAt(fly.toT);
     fly = null;
