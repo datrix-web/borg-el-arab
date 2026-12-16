@@ -102,39 +102,166 @@ function pitchTexture() {
   const w = 2048, h = 1365, c = document.createElement('canvas');
   c.width = w; c.height = h;
   const x = c.getContext('2d');
-  const stripes = 16;
+  const m = 42;                       // touchline inset in px
+  const gw = w * 0.055, gh = h * 0.24; // goal area size
+  const bw = w * 0.145, bh = h * 0.52; // penalty area size
+
+  // 1. base green
+  x.fillStyle = '#235c37'; x.fillRect(0, 0, w, h);
+
+  // 2. mowing stripes: soft-edged bands with their own tone
+  const stripes = 26, band = w / stripes;
   for (let i = 0; i < stripes; i++) {
-    x.fillStyle = i % 2 ? '#1d5a30' : '#276a3b';
-    x.fillRect((i * w) / stripes, 0, w / stripes + 1, h);
+    const light = i % 2 === 0;
+    const a = light ? '#38754f' : '#295c40';
+    const b = light ? '#3d7d55' : '#2c6244';
+    const g = x.createLinearGradient(i * band, 0, (i + 1) * band, 0);
+    g.addColorStop(0, a); g.addColorStop(0.5, b); g.addColorStop(1, a);
+    x.fillStyle = g; x.fillRect(i * band - 1, 0, band + 2, h);
   }
-  const vg = x.createLinearGradient(0, 0, 0, h);
-  vg.addColorStop(0, 'rgba(4,12,8,.55)');
-  vg.addColorStop(0.28, 'rgba(4,12,8,.06)');
-  vg.addColorStop(0.62, 'rgba(4,12,8,.02)');
-  vg.addColorStop(1, 'rgba(4,12,8,.42)');
-  x.fillStyle = vg; x.fillRect(0, 0, w, h);
-  const hg = x.createLinearGradient(0, 0, w, 0);
-  hg.addColorStop(0, 'rgba(4,12,8,.30)');
-  hg.addColorStop(0.2, 'rgba(4,12,8,0)');
-  hg.addColorStop(0.8, 'rgba(4,12,8,0)');
-  hg.addColorStop(1, 'rgba(4,12,8,.30)');
-  x.fillStyle = hg; x.fillRect(0, 0, w, h);
-  x.strokeStyle = 'rgba(255,255,255,.82)'; x.lineWidth = 7;
-  const m = 42;
-  x.strokeRect(m, m, w - m * 2, h - m * 2);
-  x.beginPath(); x.moveTo(w / 2, m); x.lineTo(w / 2, h - m); x.stroke();
-  x.beginPath(); x.arc(w / 2, h / 2, h * 0.155, 0, TAU); x.stroke();
-  x.beginPath(); x.arc(w / 2, h / 2, 9, 0, TAU); x.fillStyle = 'rgba(255,255,255,.85)'; x.fill();
-  const bw = w * 0.145, bh = h * 0.52;
-  x.strokeRect(m, h / 2 - bh / 2, bw, bh);
-  x.strokeRect(w - m - bw, h / 2 - bh / 2, bw, bh);
-  const gw = w * 0.055, gh = h * 0.24;
-  x.strokeRect(m, h / 2 - gh / 2, gw, gh);
-  x.strokeRect(w - m - gw, h / 2 - gh / 2, gw, gh);
+
+  // 2b. soften the band edges without killing the contrast
+  {
+    const tmp = document.createElement('canvas');
+    tmp.width = Math.round(w / 6); tmp.height = Math.round(h / 6);
+    tmp.getContext('2d').drawImage(c, 0, 0, tmp.width, tmp.height);
+    x.globalAlpha = 0.85;
+    x.imageSmoothingEnabled = true;
+    x.drawImage(tmp, 0, 0, w, h);
+    x.globalAlpha = 1;
+  }
+
+  // 3. large tonal variation so no area is one flat green
+  const blobs = [
+    [0.18, 0.30, 0.42, 'rgba(72,140,80,.16)'], [0.62, 0.22, 0.34, 'rgba(24,62,40,.20)'],
+    [0.78, 0.66, 0.40, 'rgba(66,132,76,.14)'], [0.34, 0.74, 0.38, 'rgba(20,54,34,.22)'],
+    [0.50, 0.48, 0.30, 'rgba(96,158,92,.10)'], [0.08, 0.82, 0.26, 'rgba(18,48,30,.20)'],
+    [0.92, 0.14, 0.24, 'rgba(20,52,32,.18)']
+  ];
+  for (const [cx, cy, r, col] of blobs) {
+    const g = x.createRadialGradient(cx * w, cy * h, 0, cx * w, cy * h, r * w);
+    g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+  }
+
+  // 4. grass grain: fine directional speckle
+  for (let i = 0; i < 26000; i++) {
+    const px = Math.random() * w, py = Math.random() * h;
+    const t = Math.random();
+    x.fillStyle = t < 0.45 ? 'rgba(120,180,110,' + (0.03 + Math.random() * 0.07) + ')'
+                           : 'rgba(10,38,24,' + (0.03 + Math.random() * 0.08) + ')';
+    x.fillRect(px, py, 1 + Math.random() * 2, 2 + Math.random() * 5);
+  }
+
+  // 5. wear: goalmouths, touchlines, centre
+  function wear(cx, cy, rx, ry, alpha) {
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry));
+    g.addColorStop(0, 'rgba(126,116,74,' + alpha + ')');
+    g.addColorStop(0.55, 'rgba(104,102,64,' + alpha * 0.5 + ')');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.save(); x.translate(cx, cy); x.scale(1, ry / Math.max(rx, ry));
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, Math.max(rx, ry), 0, TAU); x.fill(); x.restore();
+  }
+  wear(m + gw * 0.9, h / 2, 150, 190, 0.34);
+  wear(w - m - gw * 0.9, h / 2, 150, 190, 0.34);
+  wear(w * 0.5, h * 0.5, 120, 110, 0.16);
+  wear(m + 26, h * 0.22, 90, 60, 0.16);
+  wear(m + 26, h * 0.78, 90, 60, 0.16);
+  wear(w - m - 26, h * 0.22, 90, 60, 0.16);
+  wear(w - m - 26, h * 0.78, 90, 60, 0.16);
+  for (let i = 0; i < 2200; i++) {          // bare patches in the worn zones
+    const zone = Math.random() < 0.5 ? [m + gw * 0.9, h / 2] : [w - m - gw * 0.9, h / 2];
+    const px = zone[0] + (Math.random() - 0.5) * 300, py = zone[1] + (Math.random() - 0.5) * 360;
+    x.fillStyle = 'rgba(150,138,96,' + (0.05 + Math.random() * 0.12) + ')';
+    x.fillRect(px, py, 2 + Math.random() * 5, 2 + Math.random() * 6);
+  }
+
+  // 6. floodlight sheen pools
+  for (const [cx, cy, r] of [[0.3, 0.36, 0.5], [0.72, 0.62, 0.46], [0.5, 0.12, 0.3]]) {
+    const g = x.createRadialGradient(cx * w, cy * h, 0, cx * w, cy * h, r * w);
+    g.addColorStop(0, 'rgba(196,236,206,.10)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+  }
+
+  // 7. off-white line paint, soft edged and slightly worn
+  function paint(fn) {
+    x.lineCap = 'butt';
+    x.strokeStyle = 'rgba(232,231,214,.28)'; x.lineWidth = 11; fn();   // bleed
+    x.strokeStyle = 'rgba(238,237,224,.92)'; x.lineWidth = 6;  fn();   // paint
+  }
+  const rect = (a, b, cc, d) => { x.beginPath(); x.rect(a, b, cc, d); x.stroke(); };
+  paint(() => {
+    rect(m, m, w - m * 2, h - m * 2);
+    x.beginPath(); x.moveTo(w / 2, m); x.lineTo(w / 2, h - m); x.stroke();
+    x.beginPath(); x.arc(w / 2, h / 2, h * 0.155, 0, TAU); x.stroke();
+    rect(m, h / 2 - bh / 2, bw, bh);
+    rect(w - m - bw, h / 2 - bh / 2, bw, bh);
+    rect(m, h / 2 - gh / 2, gw, gh);
+    rect(w - m - gw, h / 2 - gh / 2, gw, gh);
+    x.beginPath(); x.arc(w / 2, h / 2, 9, 0, TAU); x.stroke();
+    for (const sgn of [-1, 1]) {          // corner arcs
+      const cx = sgn < 0 ? m : w - m;
+      x.beginPath(); x.arc(cx, m, 26, 0, TAU); x.stroke();
+      x.beginPath(); x.arc(cx, h - m, 26, 0, TAU); x.stroke();
+    }
+  });
+  // 8. scuff the paint with grass speckle so it is not a clean vector line
+  for (let i = 0; i < 5000; i++) {
+    const px = Math.random() * w, py = Math.random() * h;
+    x.fillStyle = 'rgba(35,92,55,' + (0.05 + Math.random() * 0.18) + ')';
+    x.fillRect(px, py, 2 + Math.random() * 4, 1 + Math.random() * 3);
+  }
+
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
+  t.anisotropy = 8;
   return t;
+}
+
+
+/* --------- surface grain: world-space speckle so no surface is a flat colour field ---------- */
+function applyGrain(m, amp, freq) {
+  if (!m || m.userData.grain) return;
+  m.userData.grain = true;
+  const key = 'grain' + amp + '_' + freq;
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vGW3;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGW3 = (modelMatrix * vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>',
+        '#include <common>\nvarying vec3 vGW3;\n' +
+        'float ghash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }')
+      .replace('#include <color_fragment>',
+        '#include <color_fragment>\n' +
+        'float gn1 = ghash(floor(vGW3.xz * ' + freq + '));\n' +
+        'float gn2 = ghash(floor(vGW3.xz * ' + (freq * 4.3) + '));\n' +
+        'float gn3 = ghash(floor(vGW3.xy * ' + (freq * 11.0) + '));\n' +
+        'float gn = 0.5 * gn1 + 0.3 * gn2 + 0.2 * gn3;\n' +
+        'diffuseColor.rgb *= mix(1.0 - ' + amp + ' * 0.5, 1.0 + ' + amp + ' * 0.5, gn);');
+  };
+  m.customProgramCacheKey = () => key;
+  m.needsUpdate = true;
+}
+
+function grainScene(root) {
+  const seen = new Set();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) {
+      if (!m || seen.has(m) || !m.isMeshStandardMaterial) continue;
+      seen.add(m);
+      if (m.customProgramCacheKey && m.customProgramCacheKey() === 'grasspitch') continue;
+      if (m.emissiveIntensity > 1) continue;
+      const nm = (o.name || '').toLowerCase();
+      let amp = 0.10, freq = 1.6;
+      if (nm.includes('seat')) { amp = 0.07; freq = 6.0; }
+      else if (nm.includes('board') || nm.includes('advert')) { amp = 0.09; freq = 2.4; }
+      else if (nm.includes('concrete') || nm.includes('tier') || nm.includes('step')) { amp = 0.13; freq = 1.1; }
+      applyGrain(m, amp, freq);
+    }
+  });
 }
 
 /* --------- canopy over the main stand ---------- */
@@ -306,7 +433,7 @@ function buildStadium(scene) {
 
   const PITCH_ROT = -0.17;
   const pitch = new THREE.Mesh(new THREE.PlaneGeometry(105, 70),
-    new THREE.MeshStandardMaterial({ map: pitchTexture(), roughness: 0.9, metalness: 0, emissive: 0x0d3a1e, emissiveIntensity: 0.45 }));
+    new THREE.MeshStandardMaterial({ map: pitchTexture(), roughness: 0.62, metalness: 0.06, emissive: 0x0d3a1e, emissiveIntensity: 0.26 }));
   pitch.rotation.x = -Math.PI / 2; pitch.rotation.z = PITCH_ROT; pitch.position.y = 0.02; scene.add(pitch);
 
   {
@@ -815,21 +942,29 @@ new GLTFLoader().load(GLB_URL, (gltf) => {
         m.emissive = new THREE.Color(0x000000); m.emissiveIntensity = 0;
       }
       if (n.includes('white lamp')) { m.emissive = new THREE.Color(0xffffff); m.emissiveIntensity = 6.0; }
-      if (n.includes('grass')) { m.color = new THREE.Color(0x93a08c); m.emissive = new THREE.Color(0x0a2317); m.emissiveIntensity = 0.32; m.roughness = 0.95;
+      if (n.includes('grass')) {
+        const gt = pitchTexture();
+        m.color = new THREE.Color(0xffffff);
+        m.emissive = new THREE.Color(0x0a2317); m.emissiveIntensity = 0.16;
+        m.roughness = 0.66; m.metalness = 0.05;
         m.onBeforeCompile = (sh) => {
+          sh.uniforms.uPitch = { value: gt };
           sh.vertexShader = sh.vertexShader
             .replace('#include <common>', '#include <common>\nvarying vec3 vGW;')
             .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGW = (modelMatrix * vec4(transformed,1.0)).xyz;');
           sh.fragmentShader = sh.fragmentShader
-            .replace('#include <common>', '#include <common>\nvarying vec3 vGW;')
+            .replace('#include <common>', '#include <common>\nvarying vec3 vGW;\nuniform sampler2D uPitch;')
             .replace('#include <color_fragment>',
-              '#include <color_fragment>\nfloat mow = step(0.5, fract(vGW.z * 0.062));\n' +
-              'float nz = fract(sin(dot(floor(vGW.xz*2.0), vec2(12.9898,78.233)))*43758.5453);\n' +
-              'diffuseColor.rgb *= mix(0.93, 1.03, mow) * (0.95 + nz * 0.1);\n' +
-              'float gw = smoothstep(15.0, 3.0, distance(vGW.xz, vec2(70.0, 0.0))) + smoothstep(15.0, 3.0, distance(vGW.xz, vec2(-70.0, 0.0)));\n' +
-              'diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.10, 1.00, 0.82), clamp(gw * 0.55, 0.0, 1.0));');
+              '#include <color_fragment>\n' +
+              'vec2 pw = vec2(vGW.x, vGW.z);\n' +
+              'float ca = cos(0.17), sa = sin(0.17);\n' +
+              'vec2 pr = vec2(pw.x*ca - pw.y*sa, pw.x*sa + pw.y*ca);\n' +
+              'vec2 puv = vec2((pr.x + 52.5) / 105.0, (pr.y + 35.0) / 70.0);\n' +
+              'if (puv.x > 0.0 && puv.x < 1.0 && puv.y > 0.0 && puv.y < 1.0) {\n' +
+              '  diffuseColor.rgb = texture2D(uPitch, puv).rgb;\n' +
+              '}');
         };
-        m.customProgramCacheKey = () => 'grassmow';
+        m.customProgramCacheKey = () => 'grasspitch';
       }
       m.needsUpdate = true;
     });
@@ -837,6 +972,7 @@ new GLTFLoader().load(GLB_URL, (gltf) => {
   scene.add(root);
   window.__glb = root;
   buildSeatBacks(seatMeshes);
+  grainScene(scene);
   window.__glbReady = true;
 }, undefined, (e) => { console.error('GLB load failed', e); });
 window.__scene = scene; window.__stadium = stadium; window.__THREE = THREE; window.__cam = camera;
