@@ -1112,9 +1112,14 @@ function initApp() {
     canvas.style.display = 'block';
     liveMode = true;
     document.body.classList.add('live');
-    applyState('bowl');
+    const to = new THREE.Vector3(60, 34, 96), tg = new THREE.Vector3(0, 10, -24);
+    fly = { from: camera.position.clone(), to,
+            fromT: camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(60).add(camera.position),
+            toT: tg, k: 0, dur: 1.4 };
+    camState.tgt.copy(tg); camState.fov = 34; camera.fov = 34; camera.updateProjectionMatrix();
     document.getElementById('headline').textContent = 'اختار مقعدك';
     document.getElementById('hint').textContent = 'دوس على أي مقعد في المدرج';
+    document.querySelectorAll('.pip').forEach((e, i) => e.classList.toggle('on', i === 1));
   };
   document.getElementById('pBack').onclick = () => {
     seated = false; marker.visible = false;
