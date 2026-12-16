@@ -898,6 +898,13 @@ let camState = { pos: new THREE.Vector3(), tgt: new THREE.Vector3(), fov: 56 };
 let fly = null, flyEnd = null;
 function stepFly(dt) {
   if (!fly) return;
+  if (fly.k === 0 && fly.t0 && performance.now() - fly.t0 > 300) {
+    camera.position.copy(fly.to);
+    camera.lookAt(fly.toT);
+    fly = null;
+    if (flyEnd) { flyEnd(); flyEnd = null; }
+    return;
+  }
   fly.k = Math.min(1, fly.k + dt / (fly.dur || 1.2));
   const e = fly.k * fly.k * (3 - 2 * fly.k);
   camera.position.lerpVectors(fly.from, fly.to, e);
@@ -1112,10 +1119,13 @@ function initApp() {
     canvas.style.display = 'block';
     liveMode = true;
     document.body.classList.add('live');
-    fly = null;
-    camera.position.set(60, 34, 96);
-    camera.lookAt(0, 10, -24);
-    camState.tgt.set(0, 10, -24); camState.fov = 34;
+    const toB = new THREE.Vector3(60, 34, 96), tgB = new THREE.Vector3(0, 10, -24);
+    const fromB = new THREE.Vector3(0, 78, 168);
+    fly = { from: fromB, to: toB,
+            fromT: new THREE.Vector3(0, 30, 40), toT: tgB,
+            k: 0, dur: 1.4, t0: performance.now() };
+    camera.position.copy(fromB); camera.lookAt(0, 30, 40);
+    camState.tgt.copy(tgB); camState.fov = 34;
     camera.fov = 34; camera.updateProjectionMatrix();
     document.getElementById('headline').textContent = 'اختار مقعدك';
     document.getElementById('hint').textContent = 'دوس على أي مقعد في المدرج';
@@ -1129,7 +1139,7 @@ function initApp() {
     document.getElementById('hint').textContent = 'دوس على أي مقعد تشوفه من مكانه';
     document.getElementById('cSection').textContent = 'قسم 49';
     const to = new THREE.Vector3(0, 62, 168), tg = new THREE.Vector3(0, 8, 10);
-    fly = { from: camera.position.clone(), to,
+    fly = { from: camera.position.clone(), to, t0: performance.now(),
             fromT: camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(60).add(camera.position),
             toT: tg, k: 0, dur: 1.4 };
   };
