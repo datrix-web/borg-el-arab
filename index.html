@@ -136,6 +136,32 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .card{bottom:46px;padding:12px 14px}
   .m2{font-size:15px} .prow b{font-size:17px} .go{height:36px;font-size:13px}
 }
+
+@media (min-width:860px){
+  .stage{background:#070d10}
+  picture::after{content:'';position:absolute;top:0;right:0;bottom:0;width:200px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(7,13,16,0) 0%,rgba(7,13,16,.55) 55%,#070d10 100%)}
+  .seatgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:18px}
+  .seatgrid i{display:block;aspect-ratio:1;border-radius:3px;background:rgba(140,200,205,.22);
+    border:1px solid rgba(140,200,205,.18)}
+  .seatgrid i.off{background:rgba(140,200,205,.05);border-color:rgba(140,200,205,.06)}
+  .seatgrid i.sel{background:linear-gradient(180deg,#31f0c0,#12a98a);border-color:rgba(43,255,200,.9);
+    box-shadow:0 0 10px rgba(43,255,200,.55)}
+  .seatmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .seatmeta>div{background:rgba(6,14,17,.62);border:1px solid rgba(140,200,205,.12);border-radius:10px;padding:8px 10px}
+  .seatmeta .k{font-size:10px;color:var(--dim)}
+  .seatmeta .v{font-size:13px;font-weight:700;margin-top:2px}
+}
+.seatgrid,.seatmeta{display:none}
+@media (min-width:860px){.seatgrid{display:grid}.seatmeta{display:grid}}
+
+@media (min-width:860px){
+  .seathead{position:static;text-align:right;margin:0}
+  .seathead h1{font-size:25px;line-height:1.25}
+  .pin{display:none}
+  .seatgrid i{background:rgba(140,200,205,.30);border-color:rgba(140,200,205,.26)}
+  .seatgrid i.off{background:rgba(140,200,205,.045);border-color:rgba(140,200,205,.05)}
+}
 </style>
 </head>
 <body>
@@ -165,7 +191,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     <div class="rail"><div class="seathead">
       <h1 id="seatLabel">بلوك ١٠٢ · اختر مقعدك</h1>
       <div class="pin"></div>
-    </div></div>
+    </div><div class="seatgrid" id="seatgrid"></div><div class="seatmeta" id="seatmeta"></div></div>
   </section>
 
   <section class="scr" id="s-vip">
@@ -294,12 +320,29 @@ function renderDone(){
     const r=el('div','row'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
   });
 }
+const TAKEN=new Set(['3-2','3-3','4-2','5-7','6-6','7-1','8-9','9-4','9-5','2-10','10-8','11-6']);
+function renderSeatGrid(){
+  const box=$('#seatgrid'), meta=$('#seatmeta');
+  if(!box) return;
+  let h='';
+  for(let r=1;r<=11;r++)for(let c=1;c<=12;c++){
+    const cls='st'+(TAKEN.has(r+'-'+c)?' off':'')+((r===st.row&&c===st.seat)?' sel':'');
+    h+=`<i class="${cls}"></i>`;
+  }
+  box.innerHTML=h;
+  if(meta) meta.innerHTML=
+    `<div><div class="k">الصف</div><div class="v">${ar(st.row)}</div></div>`+
+    `<div><div class="k">المقعد</div><div class="v">${ar(st.seat)}</div></div>`+
+    `<div><div class="k">السعر</div><div class="v">${money(price())}</div></div>`;
+}
+
 function render(){
   const crumb={stands:'بطولة الأمم ٢٠٣٤ · اختر مدرجك',blocks:'اختر البلوك',seat:'اختر مقعدك',vip:'نوع التذكرة',checkout:'مراجعة الحجز',done:'تأكيد'};
   $('#crumb').textContent=crumb[st.scr]||'';
   if(st.scr==='stands')renderStands();
   if(st.scr==='blocks')renderBlocks();
   if(st.scr==='seat')$('#seatLabel').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';
+  if(st.scr==='seat')renderSeatGrid();
   if(st.scr==='vip')renderVip();
   if(st.scr==='checkout')renderReview();
   if(st.scr==='done')renderDone();
