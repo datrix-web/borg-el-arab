@@ -27,7 +27,7 @@
 }
 html,body{height:100%;background:#04060b;color:#fff;font-family:'Cairo',system-ui,'Noto Sans Arabic',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
-#hero{position:fixed;inset:0;display:none;background:url('hero1.jpg') center/cover no-repeat;z-index:1}
+#hero{position:fixed;inset:0;display:block;background:url('hero1.jpg') center/cover no-repeat;z-index:1}
 #hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,16,.62) 0%,rgba(4,8,16,.12) 24%,rgba(4,8,16,.10) 56%,rgba(4,8,16,.74) 100%)}
 
 #ui{position:fixed;inset:0;z-index:5;pointer-events:none;font-family:'Cairo',sans-serif}
@@ -245,6 +245,48 @@ if(p&&t)new MutationObserver(function(){t.textContent=p.textContent;}).observe(p
 @media (max-width:520px){#demoNote{font-size:9px;bottom:1px}}
 </style>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
-<script type="module" src="app.js?v=14"></script>
+<div id="bootOv"><div class="spin"></div><div class="txt">جاري تجهيز الملعب<span id="bootPct"></span></div></div>
+<style>
+#bootOv{position:fixed;inset:0;display:none;z-index:60;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  background:radial-gradient(circle at 50% 42%,#0d1a26 0%,#050a12 70%);color:#cfe0ee;
+  font:600 14px/1.5 Cairo,system-ui,sans-serif;letter-spacing:.2px}
+#bootOv .spin{width:34px;height:34px;border-radius:50%;border:2px solid rgba(120,190,235,.18);border-top-color:#7fd0f5;animation:bspin .9s linear infinite}
+@keyframes bspin{to{transform:rotate(360deg)}}
+#bootPct{margin-inline-start:6px;color:#8fd6f7;font-variant-numeric:tabular-nums}
+</style>
+<script type="module">
+(function(){
+  var busy=false, ov=document.getElementById('bootOv'), pct=document.getElementById('bootPct'), iv=null;
+  function tick(){ var p=window.__borgPct;
+    if(pct) pct.textContent=(typeof p==='number'&&p>0&&p<100)?(' · '+p+'%'):''; }
+  function boot(after){
+    if(busy){ window.__borgAfter=after; return; }
+    busy=true; window.__borgAfter=after;
+    if(ov) ov.style.display='flex';
+    iv=setInterval(tick,150);
+    import('./app.js?v=15').then(function(){
+      var t0=Date.now();
+      (function wait(){
+        if(window.__glbReady || Date.now()-t0>30000){
+          clearInterval(iv); busy=false; if(ov) ov.style.display='none';
+          var f=window.__borgAfter; window.__borgAfter=null; if(f) f();
+          return;
+        }
+        tick(); setTimeout(wait,120);
+      })();
+    }).catch(function(e){ clearInterval(iv); busy=false; if(ov) ov.style.display='none'; console.error('3D boot failed', e); });
+  }
+  window.__borgBoot=boot;
+  ['tourBtn','ticketBtn','arrowBtn','pGo'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.addEventListener('click', function(ev){
+      if(window.__borgLive) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      boot(function(){ window.__borgLive=true;
+        el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})); });
+    }, true);
+  });
+})();
+</script>
 </body>
 </html>

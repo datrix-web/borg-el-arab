@@ -133,8 +133,8 @@ function grassTex(url, srgb) {
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
-const GRASS_COL = grassTex('tex/grass_color.jpg', true);
-const GRASS_NRM = grassTex('tex/grass_normal.jpg', false);
+const GRASS_COL = grassTex('grass_color.jpg', true);
+const GRASS_NRM = grassTex('grass_normal.jpg', false);
 const GRASS_MACRO = pitchMacro();
 
 function pitchTexture() {
@@ -954,13 +954,14 @@ function sectionFor(p) {
 
 /* ============================== renderer / scene ============================== */
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
-renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+const NARROW = Math.min(window.innerWidth, window.innerHeight) < 760;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !NARROW, alpha: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(NARROW ? 1.5 : 2, window.devicePixelRatio || 1));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const NIGHT = Q.get('night') === '1';
 renderer.toneMappingExposure = NIGHT ? 1.55 : 1.30;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !NARROW;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
@@ -982,7 +983,7 @@ const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bokehPass = new BokehPass(scene, camera, { focus: 130, aperture: 0.000018, maxblur: 0.0018 });
 if (Q.get('bokeh') === '1') composer.addPass(bokehPass);
-const bloomPass = new UnrealBloomPass(new THREE.Vector2(512, 512), NIGHT ? 0.66 : 0.20, NIGHT ? 0.80 : 0.70, NIGHT ? 0.52 : 0.90);
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(NARROW ? 256 : 512, NARROW ? 256 : 512), NIGHT ? 0.66 : 0.20, NIGHT ? 0.80 : 0.70, NIGHT ? 0.52 : 0.90);
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 const vgPass = new ShaderPass({
@@ -2407,7 +2408,7 @@ new GLTFLoader().load(GLB_URL, (gltf) => {
   if (window.__applyNightBand) window.__applyNightBand();
   if (window.__curveRoof) window.__curveRoof();
   window.__glbReady = true;
-}, undefined, (e) => { console.error('GLB load failed', e); });
+}, (e) => { if (e && e.total) window.__borgPct = Math.round(e.loaded / e.total * 100); }, (e) => { console.error('GLB load failed', e); });
 window.__scene = scene; window.__stadium = stadium; window.__THREE = THREE; window.__cam = camera;
   window.__setCam = (p,q,f)=>{ camera.position.set(p[0],p[1],p[2]); camera.lookAt(q[0],q[1],q[2]); camera.fov=f; camera.updateProjectionMatrix(); };
 
@@ -2788,6 +2789,7 @@ function initApp() {
   }
 
   const photo = Q.get('photo') || '1';
+  if (photo === '0') canvas.style.display = 'block';
   if (photo !== '0') {
     const el = document.getElementById('hero');
     el.style.display = 'block';
