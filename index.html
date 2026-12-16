@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ø¨Ø·ÙÙØ© Ø§ÙØ£ÙÙ Ù¢Ù Ù£Ù¤ â Ø§Ø®ØªØ± ÙÙØ¹Ø¯Ù</title>
+<title>بطولة الأمم ٢٠٣٤ — اختر مقعدك</title>
 <style>
 @font-face{font-family:Cairo;src:url(cairo-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Cairo;src:url(cairo-600.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -165,58 +165,58 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   <header class="top">
     <div class="mark"><i></i>K34</div>
   </header>
-  <div class="back" id="back">â¹</div>
+  <div class="back" id="back">‹</div>
 
   <section class="scr on" id="s-stands">
-    <div class="rail"><h1 class="t">Ø§Ø®ØªØ± Ø§ÙÙØ¯Ø±Ø¬</h1>
-    <p class="sub">ÙØµÙ Ø§ÙÙÙØ§Ø¦Ù Â· Ù¡Ù¢ ÙÙÙÙÙ Â· ÙØ§ÙØ¨ ÙÙ</p>
+    <div class="rail"><h1 class="t">اختر المدرج</h1>
+    <p class="sub">نصف النهائي · ١٢ يوليو · كامب نو</p>
     <div class="list" id="stands"></div></div>
   </section>
 
   <section class="scr" id="s-blocks">
-    <div class="rail"><h1 class="t" id="blockTitle">Ø§ÙØ¨ÙÙÙØ§Øª</h1>
-    <p class="sub">Ø§Ø®ØªØ± Ø§ÙØ¨ÙÙÙ Ø§ÙÙÙ ØªØ­Ø¨ ØªÙØ¹Ø¯ ÙÙÙ</p>
+    <div class="rail"><h1 class="t" id="blockTitle">البلوكات</h1>
+    <p class="sub">اختر البلوك اللي تحب تقعد فيه</p>
     <div class="grid" id="blocks"></div></div>
   </section>
 
   <section class="scr" id="s-seat">
     <div class="rail"><div class="seathead">
-      <h1 id="seatLabel">Ø¨ÙÙÙ Ù¡Ù Ù¢ Â· Ø§Ø®ØªØ± ÙÙØ¹Ø¯Ù</h1>
+      <h1 id="seatLabel">بلوك ١٠٢ · اختر مقعدك</h1>
       <div class="pin"></div>
     </div><div class="seatgrid" id="seatgrid"></div><div class="seatmeta" id="seatmeta"></div></div>
   </section>
 
   <section class="scr" id="s-vip">
-    <div class="rail"><h1 class="t">ÙÙØ¹ Ø§ÙØªØ°ÙØ±Ø©</h1>
-    <p class="sub">ÙÙØ³ Ø§ÙÙÙØ¹Ø¯ Â· ØªØ¬Ø±Ø¨Ø© ÙØ®ØªÙÙØ©</p>
+    <div class="rail"><h1 class="t">نوع التذكرة</h1>
+    <p class="sub">نفس المقعد · تجربة مختلفة</p>
     <div id="opts"></div></div>
   </section>
 
   <section class="scr" id="s-checkout">
-    <div class="rail"><h1 class="t">ÙØ±Ø§Ø¬Ø¹Ø© Ø§ÙØ­Ø¬Ø²</h1>
-    <p class="sub">Ø±Ø§Ø¬Ø¹ Ø¨ÙØ§ÙØ§ØªÙ ÙØ¨Ù Ø§ÙØªØ£ÙÙØ¯</p>
+    <div class="rail"><h1 class="t">مراجعة الحجز</h1>
+    <p class="sub">راجع بياناتك قبل التأكيد</p>
     <div class="list" id="review"></div></div>
   </section>
 
   <section class="scr" id="s-done">
-    <div class="rail"><h1 class="t">ØªÙ ØªØ£ÙÙØ¯ ÙÙØ¹Ø¯Ù</h1>
-    <p class="sub">Ø§ÙØªØ°ÙØ±Ø© ÙÙ Ø­Ø³Ø§Ø¨Ù Â· ÙØªÙØµÙÙ Ø±Ø³Ø§ÙØ©</p>
-    <div class="tick">â</div>
+    <div class="rail"><h1 class="t">تم تأكيد مقعدك</h1>
+    <p class="sub">التذكرة في حسابك · هتوصلك رسالة</p>
+    <div class="tick">✓</div>
     <div class="list" id="doneList"></div></div>
   </section>
 
   <div class="card" id="card"></div>
 </div>
 <script>
-const AR='Ù Ù¡Ù¢Ù£Ù¤Ù¥Ù¦Ù§Ù¨Ù©';
+const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=n=>String(n).replace(/\d/g,d=>AR[+d]);
-const money=n=>ar(n.toLocaleString('en-US'))+' Ø¬ÙÙÙ';
+const money=n=>ar(n.toLocaleString('en-US'))+' جنيه';
 
 const STANDS=[
- {id:'N',name:'Ø§ÙÙØ¯Ø±Ø¬ Ø§ÙØ´ÙØ§ÙÙ',tier:'Ø§ÙØ·Ø§Ø¨Ù Ø§ÙØ£ÙÙ ÙØ§ÙØ«Ø§ÙÙ',from:1800},
- {id:'S',name:'Ø§ÙÙØ¯Ø±Ø¬ Ø§ÙØ¬ÙÙØ¨Ù',tier:'Ø§ÙØ·Ø§Ø¨Ù Ø§ÙØ£ÙÙ',from:2400},
- {id:'E',name:'Ø§ÙÙØ¯Ø±Ø¬ Ø§ÙØ´Ø±ÙÙ',tier:'Ø§ÙØ·Ø§Ø¨Ù Ø§ÙØ£ÙÙ',from:2100},
- {id:'W',name:'Ø§ÙÙØ¯Ø±Ø¬ Ø§ÙØºØ±Ø¨Ù',tier:'Ø§ÙØ·Ø§Ø¨Ù Ø§ÙØ£ÙÙ ÙØ§ÙØ«Ø§ÙÙ',from:2900}
+ {id:'N',name:'المدرج الشمالي',tier:'الطابق الأول والثاني',from:1800},
+ {id:'S',name:'المدرج الجنوبي',tier:'الطابق الأول',from:2400},
+ {id:'E',name:'المدرج الشرقي',tier:'الطابق الأول',from:2100},
+ {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900}
 ];
 const SOLD=[104,109,111];
 const st={stand:null,block:null,row:11,seat:8,vip:false,scr:'stands'};
@@ -236,19 +236,19 @@ function renderStands(){
   STANDS.forEach(s=>{
     const r=el('div','row'+(st.stand===s.id?' sel':''));
     r.appendChild(el('div','',`<div class="n">${s.name}</div><div class="m">${s.tier}</div>`));
-    r.appendChild(el('div','p','ÙÙ '+money(s.from)));
+    r.appendChild(el('div','p','من '+money(s.from)));
     r.onclick=()=>{st.stand=s.id;st.block=null;nav('blocks');};
     box.appendChild(r);
   });
 }
 function renderBlocks(){
   const s=STANDS.find(x=>x.id===st.stand);
-  $('#blockTitle').textContent=s?s.name:'Ø§ÙØ¨ÙÙÙØ§Øª';
+  $('#blockTitle').textContent=s?s.name:'البلوكات';
   const g=$('#blocks'); g.innerHTML='';
   for(let i=101;i<=112;i++){
     const sold=SOLD.includes(i);
     const b=el('div','blk'+(st.block===i?' sel':'')+(sold?' out':''));
-    b.innerHTML=`${ar(i)}<small>${sold?'ÙÙØªÙÙ':'ÙØªØ§Ø­'}</small>`;
+    b.innerHTML=`${ar(i)}<small>${sold?'مكتمل':'متاح'}</small>`;
     if(!sold) b.onclick=()=>{st.block=i;st.row=8+(i%7);st.seat=3+(i%11);nav('seat');};
     g.appendChild(b);
   }
@@ -260,54 +260,54 @@ function price(){
 function renderCard(){
   const c=$('#card');
   if(st.scr==='stands'){
-    c.innerHTML=`<div class="r"><div class="m2">ÙØµØ± Ã Ø§ÙØ¨Ø±Ø§Ø²ÙÙ</div><div class="s2">ÙØµÙ Ø§ÙÙÙØ§Ø¦Ù</div></div>
-      <div class="d">Ø¨Ø·ÙÙØ© Ø§ÙØ£ÙÙ Ù¢Ù Ù£Ù¤ Â· Ù¡Ù¢ ÙÙÙÙÙ Â· ÙØ§ÙØ¨ ÙÙ</div>
-      <div class="prow"><b><span class="lbl">ÙØ¨Ø¯Ø£ ÙÙ</span> Ù¡Ù¨Ù Ù  Ø¬ÙÙÙ</b><button class="go" ${st.stand?'':'disabled'} onclick="nav('blocks')">Ø§Ø®ØªØ± Ø§ÙØ¨ÙÙÙ</button></div>`;
+    c.innerHTML=`<div class="r"><div class="m2">مصر × البرازيل</div><div class="s2">نصف النهائي</div></div>
+      <div class="d">بطولة الأمم ٢٠٣٤ · ١٢ يوليو · كامب نو</div>
+      <div class="prow"><b><span class="lbl">يبدأ من</span> ١٨٠٠ جنيه</b><button class="go" ${st.stand?'':'disabled'} onclick="nav('blocks')">اختر البلوك</button></div>`;
   } else if(st.scr==='blocks'){
-    c.innerHTML=`<div class="r"><div class="m2">ÙØµØ± Ã Ø§ÙØ¨Ø±Ø§Ø²ÙÙ</div><div class="s2">ÙØµÙ Ø§ÙÙÙØ§Ø¦Ù</div></div>
-      <div class="d">${standName()} Â· Ø§Ø®ØªØ§Ø± Ø§ÙØ¨ÙÙÙ</div>
-      <div class="prow"><b>${money(price())}</b><button class="go" ${st.block?'':'disabled'} onclick="nav('seat')">Ø´ÙÙ Ø§ÙÙÙØ¹Ø¯</button></div>`;
+    c.innerHTML=`<div class="r"><div class="m2">مصر × البرازيل</div><div class="s2">نصف النهائي</div></div>
+      <div class="d">${standName()} · اختار البلوك</div>
+      <div class="prow"><b>${money(price())}</b><button class="go" ${st.block?'':'disabled'} onclick="nav('seat')">شوف المقعد</button></div>`;
   } else if(st.scr==='seat'){
-    c.innerHTML=`<div class="r"><div class="m2">ÙØµØ± Ã Ø§ÙØ¨Ø±Ø§Ø²ÙÙ</div><div class="s2">ÙØµÙ Ø§ÙÙÙØ§Ø¦Ù Â· Ù¡Ù¢ ÙÙÙÙÙ</div></div>
-      <div class="d">${standName()} Â· Ø¨ÙÙÙ ${ar(st.block)} Â· ØµÙ ${ar(st.row)} Â· ÙÙØ¹Ø¯ ${ar(st.seat)}</div>
-      <div class="prow"><b><span class="lbl">Ø§ÙØ¥Ø¬ÙØ§ÙÙ</span> ${money(price())}</b><button class="go" onclick="nav('vip')">ØªØ£ÙÙØ¯ Ø§ÙÙÙØ¹Ø¯</button></div>`;
+    c.innerHTML=`<div class="r"><div class="m2">مصر × البرازيل</div><div class="s2">نصف النهائي · ١٢ يوليو</div></div>
+      <div class="d">${standName()} · بلوك ${ar(st.block)} · صف ${ar(st.row)} · مقعد ${ar(st.seat)}</div>
+      <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="nav('vip')">تأكيد المقعد</button></div>`;
   } else if(st.scr==='vip'){
-    c.innerHTML=`<div class="r"><div class="m2">${st.vip?'VIP':'ØªØ°ÙØ±Ø© Ø¹Ø§Ø¯ÙØ©'}</div><div class="s2">Ø¨ÙÙÙ ${ar(st.block)}</div></div>
-      <div class="d">ØµÙ ${ar(st.row)} Â· ÙÙØ¹Ø¯ ${ar(st.seat)}</div>
-      <div class="prow"><b><span class="lbl">Ø§ÙØ¥Ø¬ÙØ§ÙÙ</span> ${money(price())}</b><button class="go" onclick="nav('checkout')">ÙÙÙ Ø§ÙØ­Ø¬Ø²</button></div>`;
+    c.innerHTML=`<div class="r"><div class="m2">${st.vip?'VIP':'تذكرة عادية'}</div><div class="s2">بلوك ${ar(st.block)}</div></div>
+      <div class="d">صف ${ar(st.row)} · مقعد ${ar(st.seat)}</div>
+      <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="nav('checkout')">كمل الحجز</button></div>`;
   } else if(st.scr==='checkout'){
-    c.innerHTML=`<div class="r"><div class="m2">${money(price())}</div><div class="s2">Ø¥Ø¬ÙØ§ÙÙ</div></div>
-      <div class="demo">Ø¯ÙØ¹ ØªØ¬Ø±ÙØ¨Ù â Ø§ÙØµÙØ­Ø© Ø¯Ù Ø¹Ø±Ø¶Ø ÙÙÙÙØ´ Ø£Ù ÙØ¨ÙØº Ø¨ÙØªØ­ØµÙ.</div>
-      <div class="prow"><b>${st.vip?'VIP':'Ø¹Ø§Ø¯Ù'}</b><button class="go" onclick="nav('done')">ØªØ£ÙÙØ¯ Ø§ÙØ­Ø¬Ø²</button></div>`;
+    c.innerHTML=`<div class="r"><div class="m2">${money(price())}</div><div class="s2">إجمالي</div></div>
+      <div class="demo">دفع تجريبي — الصفحة دي عرض، ومفيش أي مبلغ بيتحصل.</div>
+      <div class="prow"><b>${st.vip?'VIP':'عادي'}</b><button class="go" onclick="nav('done')">تأكيد الحجز</button></div>`;
   } else {
-    c.innerHTML=`<div class="r"><div class="m2">ØªØ°ÙØ±ØªÙ Ø¬Ø§ÙØ²Ø©</div><div class="s2">${ar(st.block)} Â· ${ar(st.row)} Â· ${ar(st.seat)}</div></div>
-      <div class="d">${standName()} Â· Ø¨ÙÙÙ ${ar(st.block)} Â· ØµÙ ${ar(st.row)} Â· ÙÙØ¹Ø¯ ${ar(st.seat)}</div>
-      <div class="prow"><b><span class="lbl">Ø§ÙØ¥Ø¬ÙØ§ÙÙ</span> ${money(price())}</b><button class="go" onclick="reset()">Ø­Ø¬Ø² ØªØ§ÙÙ</button></div>`;
+    c.innerHTML=`<div class="r"><div class="m2">تذكرتك جاهزة</div><div class="s2">${ar(st.block)} · ${ar(st.row)} · ${ar(st.seat)}</div></div>
+      <div class="d">${standName()} · بلوك ${ar(st.block)} · صف ${ar(st.row)} · مقعد ${ar(st.seat)}</div>
+      <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="reset()">حجز تاني</button></div>`;
   }
 }
-function standName(){const s=STANDS.find(x=>x.id===st.stand);return s?s.name:'Ø§ÙÙØ¯Ø±Ø¬';}
+function standName(){const s=STANDS.find(x=>x.id===st.stand);return s?s.name:'المدرج';}
 function renderVip(){
   const box=$('#opts'); box.innerHTML='';
   [false,true].forEach(v=>{
     const o=el('div','opt'+(st.vip===v?' sel':''));
-    o.innerHTML=`<div><h3>${v?'ØªØ¬Ø±Ø¨Ø© VIP':'ØªØ°ÙØ±Ø© Ø¹Ø§Ø¯ÙØ©'}</h3><p>${v?'ÙØ¯Ø®Ù ÙÙÙØµÙØ ØµØ§ÙØ© Ø¶ÙØ§ÙØ©Ø ÙÙÙØ¹Ø¯ ÙÙ Ø§ÙØµÙÙÙ Ø§ÙØ£ÙÙÙ':'ÙÙØ¹Ø¯ ÙÙ Ø§ÙÙØ¯Ø±Ø¬ ÙØ¹ ÙØ¯Ø®Ù Ø¹Ø§Ø¯Ù'}</p></div>
-      <div class="price">${v?'+Ù©Ù Ù  Ø¬ÙÙÙ':'ÙØ´ÙÙÙØ©'}</div>`;
+    o.innerHTML=`<div><h3>${v?'تجربة VIP':'تذكرة عادية'}</h3><p>${v?'مدخل منفصل، صالة ضيافة، ومقعد في الصفوف الأولى':'مقعد في المدرج مع مدخل عادي'}</p></div>
+      <div class="price">${v?'+٩٠٠ جنيه':'مشمولة'}</div>`;
     o.onclick=()=>{st.vip=v;render();};
     box.appendChild(o);
   });
 }
 function renderReview(){
   const box=$('#review'); box.innerHTML='';
-  [['Ø§ÙÙØ¨Ø§Ø±Ø§Ø©','ÙØµØ± Ã Ø§ÙØ¨Ø±Ø§Ø²ÙÙ Â· ÙØµÙ Ø§ÙÙÙØ§Ø¦Ù'],['Ø§ÙØªØ§Ø±ÙØ®','Ù¡Ù¢ ÙÙÙÙÙ Â· Ù© ÙØ³Ø§Ø¡Ù Â· ÙØ§ÙØ¨ ÙÙ'],
-   ['Ø§ÙÙØ¯Ø±Ø¬',standName()],['Ø§ÙØ¨ÙÙÙ',ar(st.block)],['Ø§ÙØµÙ',ar(st.row)],['Ø§ÙÙÙØ¹Ø¯',ar(st.seat)],
-   ['Ø§ÙØªØ°ÙØ±Ø©',st.vip?'VIP':'Ø¹Ø§Ø¯ÙØ©']].forEach(([k,v])=>{
+  [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · كامب نو'],
+   ['المدرج',standName()],['البلوك',ar(st.block)],['الصف',ar(st.row)],['المقعد',ar(st.seat)],
+   ['التذكرة',st.vip?'VIP':'عادية']].forEach(([k,v])=>{
     const r=el('div','row'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
   });
 }
 function renderDone(){
   const box=$('#doneList'); box.innerHTML='';
-  [['Ø§ÙÙØ¨Ø§Ø±Ø§Ø©','ÙØµØ± Ã Ø§ÙØ¨Ø±Ø§Ø²ÙÙ Â· ÙØµÙ Ø§ÙÙÙØ§Ø¦Ù'],['Ø§ÙØªØ§Ø±ÙØ®','Ù¡Ù¢ ÙÙÙÙÙ Â· Ù© ÙØ³Ø§Ø¡Ù Â· ÙØ§ÙØ¨ ÙÙ'],
-   ['Ø§ÙØªØ°ÙØ±Ø©',st.vip?'VIP':'Ø¹Ø§Ø¯ÙØ©'],['Ø§ÙØ¥Ø¬ÙØ§ÙÙ',money(price())]].forEach(([k,v])=>{
+  [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · كامب نو'],
+   ['التذكرة',st.vip?'VIP':'عادية'],['الإجمالي',money(price())]].forEach(([k,v])=>{
     const r=el('div','row'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
   });
 }
@@ -322,15 +322,15 @@ function renderSeatGrid(){
   }
   box.innerHTML=h;
   if(meta) meta.innerHTML=
-    `<div><div class="k">Ø§ÙØµÙ</div><div class="v">${ar(st.row)}</div></div>`+
-    `<div><div class="k">Ø§ÙÙÙØ¹Ø¯</div><div class="v">${ar(st.seat)}</div></div>`+
-    `<div><div class="k">Ø§ÙØ³Ø¹Ø±</div><div class="v">${money(price())}</div></div>`;
+    `<div><div class="k">الصف</div><div class="v">${ar(st.row)}</div></div>`+
+    `<div><div class="k">المقعد</div><div class="v">${ar(st.seat)}</div></div>`+
+    `<div><div class="k">السعر</div><div class="v">${money(price())}</div></div>`;
 }
 
 function render(){
   if(st.scr==='stands')renderStands();
   if(st.scr==='blocks')renderBlocks();
-  if(st.scr==='seat')$('#seatLabel').textContent='Ø¨ÙÙÙ '+ar(st.block)+' Â· Ø§Ø®ØªØ± ÙÙØ¹Ø¯Ù';
+  if(st.scr==='seat')$('#seatLabel').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';
   if(st.scr==='seat')renderSeatGrid();
   if(st.scr==='vip')renderVip();
   if(st.scr==='checkout')renderReview();
