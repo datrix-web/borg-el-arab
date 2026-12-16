@@ -1111,14 +1111,15 @@ function initApp() {
     const p = pickNear(nx, ny);
     if (p) pickAt(p);
   });
-  document.getElementById('ticketBtn').onclick = () => applyState('ticket');
-  document.getElementById('arrowBtn').onclick = () => applyState('ticket');
+  document.getElementById('ticketBtn').onclick = () => { startLoop(); applyState('ticket'); };
+  document.getElementById('arrowBtn').onclick = () => { startLoop(); applyState('ticket'); };
   document.getElementById('tourBtn').onclick = () => {
     const el = document.getElementById('hero');
     if (el) el.style.display = 'none';
     canvas.style.display = 'block';
     liveMode = true;
     document.body.classList.add('live');
+    startLoop();
     const toB = new THREE.Vector3(60, 34, 96), tgB = new THREE.Vector3(0, 10, -24);
     const fromB = new THREE.Vector3(0, 78, 168);
     fly = { from: fromB, to: toB,
@@ -1149,6 +1150,19 @@ function initApp() {
     applyState(sec.id === 'vip' ? 'vipview' : 'court');
   };
 
+  const clock = new THREE.Clock();
+  function startLoop() {
+    if (window.__loopOn) return;
+    window.__loopOn = true;
+    (function loop() {
+      requestAnimationFrame(loop);
+      window.__frames = (window.__frames || 0) + 1;
+      const dt = Math.min(0.05, clock.getDelta());
+      stepFly(dt);
+      composer.render();
+    })();
+  }
+
   const photo = Q.get('photo') || '1';
   if (photo !== '0') {
     const el = document.getElementById('hero');
@@ -1173,14 +1187,7 @@ function initApp() {
   }
   if (Q.get('card') === '1') setPanel(SECTIONS[2]);
 
-  const clock = new THREE.Clock();
-  (function loop() {
-    requestAnimationFrame(loop);
-    window.__frames = (window.__frames || 0) + 1;
-    const dt = Math.min(0.05, clock.getDelta());
-    stepFly(dt);
-    composer.render();
-  })();
+  startLoop();
 }
 
 /* ============================== reel mode ============================== */
