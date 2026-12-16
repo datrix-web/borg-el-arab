@@ -2,79 +2,126 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>برج العرب · تذاكر المباريات</title>
-<meta name="description" content="اختر قسمك في استاد برج العرب، شوف منظر مقعدك قبل ما تدفع، واحجز تذكرتك.">
+<title>برج العرب · تذاكر المباريات (نسخة تجريبية غير رسمية)</title>
+<meta name="description" content="نسخة تجريبية غير رسمية: اختر قسمك في استاد برج العرب وشوف منظر مقعدك. الأسعار والمناظر توضيحية، ولا يتم تحصيل أي مبالغ.">
 <style>
 @font-face{font-family:'Cairo';src:url('cairo-400.woff2') format('woff2');font-weight:400;font-display:block}
 @font-face{font-family:'Cairo';src:url('cairo-600.woff2') format('woff2');font-weight:600;font-display:block}
 @font-face{font-family:'Cairo';src:url('cairo-800.woff2') format('woff2');font-weight:800;font-display:block}
 
 *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pad:clamp(12px,2.2vw,44px);
+  --fs-brand:clamp(12px,.55vw + 9.9px,19px);
+  --fs-venue:clamp(8px,.3vw + 6.9px,12px);
+  --fs-pill:clamp(8.5px,.32vw + 7.3px,13px);
+  --fs-label:clamp(7.5px,.22vw + 6.7px,10px);
+  --fs-cardtitle:clamp(17px,.6vw + 14.8px,25px);
+  --fs-cardsub:clamp(8px,.25vw + 7.1px,11px);
+  --fs-btn:clamp(10px,.3vw + 8.9px,14px);
+  --fs-price:clamp(14.5px,.5vw + 12.6px,21px);
+  --cardw:min(430px,calc(100% - 2*var(--pad)));
+  --mark:clamp(19px,1.1vw + 14.9px,30px);
+}
 html,body{height:100%;background:#04060b;color:#fff;font-family:'Cairo',system-ui,'Noto Sans Arabic',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hero{position:fixed;inset:0;display:none;background:url('hero1.jpg') center/cover no-repeat;z-index:1}
 #hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,16,.62) 0%,rgba(4,8,16,.12) 24%,rgba(4,8,16,.10) 56%,rgba(4,8,16,.74) 100%)}
 
 #ui{position:fixed;inset:0;z-index:5;pointer-events:none;font-family:'Cairo',sans-serif}
+#ui:before{content:'';position:absolute;left:0;right:0;top:0;height:24%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,7,14,.42) 0%,rgba(3,7,14,.10) 55%,rgba(3,7,14,0) 100%)}
 #ui button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 /* ---------- top bar ---------- */
-.tb{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;gap:10px;padding:13px 14px 0}
-.brand{display:flex;align-items:flex-start;gap:6px;pointer-events:auto;direction:ltr}
-.brand>div{text-align:left}
-.mark{width:15px;height:15px;border-radius:50%;background:#fff;position:relative;margin-top:1px;flex:0 0 auto;
-  box-shadow:0 2px 10px rgba(0,0,0,.35)}
-.mark:after{content:'';position:absolute;inset:3.6px 2.4px 2.4px 4.4px;border-radius:50% 40% 55% 45%;
-  background:#0a1424;transform:rotate(-18deg)}
-.brand h1{font-size:11px;font-weight:800;line-height:1.15;letter-spacing:-.1px;white-space:nowrap}
-.brand p{font-size:8px;font-weight:600;color:rgba(255,255,255,.62);margin-top:1px;white-space:nowrap}
+.tb{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:clamp(13px,1.5vw,34px) var(--pad) 0}
+.brand{display:flex;align-items:center;pointer-events:auto;flex:0 1 auto;min-width:0}
+.mark{position:relative;flex:0 0 auto;width:var(--mark);height:var(--mark);border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.mark:before{content:'';position:absolute;inset:26%;border-radius:50%;border:1.8px solid #0a1424}
+.mark:after{content:'';position:absolute;right:3.4px;top:3.4px;width:4px;height:4px;border-radius:50%;background:#ffd54a}
+.brandtx{padding-inline-start:8px;border-inline-start:1px solid rgba(255,255,255,.34);margin-inline-start:8px;min-width:0;text-align:right}
+.brand h1{font-size:var(--fs-brand);font-weight:800;line-height:1.2;white-space:nowrap;color:#fff}
+.brand h1 em{font-style:normal;font-weight:800;color:#ffd54a}
+.brand p{font-size:var(--fs-venue);font-weight:600;color:rgba(255,255,255,.62);margin-top:2.5px;white-space:nowrap;line-height:1}
+.pills{display:flex;align-items:center;gap:5px;pointer-events:auto;flex:0 0 auto;margin-top:1px}
+.pill{display:inline-flex;align-items:center;gap:4px;background:rgba(9,15,26,.52);border:1px solid rgba(255,255,255,.16);
+  border-radius:99px;padding:.55em .95em;font-size:var(--fs-pill);font-weight:700;color:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);line-height:1;white-space:nowrap}
+.pill .dot{width:4px;height:4px;border-radius:50%;background:#41e08a;box-shadow:0 0 6px #41e08a}
+.pips{display:none}
 
-.mid{position:absolute;left:50%;top:13px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;pointer-events:auto}
-.pips{display:flex;align-items:center;gap:3px}
-.pip{width:11px;height:6.5px;border-radius:99px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.22)}
-.pip.on{background:rgba(255,255,255,.9);border-color:#fff}
-.deg{font-size:6.5px;font-weight:800;letter-spacing:.2px;color:#fff;background:rgba(255,255,255,.16);
-  border:1px solid rgba(255,255,255,.26);border-radius:99px;padding:2.5px 5px;line-height:1;margin-inline-start:2px}
+/* ---------- price tooltip on the bowl ---------- */
+.tip{position:absolute;left:50%;top:36%;transform:translate(-50%,-100%);display:flex;flex-direction:column;
+  align-items:center;gap:4px;pointer-events:none;transition:opacity .3s}
+body.seatpick .tip{opacity:0}
+.tiplabel{background:rgba(8,12,20,.6);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:.45em 1em;
+  font-size:var(--fs-label);font-weight:700;color:rgba(255,255,255,.88);backdrop-filter:blur(8px);line-height:1;white-space:nowrap}
+.tipval{display:inline-flex;align-items:baseline;gap:.25em;background:#fff;color:#0a1220;border-radius:99px;
+  padding:.42em .8em;box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.5);line-height:1;white-space:nowrap}
+.tipval b{font-size:var(--fs-price);font-weight:800;letter-spacing:-.2px}
+.tipval span{font-size:calc(var(--fs-price)*.62);font-weight:800;color:rgba(10,18,32,.72)}
+.tipstem{width:1px;height:9px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
 
-.match{position:absolute;right:14px;top:13px;text-align:right;pointer-events:auto}
-.match b{display:block;font-size:10.5px;font-weight:800;line-height:1.15}
-.match small{display:block;font-size:8px;font-weight:600;color:rgba(255,255,255,.66);margin-top:1.5px}
-.play{display:inline-flex;align-items:center;gap:3px;margin-top:5px;background:#1e6bff;color:#fff;
-  border-radius:99px;padding:3.5px 8px 3.5px 7px;font-size:8.5px;font-weight:700;line-height:1;
-  box-shadow:0 4px 14px rgba(30,107,255,.45)}
-.play svg{width:7px;height:7px;fill:#fff}
+/* ---------- bottom card ---------- */
+.bcard{position:absolute;left:auto;right:var(--pad);bottom:var(--pad);width:var(--cardw);display:flex;align-items:center;gap:9px;padding:clamp(9px,.9vw,16px) clamp(10px,1vw,18px);
+  border-radius:15px;background:rgba(5,10,17,.46);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px);
+  pointer-events:auto;transition:opacity .3s,transform .3s}
+body.seatpick .bcard{opacity:0;transform:translateY(10px);pointer-events:none}
+.thumb{flex:0 0 auto;width:clamp(38px,3.2vw,58px);height:clamp(38px,3.2vw,58px);border-radius:10px;background:linear-gradient(155deg,#31465e,#0e1621);
+  border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;overflow:hidden}
+.thumb svg{width:52%;height:52%;stroke:rgba(255,255,255,.8);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bctext{flex:1 1 auto;min-width:0}
+.bclabel{font-size:var(--fs-label);font-weight:700;letter-spacing:.5px;color:rgba(255,255,255,.5);line-height:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bctitle{font-size:var(--fs-cardtitle);font-weight:800;line-height:1.15;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcsub{font-size:var(--fs-cardsub);font-weight:600;color:rgba(255,255,255,.5);margin-top:2px;line-height:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ui .bcbtn{flex:0 0 auto;background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:99px;
+  padding:.8em 1.3em;font-size:var(--fs-btn);font-weight:800;line-height:1;white-space:nowrap;backdrop-filter:blur(8px)}
+#ui .bcarrow{display:none;flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.22);display:grid;place-items:center}
+.bcarrow svg{width:10px;height:10px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- bottom left ---------- */
-.bl{position:absolute;left:14px;bottom:27px;pointer-events:auto;transition:opacity .3s,transform .3s}
-body.seatpick .bl{opacity:0;transform:translateY(12px);pointer-events:none}
-body.seatpick .icol{opacity:0;pointer-events:none;transition:.25s}
-body.seatpick .ticketrow{opacity:0;pointer-events:none;transition:.25s}
-.chips{display:flex;align-items:center;gap:5px;margin-bottom:9px}
-.chip{display:inline-flex;align-items:center;gap:4px;background:rgba(9,15,26,.52);border:1px solid rgba(255,255,255,.16);
-  border-radius:99px;padding:4px 9px;font-size:9.5px;font-weight:700;color:rgba(255,255,255,.92);
-  backdrop-filter:blur(8px);letter-spacing:.1px;line-height:1;white-space:nowrap}
-.chip .dot{width:4px;height:4px;border-radius:50%;background:#41e08a;box-shadow:0 0 6px #41e08a}
-.headline{font-size:40px;font-weight:800;line-height:.95;letter-spacing:-1.2px;text-align:left;
-  text-shadow:0 2px 22px rgba(0,0,0,.5);margin-bottom:7px}
-.hint{font-size:9px;font-weight:600;color:rgba(255,255,255,.58);text-align:left;letter-spacing:.1px}
-
-/* ---------- bottom right ---------- */
-.br{position:absolute;right:14px;bottom:22px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:auto}
-.icol{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
-.ibtn{width:26px;height:26px;border-radius:7px;background:rgba(9,15,26,.5);border:1px solid rgba(255,255,255,.16);
+/* ---------- bottom right icon cluster ---------- */
+.br{position:absolute;right:var(--pad);bottom:calc(var(--pad) + clamp(74px,7vw,96px));pointer-events:auto;transition:opacity .3s}
+body.seatpick .br{opacity:0;pointer-events:none}
+.icol{display:flex;flex-direction:row;gap:5px;align-items:center}
+#ui .ibtn{width:clamp(26px,2.2vw,40px);height:clamp(26px,2.2vw,40px);border-radius:8px;background:rgba(9,15,26,.5);border:1px solid rgba(255,255,255,.16);
   display:grid;place-items:center;backdrop-filter:blur(8px)}
-.ibtn svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ticketrow{display:flex;align-items:center;gap:5px}
-.ticket{background:#fff;color:#0a1220;border-radius:99px;padding:7px 13px;font-size:10.5px;font-weight:800;line-height:1;
-  box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.arrow{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;
-  box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.arrow svg{width:11px;height:11px;stroke:#0a1220;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ui .ibtn svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- bottom credit ---------- */
-.credit{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:6px;font-weight:600;
-  letter-spacing:.6px;color:rgba(255,255,255,.4);pointer-events:none}
+
+/* ---------- section list (seat map screen) ---------- */
+.seclist{position:absolute;right:12px;top:80px;width:172px;display:none;flex-direction:column;gap:6px;pointer-events:auto}
+body.choosing .seclist{display:flex}
+.secrow{display:grid;grid-template-columns:1fr auto;gap:2px 6px;text-align:start;
+  background:rgba(6,11,19,.52);border:1px solid rgba(255,255,255,.10);border-radius:11px;padding:7px 9px;
+  backdrop-filter:blur(10px);transition:.2s}
+.secrow .secname{font-size:9.5px;font-weight:800;color:#fff;line-height:1.2}
+.secrow .secsub{font-size:7px;font-weight:600;color:rgba(255,255,255,.5);grid-column:1;line-height:1}
+.secrow b{grid-row:1/3;align-self:center;font-size:11px;font-weight:800;color:#ffd54a;line-height:1}
+.secrow.on{background:rgba(255,213,74,.15);border-color:rgba(255,213,74,.55)}
+.secrow.on .secname{color:#ffd54a}
+body.seatpick .seclist{display:none}
+
+
+/* ---------- inside-bowl screen ---------- */
+.brandwrap{display:flex;align-items:center;gap:8px;min-width:0}
+.goldpill{display:none;align-items:center;background:linear-gradient(180deg,#f3dda6,#d9b25e);color:#2a1f06;
+  border-radius:99px;padding:.55em 1em;font-size:var(--fs-pill);font-weight:800;line-height:1;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(217,178,94,.38)}
+body.choosing .goldpill{display:inline-flex}
+body.choosing .bcard{opacity:0;transform:translateY(10px);pointer-events:none}
+body.choosing .tip{opacity:0}
+.seclist{display:none}
+
+@media (min-aspect-ratio:1/1){
+  .br{left:var(--pad);right:auto;bottom:var(--pad)}
+}
+/* ---------- drag hint ---------- */
+.hint{display:none}
 
 /* ---------- ticket card ---------- */
 .card{position:absolute;left:14px;right:14px;bottom:24px;background:rgba(10,17,28,.8);border:1px solid rgba(255,255,255,.14);
@@ -126,47 +173,51 @@ body.reel canvas#gl{position:absolute;inset:0;width:1440px;height:2560px}
 
 <div id="ui">
   <header class="tb">
+    <div class="brandwrap">
     <div class="brand">
       <div class="mark"></div>
-      <div>
-        <h1>عمنية إنفيتيشنال 2027</h1>
-        <p>عمنية أرينا · ملبورن</p>
+      <div class="brandtx">
+        <h1>برج العرب <em>2027</em></h1>
+        <p>استاد برج العرب · الإسكندرية</p>
       </div>
     </div>
-    <div class="mid">
-      <div class="pips" id="pips"></div>
-      <div class="deg">360°</div>
+    <span class="goldpill" id="goldPill">قسم 49</span>
     </div>
-    <div class="match">
-      <b>نهائي فردي الرجال</b>
-      <small>الأحد ١ مارس · الجلسة الليلية</small>
-      <button class="play" id="tourBtn"><svg viewBox="0 0 10 10"><path d="M1 0.6v8.8L9 5z"/></svg>جولة في الملعب</button>
+    <div class="pills">
+      <span class="pill"><i class="dot"></i><span id="cStatus">جولة مباشرة</span></span>
+      <span class="pill" id="cDate">٢٧ فبراير</span>
     </div>
+    <div class="pips" id="pips"></div>
   </header>
 
-  <div class="bl">
-    <div class="chips">
-      <span class="chip"><i class="dot"></i><span id="cStatus">جولة مباشرة</span></span>
-      <span class="chip" id="cSection">قسم 49</span>
-      <span class="chip" id="cDate">الجمعة ٢٧ فبراير</span>
-    </div>
-    <div class="headline" id="headline">منظر مقعدك</div>
-    <div class="hint" id="hint">اسحب للنظر حواليك · اسكرول للتقريب</div>
+
+
+  <div class="tip" id="tip">
+    <div class="tiplabel" id="cSection">قسم 49</div>
+    <div class="tipval"><b id="tipPrice">٤٥٠</b><span>ج</span></div>
+    <div class="tipstem"></div>
   </div>
+
+  <div class="hint" id="hint">اسحب للنظر حواليك · اسكرول للتقريب</div>
 
   <div class="br">
     <div class="icol">
       <button class="ibtn" title="تكبير"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg></button>
-      <button class="ibtn" title="تدوير"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
       <button class="ibtn" title="طبقات"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
-    </div>
-    <div class="ticketrow">
-      <button class="ticket" id="ticketBtn">عرض التذكرة</button>
-      <button class="arrow" id="arrowBtn"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+      <button class="ibtn playbtn" id="tourBtn" title="جولة في الملعب"><svg viewBox="0 0 10 10"><path d="M1.4 0.6v8.8L8.8 5z" fill="#fff" stroke="none"/></svg></button>
     </div>
   </div>
 
-  <div class="credit">استاد برج العرب · ستاد الجيش المصري · الإسكندرية</div>
+  <div class="bcard">
+    <div class="thumb"><svg viewBox="0 0 24 24"><path d="M6 19v-4h12v4"/><path d="M6 15V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"/><path d="M4 19h16"/></svg></div>
+    <div class="bctext">
+      <div class="bclabel">منظر المقعد</div>
+      <div class="bctitle" id="headline">شوف ملعبك من مكانك</div>
+      <div class="bcsub">من ٢٥٠ جنيه · بدون رسوم خدمة</div>
+    </div>
+    <button class="bcbtn" id="ticketBtn">اختار مقعد</button>
+    <button class="bcarrow" id="arrowBtn" style="display:none"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+  </div>
 </div>
 
 <aside class="card" id="card">
@@ -182,7 +233,18 @@ body.reel canvas#gl{position:absolute;inset:0;width:1440px;height:2560px}
   <div class="caption" id="caption">مستقبل التذاكر <span><img src="tw/1f39f.svg" width="30" height="30" alt=""><img src="tw/26bd.svg" width="30" height="30" alt=""></span></div>
 </div>
 
+<script>
+(function(){var p=document.getElementById('pPrice'),t=document.getElementById('tipPrice');
+if(p&&t)new MutationObserver(function(){t.textContent=p.textContent;}).observe(p,{childList:true,characterData:true,subtree:true});})();
+</script>
+<div id="demoNote">نسخة تجريبية غير رسمية · الأسعار والمناظر توضيحية ولا يتم تحصيل أي مبالغ</div>
+<style>
+#demoNote{position:fixed;left:0;right:0;bottom:2px;text-align:center;pointer-events:none;z-index:1;
+  font:500 10px/1.4 Cairo,system-ui,sans-serif;color:rgba(198,216,232,.40);letter-spacing:.1px;
+  text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media (max-width:520px){#demoNote{font-size:9px;bottom:1px}}
+</style>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
-<script type="module" src="app.js?v=13"></script>
+<script type="module" src="app.js?v=14"></script>
 </body>
 </html>
