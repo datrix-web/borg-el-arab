@@ -1120,12 +1120,12 @@ function initApp() {
     liveMode = true;
     document.body.classList.add('live');
     startLoop();
-    const toB = new THREE.Vector3(60, 34, 96), tgB = new THREE.Vector3(0, 10, -24);
+    const toB = new THREE.Vector3(30, 29, 86), tgB = new THREE.Vector3(0, 8, 0);
     const fromB = new THREE.Vector3(0, 78, 168);
     fly = { from: fromB, to: toB,
             fromT: new THREE.Vector3(0, 30, 40), toT: tgB,
             k: 0, dur: 1.4, t0: performance.now() };
-    camera.position.copy(fromB); camera.lookAt(0, 30, 40);
+    camera.position.copy(fromB); camera.lookAt(0, 20, 30);
     camState.tgt.copy(tgB); camState.fov = 34;
     camera.fov = 34; camera.updateProjectionMatrix();
     document.getElementById('headline').textContent = 'اختار مقعدك';
