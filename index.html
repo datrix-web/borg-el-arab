@@ -761,15 +761,15 @@ const STANDS=[
 const SOLD=[104,109,111];
 /* the block is chosen on the bowl once the bowl plate carries the hotspots; until then each stand
    opens on its own default block, so the flow never asks for a block it cannot show */
-const DEFBLOCK={N:101,S:103,E:105,W:107};
-const st={stand:null,block:null,row:11,seat:6,vip:false,picked:false,vseat:null,cat:null,scr:'stands'};
+const DEFBLOCK={N:102,S:102,E:102,W:102};
+const st={stand:null,block:102,row:11,seat:6,vip:false,picked:false,vseat:null,cat:null,scr:'stands'};
 const $=s=>document.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
 /* one image path per step: swap a plate by editing this map */
 const PLATES = {
   bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'},
-  crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'},
+  crowd: {d:'plate_crowd_1440.jpg', m:'plate_crowd_1440.jpg'},
   seat:  {d:'plate_bowl_1440x918.jpg', m:'plate_phone_bowl2.jpg'},
   stands:{d:'plate_stands_1440.jpg', m:'plate_stands_1440.jpg'},
   tier:  {d:'plate_tierband_1440.jpg', m:'plate_tierband_1440.jpg'},
