@@ -315,9 +315,11 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 const PLATES = {
   bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'},
   crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'},
-  seat:  {d:'plate_seat_wide.jpg',  m:'plate_phone_seat.jpg'}
+  seat:  {d:'plate_seat_wide.jpg',  m:'plate_phone_seat.jpg'},
+  check: {d:'plate_crowd_wide.jpg', m:'plate_phone_bowl2.jpg'},
+  arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
-const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'seat', vip:'bowl', checkout:'bowl', done:'bowl' };
+const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'seat', vip:'bowl', checkout:'check', done:'arrival' };
 function setPlate(s){
   const p = PLATES[PLATE_FOR[s]] || PLATES.bowl;
   const img = document.getElementById('photo');
