@@ -446,10 +446,10 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt.on{display:grid}
 .tkt .tr{background:rgba(5,35,159,.96)}
 .tkt.vipcard .tr{background:repeating-linear-gradient(90deg,rgba(190,215,235,.07) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,#111823 0%,#0a0f16 100%)}
-.torg{display:none}
+.torg,.tgrn{display:none}
 .tkt.vipcard.booked{grid-template-columns:2.55fr 11px 1fr}
 .tkt.vipcard.booked .tr{position:relative;background:
-  repeating-linear-gradient(45deg,rgba(222,232,236,.14) 0 1px,rgba(255,255,255,0) 1px 4px),
+  repeating-linear-gradient(45deg,rgba(222,232,236,.12) 0 1px,rgba(255,255,255,0) 1px 3px),
   linear-gradient(180deg,#18202d 0%,#0e141e 100%);
   box-shadow:inset 1px 0 0 rgba(240,246,236,.55),inset -1px 0 0 rgba(240,246,236,.40)}
 .tkt.vipcard.booked .tmap{display:block;margin:30px auto 0;width:150px;height:141px}
@@ -461,7 +461,8 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt.vipcard.booked .tmap rect[fill]{x:25px;y:51px;width:90px;height:38px;rx:11px;fill:#31c47a;stroke:rgba(246,242,224,.92);stroke-width:2}
 .tkt.vipcard.booked .tmap g{display:none}
 .tkt.vipcard.booked #tseg{display:none}
-.tkt.vipcard.booked .tmap rect.torg{x:57px;y:24px;width:26px;height:11px;rx:3.5px;fill:#e8862f;stroke:none;display:block}
+.tkt.vipcard.booked .tmap rect.torg{x:57px;y:40px;width:26px;height:11px;rx:3.5px;fill:#e8862f;stroke:none;display:block}
+.tkt.vipcard.booked .tmap rect.tgrn{x:25px;y:51px;width:90px;height:38px;rx:11px;display:block}
 .tkt.vipcard.booked .tcat,.tkt.vipcard.booked .tcr{color:rgba(246,242,224,.92)}
 .tkt.vipcard:not(.booked) .tr{background:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(160deg,rgba(118,124,118,.56) 0%,rgba(86,92,90,.64) 100%);backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05)}
 .tkt.vipcard{grid-template-columns:3.27fr 11px 1fr;
@@ -789,6 +790,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
       </g>
       <line id="tseg" x1="70" y1="60" x2="70" y2="80" stroke="#e9e4d2" stroke-width="3" stroke-linecap="round"/>
       <rect class="torg" x="57" y="33" width="26" height="11" rx="3.5" fill="#e8862f"/>
+      <rect class="tgrn" x="56" y="56" width="28" height="28" rx="7" fill="none" stroke="rgba(246,242,224,.95)" stroke-width="2.2"/>
     </svg>
     <div class="tcat" id="tcat">VIP · HOSPITALITY</div>
     <div class="tbcode"></div>
