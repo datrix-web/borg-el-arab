@@ -196,7 +196,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .rail .row .n{font-size:12.5px}
   .rail .row .m{font-size:9.5px;margin-top:1px}
   .rail .row .p{font-size:11.5px}
-  #s-stands .rail{top:auto;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:none}
+  #s-stands .rail,#s-seat .rail{top:auto;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:none}
 }
 
 /* --- C: full-bleed plates, floating cards, no dark side panel --- */
@@ -314,9 +314,10 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 /* one image path per step: swap a plate by editing this map */
 const PLATES = {
   bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'},
-  crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'}
+  crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'},
+  seat:  {d:'plate_seat_wide.jpg',  m:'plate_phone_seat.jpg'}
 };
-const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'bowl', vip:'bowl', checkout:'bowl', done:'bowl' };
+const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'seat', vip:'bowl', checkout:'bowl', done:'bowl' };
 function setPlate(s){
   const p = PLATES[PLATE_FOR[s]] || PLATES.bowl;
   const img = document.getElementById('photo');
