@@ -383,6 +383,64 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   #s-stands .rail .row .p{font-size:11px}
   .card{min-height:64px}
 }
+
+/* ---- ticket card (reel 28-32s) ---- */
+.tkt{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:5;display:none;
+  width:min(560px,50vw);aspect-ratio:2.15/1;border-radius:18px;overflow:hidden;
+  grid-template-columns:1.16fr 11px 1fr;
+  background:rgba(9,15,17,.84);border:1px solid rgba(232,242,238,.30);
+  box-shadow:0 34px 80px rgba(0,0,0,.66),0 0 140px 50px rgba(140,120,255,.10),0 0 100px 12px rgba(90,230,180,.09),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1)}
+.tkt.on{display:grid}
+.tkt:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.055) 0 1px,transparent 1px 8px)}
+.tl{padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0;position:relative}
+.tlg{width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.30);
+  display:grid;place-items:center;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#fff;
+  background:rgba(255,255,255,.07);flex:none}
+.tey{margin-top:13px;font-size:10px;color:#cfdedb;line-height:1.3}
+.tt{font-size:25px;font-weight:800;color:#fff;line-height:1.15;margin-top:4px}
+.tdiv{height:1px;background:rgba(255,255,255,.16);margin:auto 0 9px}
+.tkv{display:flex;flex-direction:column;gap:1px;margin-bottom:7px}
+.tkv .k{font-size:9.5px;color:#a8bfbb}
+.tkv .v{font-size:15px;font-weight:800;color:#fff;line-height:1.2}
+.tperf{background:linear-gradient(180deg,rgba(170,220,255,.12),rgba(150,215,255,.8),rgba(170,220,255,.12))}
+.tr{padding:12px 12px 10px;display:flex;flex-direction:column;align-items:center;
+    justify-content:space-between;gap:6px;position:relative;min-width:0}
+.tmap{width:100%;height:auto;display:block}
+.tcat{font-size:8.5px;letter-spacing:.16em;color:#c3d6d2;text-align:center;line-height:1.3}
+.tbar{width:80%;height:24px;border-radius:2px;opacity:.92;
+  background:repeating-linear-gradient(90deg,#efe7cf 0 2px,transparent 2px 4px,#efe7cf 4px 5px,transparent 5px 9px)}
+.tcr{font-size:7px;letter-spacing:.1em;color:rgba(240,235,215,.55)}
+.tbooked{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);
+  border:2px solid #2ee6a8;color:#3bf0b0;font-size:21px;font-weight:800;padding:7px 16px;border-radius:12px;
+  background:rgba(8,40,32,.6);letter-spacing:.02em;white-space:nowrap;
+  text-shadow:0 0 18px rgba(46,230,168,.55);box-shadow:0 0 0 4px rgba(46,230,168,.10),0 10px 30px rgba(0,0,0,.45)}
+.tkt.booked .tbooked{display:block}
+.tkt.booked .tt,.tkt.booked .tey{opacity:0}
+.tktbar{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;z-index:6;display:none}
+.tktbar.on{display:block}
+.tktbtn{height:50px;padding:0 28px;border-radius:999px;border:1px solid rgba(205,238,232,.30);
+  background:rgba(6,14,17,.82);color:#fff;font:800 15px/1 inherit;cursor:pointer;
+  box-shadow:0 14px 34px rgba(0,0,0,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tktbtn:active{transform:scale(.98)}
+@media (max-width:859px){
+  .tkt{width:calc(100% - 32px);top:44%;border-radius:14px;grid-template-columns:1.16fr 9px 1fr}
+  .tl{padding:11px 11px 10px}
+  .tlg{width:25px;height:25px;font-size:8px;border-radius:7px}
+  .tey{font-size:8.5px;margin-top:9px}
+  .tt{font-size:18px}
+  .tdiv{margin:8px 0 7px}
+  .tkv{margin-bottom:5px}
+  .tkv .k{font-size:8px} .tkv .v{font-size:12px}
+  .tr{padding:8px 8px 7px;gap:4px}
+  .tcat{font-size:7px;letter-spacing:.1em}
+  .tbar{height:16px}
+  .tcr{font-size:6px}
+  .tbooked{font-size:14px;padding:5px 11px;border-width:1.5px;border-radius:9px}
+  .tktbtn{height:44px;font-size:14px;padding:0 22px}
+}
+
 </style>
 </head>
 <body>
@@ -442,6 +500,35 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   </section>
 
   <div class="card" id="card"></div>
+<div class="tkt" id="tkt" aria-hidden="true">
+  <div class="tl">
+    <span class="tlg">K34</span>
+    <div class="tey" id="tey">بطولة الأمم ٢٠٣٤ · نصف النهائي</div>
+    <div class="tt" id="tt">بلوك ١٠١</div>
+    <div class="tdiv"></div>
+    <div class="tkv"><span class="k">الصف · المقعد</span><span class="v" id="trs">١٧ · ٤</span></div>
+    <div class="tkv"><span class="k">الإجمالي</span><span class="v" id="ttot">٢٧٠٠ جنيه</span></div>
+    <div class="tbooked">تم الحجز</div>
+  </div>
+  <div class="tperf"></div>
+  <div class="tr">
+    <svg class="tmap" viewBox="0 0 220 130" fill="none" aria-hidden="true">
+      <rect x="10" y="14" width="200" height="102" rx="26" stroke="rgba(240,235,215,.72)" stroke-width="1.6"/>
+      <rect x="31" y="29" width="158" height="72" rx="19" stroke="rgba(240,235,215,.5)" stroke-width="1.2"/>
+      <rect x="53" y="44" width="114" height="42" rx="11" stroke="rgba(240,235,215,.34)" stroke-width="1"/>
+      <rect x="74" y="53" width="72" height="24" rx="5" fill="#2fa36a"/>
+      <line x1="110" y1="53" x2="110" y2="77" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+      <circle cx="110" cy="65" r="7" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+      <rect id="tmark" x="95" y="6" width="30" height="15" rx="4" fill="#f2a13c"/>
+      <text id="tmarkT" x="110" y="17" text-anchor="middle" font-size="9" font-weight="700" fill="#241a08">E</text>
+    </svg>
+    <div class="tcat" id="tcat">VIP · ضيافة</div>
+    <div class="tbar"></div>
+    <div class="tcr">صادر من K34</div>
+  </div>
+</div>
+<div class="tktbar" id="tktbar"><button class="tktbtn" id="tktbtn" type="button">تأكيد الحجز</button></div>
+
 </div>
 <script>
 const AR='٠١٢٣٤٥٦٧٨٩';
@@ -624,6 +711,28 @@ function renderCard(){
       <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="reset()">حجز تاني</button></div>`;
   }
 }
+
+function renderTicket(){
+  const t=$('#tkt'); if(!t) return;
+  const on=(st.scr==='checkout'||st.scr==='done');
+  const booked=(st.scr==='done');
+  t.classList.toggle('on',on); t.classList.toggle('booked',booked);
+  $('#tktbar').classList.toggle('on',on);
+  $('#card').style.display=on?'none':'';
+  document.querySelectorAll('#s-checkout .rail,#s-done .rail').forEach(r=>{r.style.display=on?'none':'';});
+  if(!on) return;
+  $('#tey').textContent='بطولة الأمم ٢٠٣٤ · نصف النهائي';
+  $('#tt').textContent=(st.vip?'VIP · ':'')+'بلوك '+ar(st.block);
+  $('#trs').textContent='صف '+ar(st.row)+' · مقعد '+seatNum(st.seat);
+  $('#ttot').textContent=money(price());
+  $('#tcat').textContent=(st.vip?'VIP · ضيافة':'المدرج · '+standName());
+  $('#tmark').setAttribute('fill',booked?'#2ee6a8':'#f2a13c');
+  $('#tmarkT').textContent=booked?'\u2713':'E';
+  $('#tmarkT').setAttribute('fill',booked?'#06231a':'#241a08');
+  $('#tktbtn').textContent=booked?'حجز تاني':'تأكيد الحجز';
+  $('#tktbtn').onclick=()=>{ if(booked){reset();} else {nav('done');} };
+}
+
 function standName(){const s=STANDS.find(x=>x.id===st.stand);return s?s.name:'المدرج';}
 function renderVip(){
   const box=$('#opts'); box.innerHTML='';
@@ -732,6 +841,7 @@ function render(){
   if(st.scr==='checkout')renderReview();
   if(st.scr==='done')renderDone();
   renderCard();
+  renderTicket();
 }
 function reset(){st.stand=null;st.block=null;st.vip=false;nav('stands');}
 $('#back').onclick=()=>{const o={blocks:'stands',seat:'blocks',vip:'seat',checkout:'vip',done:'checkout'};nav(o[st.scr]||'stands');};
