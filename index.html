@@ -677,14 +677,18 @@ const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'seat', vip:'vip', check
 /* one entry per step that has a loop: src is the chain the browser tries in order, pd/pm the poster
    per width (frame 0 of the loop), phone:false keeps the phone on its plate and downloads no loop. */
 const VIDEOS = {
-  stands:{src:['stands_loop_5s_1440.mp4'], pd:'stands_poster_1440.jpg', pm:null, phone:false},
+  stands:{src:['hero_1440x896.mp4','hero_832x518.mp4','hero_720x448.mp4'],
+          phone_src:['hero_phone_552x1196.mp4'],
+          pd:'hero_1440x896_poster.jpg', pm:null, phone:true},
   seat:  {src:['seat_loop_6s_1440.mp4','seat_loop_6s_720.mp4','seat_loop_6s_832.mp4'],
           pd:'seat_poster_1440.jpg', pm:'phone_loop_poster_768x1365.jpg', phone:true}
 };
 let vidStep = null;
 function videoSrc(s){
   const v=VIDEOS[s]; if(!v) return null;
-  return (v.phone||matchMedia('(min-width:860px)').matches) ? v.src : null;
+  const wide=matchMedia('(min-width:860px)').matches;
+  if(v.phone_src && !wide) return v.phone_src;   /* phone never pulls the 1440 file */
+  return (v.phone||wide) ? v.src : null;
 }
 /* the poster is the loop's own first frame, so the swap from plate to loop never shows an empty frame;
    a step with no poster of its own falls back to its plate */
