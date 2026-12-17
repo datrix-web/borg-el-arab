@@ -28,10 +28,9 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .top{position:absolute;top:14px;right:14px;left:14px;display:flex;align-items:center;justify-content:space-between;z-index:4}
 .step{font-size:10.5px;font-weight:800;letter-spacing:.6px;color:#08120f;background:rgba(255,255,255,.92);
       border-radius:20px;padding:4px 10px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
-.mark{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.4px;color:#eaf7f2}
-.mark i{width:26px;height:26px;border-radius:6px;display:block;
-        background:linear-gradient(135deg,#2bffc8 0 34%,#3aa7ff 34% 67%,#ff9d3a 67% 100%);
-        box-shadow:0 0 14px rgba(43,255,200,.42)}
+.mark{display:flex;flex-direction:column;align-items:center;gap:2px;color:#eaf7f2}
+.mark .ribbon{width:44px;height:30px;display:block;filter:drop-shadow(0 0 10px rgba(43,255,200,.35))}
+.mark .wm{font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#dff3ee;white-space:nowrap}
 
 .scr{position:absolute;inset:0;z-index:3;display:none;padding:58px 14px 250px}
 .rail{position:absolute;left:-14px;right:auto;top:50%;transform:translateY(-50%);width:calc(100% - 10px);
@@ -126,7 +125,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .go{height:40px;font-size:14px;flex:0 0 58%;border-radius:10px}
   .back{top:20px;right:108px;left:auto;width:32px;height:32px;font-size:16px;line-height:30px}
   .top{top:20px;right:44px;left:44px}
-  .mark{font-size:16px;letter-spacing:.6px} .mark i{width:34px;height:34px;border-radius:7px}
+  .mark .ribbon{width:58px;height:40px} .mark .wm{font-size:10px;letter-spacing:.16em}
   .tick{width:52px;height:52px;font-size:26px;line-height:50px;margin:16px 0 0}
   .pin{margin-top:14px}
 }
@@ -398,9 +397,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .tkt:before{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(45deg,rgba(255,255,255,.055) 0 1px,transparent 1px 8px)}
 .tl{padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0;position:relative}
-.tlg{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.30);
-  display:grid;place-items:center;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#fff;
-  background:rgba(255,255,255,.07);flex:none}
+.tlg{width:44px;height:34px;display:block;align-self:flex-end;flex:none}
+.tlg .ribbon{width:44px;height:34px;display:block}
 .tey{margin-top:16px;font-size:10px;color:#cfdedb;line-height:1.3}
 .tt{font-size:25px;font-weight:800;color:#fff;line-height:1.15;margin-top:4px}
 .tdiv{height:1px;background:rgba(255,255,255,.16);margin:auto 0 9px}
@@ -461,7 +459,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .stephead .hr i{width:34px;height:1px;background:rgba(255,255,255,.55)}
 .stephead .hr b{width:6px;height:6px;background:rgba(255,255,255,.85);transform:rotate(45deg);border-radius:1px}
 @media (min-width:860px){
-  .tkt{top:57%}
+  .tkt{top:50%}
   .stephead{top:52px}
   .stephead .eb{font-size:11px;gap:0}
   .stephead .eb i{width:40px}
@@ -535,7 +533,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   <div class="haze"></div><div class="vig"></div><div class="scrim"></div><div class="grain"></div>
 
   <header class="top">
-    <div class="mark"><i></i>K34</div>
+    <div class="mark"><svg class="ribbon" viewBox="0 0 60 40" aria-hidden="true"><g transform="skewX(-16)"><rect x="10" y="3" width="10" height="34" rx="2.5" fill="#2bffc8"/><rect x="24" y="7" width="10" height="30" rx="2.5" fill="#3aa7ff"/><rect x="38" y="11" width="10" height="26" rx="2.5" fill="#ff9d3a"/></g></svg><span class="wm">K34 · 2034</span></div>
   </header>
   <div class="back" id="back">‹</div>
   <div class="stephead" id="stephead">
@@ -586,7 +584,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   <div class="card" id="card"></div>
 <div class="tkt" id="tkt" aria-hidden="true">
   <div class="tl">
-    <span class="tlg">K34</span>
+    <span class="tlg"><svg class="ribbon" viewBox="0 0 60 40" aria-hidden="true"><g transform="skewX(-16)"><rect x="10" y="3" width="10" height="34" rx="2.5" fill="#2bffc8"/><rect x="24" y="7" width="10" height="30" rx="2.5" fill="#3aa7ff"/><rect x="38" y="11" width="10" height="26" rx="2.5" fill="#ff9d3a"/></g></svg></span>
     <div class="tey" id="tey">بطولة الأمم ٢٠٣٤ · نصف النهائي</div>
     <div class="tt" id="tt">بلوك ١٠١</div>
     <div class="tgrid">
