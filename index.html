@@ -21,7 +21,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .haze{position:absolute;inset:0;pointer-events:none;
       background:linear-gradient(180deg,rgba(6,16,22,.16) 0%,rgba(6,16,22,.05) 13%,rgba(6,16,22,0) 26%)}
 .vig{position:absolute;inset:0;pointer-events:none;background:none}
-.scrim{position:absolute;inset:0;pointer-events:none;background:none}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,.30) 16%,rgba(0,0,0,.12) 28%,rgba(0,0,0,0) 40%)}
 .grain{position:absolute;inset:-40px;pointer-events:none;opacity:.075;mix-blend-mode:overlay;
        background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
 
@@ -253,6 +253,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 #s-seat.on .seattitle{display:block}
 .spots{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;display:none}
 .scr.on .spots{display:block}
+.spot{opacity:0}
+.spot:hover,.spot:focus-visible,.spot.sel{opacity:1}
 .spot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
   border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);
   box-shadow:0 0 0 5px rgba(255,255,255,.07),0 2px 10px rgba(0,0,0,.5);cursor:pointer}
@@ -272,12 +274,15 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
   background:rgba(6,14,17,.74);border:1px solid rgba(205,238,232,.28);
   box-shadow:0 12px 30px rgba(0,0,0,.5)}
-.scr.on .seatpill{display:flex}
+.seatpill.on{display:flex}
 .seatpill svg{width:19px;height:19px;flex:none;color:#8fd8cd}
 .seatpill .col{display:flex;flex-direction:column;line-height:1.18}
 .seatpill .pk{font-size:10px;color:#9fbcb8}
 .seatpill .pv{font-size:13.5px;font-weight:800;color:#fff}
 .seatpill{cursor:pointer}
+.seatpill .ctr{width:27px;height:27px;border-radius:50%;background:#f2a13c;color:#1a1206;
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:0 2px 10px rgba(242,161,60,.45)}
 .seatpill.armed{border-color:rgba(49,240,192,.75)}
 @media (max-width:859px){
   .seattitle{top:46px}
@@ -423,12 +428,12 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .tstrip{width:26px;height:44px;border-radius:2px;opacity:.95;background:repeating-linear-gradient(180deg,#efe7cf 0 2px,transparent 2px 4px,#efe7cf 4px 5px,transparent 5px 8px)}
 .tven{font-size:7.5px;letter-spacing:.06em;color:rgba(255,255,255,.72);text-align:center;line-height:1.35}
 .tcr{font-size:7px;letter-spacing:.1em;color:rgba(240,235,215,.55)}
-.tbooked{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);
-  border:3px solid #2ee6a8;color:#3bf0b0;font-size:34px;font-weight:800;padding:16px 34px;border-radius:16px;
+.tbooked{display:none;position:absolute;left:46%;top:31%;transform:translate(-50%,-50%) rotate(-8deg);
+  border:2.5px solid #2ee6a8;color:#3bf0b0;font-size:24px;font-weight:800;padding:8px 20px;border-radius:13px;
   background:rgba(8,40,32,.62);letter-spacing:.03em;white-space:nowrap;
   text-shadow:0 0 18px rgba(46,230,168,.55);box-shadow:0 0 0 4px rgba(46,230,168,.10),0 10px 30px rgba(0,0,0,.45)}
 .tkt.booked .tbooked{display:block}
-.tkt.booked .tt,.tkt.booked .tey{opacity:0}
+
 .tktbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(50% + 152px);z-index:6;display:none}
 .tktbar.bk{top:auto;bottom:60px}
 .tktbtn.light{background:#f4efe3!important;color:#101a17!important;border:1px solid rgba(0,0,0,.10)!important;
@@ -583,6 +588,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
       <div class="t2"><span class="dot"></span><span>متاح</span><span class="pr" id="tipPr">١,٨٠٠ جنيه</span></div>
     </div><div class="stem"></div></div>
     <div class="seatpill" id="seatpill">
+      <span class="ctr">١</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v1a2 2 0 0 0 0 3v1a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 14.5v-1a2 2 0 0 0 0-3v-1Z"/><path d="M10 7v10" stroke-dasharray="2 3"/></svg>
       <span class="col"><span class="pk">مقعدك</span><span class="pv" id="pillVal">اختر مقعد</span></span>
     </div>
@@ -595,6 +601,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
       <div class="t2"><span class="dot"></span><span>متاح</span><span class="pr" id="vtipPr"></span></div>
     </div><div class="stem"></div></div>
     <div class="seatpill" id="vpill">
+      <span class="ctr">١</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5V11"/><path d="M4 11h16v5H4z"/><path d="M6 16v3M18 16v3"/></svg>
       <span class="col"><span class="pk">كرسيك</span><span class="pv" id="vpillVal">اختر كرسي</span></span>
     </div>
@@ -714,7 +721,7 @@ const PLATES = {
   vip:   {d:'plate_vip_box_1440x918.jpg', m:'plate_vip_box_1440x918.jpg'},
   arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
-const PLATE_FOR = { stands:'bowl', seat:'seat', vip:'vip', checkout:'check', done:'topdown' };
+const PLATE_FOR = { stands:'bowl', seat:'crowd', vip:'vip', checkout:'seat', done:'topdown' };
 /* one entry per step that has a loop: src is the chain the browser tries in order, pd/pm the poster
    per width (frame 0 of the loop), phone:false keeps the phone on its plate and downloads no loop. */
 const VIDEOS = {
@@ -988,7 +995,7 @@ function updateVipPill(){
   const v=$('#vpillVal'), pill=$('#vpill'); if(!v) return;
   const on=st.vseat!=null;
   v.textContent = on ? 'صف '+VIPROW+' · كرسي '+seatNum(st.vseat) : 'اختر كرسي';
-  if(pill){ pill.classList.toggle('armed',on); pill.setAttribute('role','button'); pill.tabIndex=0; }
+  if(pill){ pill.classList.toggle('on',on); pill.classList.toggle('armed',on); pill.setAttribute('role','button'); pill.tabIndex=0; }
 }
 /* object-fit:cover in plate pixels: the same maths the browser uses, so a dot never drifts
    off its seat when the window aspect changes */
@@ -1028,8 +1035,9 @@ function showTip(el0,p){
 }
 function hideTip(){const t=$('#tip'); if(t)t.classList.remove('on');}
 function updatePill(){
-  const v=$('#pillVal'); if(!v) return;
+  const v=$('#pillVal'), pill=$('#seatpill'); if(!v) return;
   v.textContent = st.picked ? 'صف '+ar(st.row)+' · مقعد '+seatNum(st.seat) : 'اختر مقعد';
+  if(pill){ pill.classList.toggle('on',!!st.picked); pill.classList.toggle('armed',!!st.picked); }
 }
 function confirmSeat(){
   if(!st.picked){
@@ -1052,6 +1060,35 @@ function warmNext(s){
   const img=document.getElementById('photo');
   if(img&&!img.complete) img.addEventListener('load',idle,{once:true}); else idle();
 }
+/* S3 reads like the reel: no markers, the tooltip follows the pointer and a click takes that seat */
+function seatAt(x,y){
+  const c=coverRect(); if(!c) return null;
+  const px=(x-c.ox)/c.dw, py=(y-c.oy)/c.dh;
+  if(py<0.36||py>0.99||px<0.02||px>0.98) return null;
+  const row=11+Math.min(6,Math.max(0,Math.floor((py-0.36)/0.09)));
+  let seat=1+Math.floor(px*20);
+  if(seat===5) seat=6;
+  const taken=((row*3+seat)%7===0);
+  return {row, seat, taken};
+}
+function tipAtSeat(x,y,lock){
+  const p=seatAt(x,y), tip=$('#tip'); if(!tip) return;
+  if(!p){ if(!st.picked) hideTip(); return; }
+  st.row=p.row; st.seat=p.seat;
+  $('#tipT1').textContent='صف '+ar(p.row)+' · مقعد '+seatNum(p.seat);
+  const d=tip.querySelector('.t2 .dot'), lab=tip.querySelector('.t2 span:nth-child(2)'), pr=$('#tipPr');
+  if(d) d.style.background=p.taken?'#ff5f6e':'#2bffc8';
+  if(lab) lab.textContent=p.taken?'محجوز':'متاح';
+  if(pr) pr.textContent=p.taken?'':money(price());
+  tip.classList.add('on');
+  const half=tip.offsetWidth/2, h=tip.offsetHeight;
+  tip.style.left=Math.min(Math.max(x,half+8),window.innerWidth-half-8)+'px';
+  tip.style.top=Math.max(6,y-h-14)+'px';
+  if(lock){ st.picked=true; updatePill(); }
+}
+$('#s-seat').addEventListener('pointermove',e=>{ if(st.scr==='seat') tipAtSeat(e.clientX,e.clientY,false); });
+$('#s-seat').addEventListener('pointerleave',()=>{ if(st.scr==='seat'&&!st.picked) hideTip(); });
+$('#s-seat').addEventListener('click',e=>{ if(st.scr!=='seat') return; tipAtSeat(e.clientX,e.clientY,true); });
 window.addEventListener('resize',()=>{if(st.scr==='seat'){placeSpots();fitSpots('#spots');}if(st.scr==='vip'){placeVipSpots();fitSpots('#vspots');}});
 function render(){
   if(st.scr==='stands')renderStands();
