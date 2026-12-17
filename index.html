@@ -354,10 +354,12 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 /* phone: no backdrop-filter at all. Each one is its own compositing layer re-blurring the
    plate behind it; the fill carries the same look without the per-paint cost. */
 @media (max-width:859px){
-  .rail,.card,.row,.blk,.opt{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  /* one blurred surface only: the rail. Everything inside it and the card stay flat. */
+  .card,.row,.blk,.opt{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .rail{backdrop-filter:blur(20px) saturate(1.05)!important;-webkit-backdrop-filter:blur(20px) saturate(1.05)!important}
   /* without the blur the fill has to carry the glass: at .80 the crowd reads through as
      sharp speckle behind the rows, so the panel sits at .94-.97 with a slight gradient */
-  .rail{background:linear-gradient(180deg,rgba(12,20,24,.94) 0%,rgba(7,13,16,.97) 100%)!important;
+  .rail{background:rgba(7,13,16,.78)!important;
         border:1px solid rgba(205,238,232,.20)!important;
         box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)!important}
   #card{background:linear-gradient(180deg,rgba(12,20,24,.95) 0%,rgba(7,13,16,.97) 100%)!important}
