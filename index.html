@@ -462,11 +462,13 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tven{font-size:8.5px;letter-spacing:.02em;color:rgba(255,255,255,.72);text-align:left;line-height:1.35;margin-top:8px}
 .tbcode{width:100%;height:26px;border-radius:2px;opacity:.95;background:repeating-linear-gradient(90deg,#efe7cf 0 2px,transparent 2px 4px,#efe7cf 4px 5px,transparent 5px 8px)}
 .tcr{font-size:7px;letter-spacing:.1em;color:rgba(240,235,215,.55)}
-.tbooked{display:none;position:absolute;left:46%;top:35%;transform:translate(-50%,-50%) rotate(-8deg);
-  border:2.5px solid #2ee6a8;color:#3bf0b0;font-size:24px;font-weight:800;padding:8px 20px;border-radius:13px;
-  background:rgba(8,40,32,.62);letter-spacing:.03em;white-space:nowrap;
-  text-shadow:0 0 18px rgba(46,230,168,.55);box-shadow:0 0 0 4px rgba(46,230,168,.10),0 10px 30px rgba(0,0,0,.45)}
-.tkt.booked .tbooked{display:block}
+.tbooked{display:none;position:absolute;left:50.5%;top:49%;width:44%;height:25%;
+  transform:translate(-50%,-50%) rotate(-8deg);align-items:center;justify-content:center;
+  border:4px solid #2ee6a8;border-radius:8px;color:#3bf0b0;background:transparent;
+  font-size:38px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap;
+  text-shadow:0 0 16px rgba(46,230,168,.40)}
+.tbooked:after{content:"";position:absolute;inset:5px;border:1px solid #2ee6a8;border-radius:4px}
+.tkt.booked .tbooked{display:flex}
 
 .tktbar{position:absolute;left:50%;transform:translateX(-50%);bottom:94px;z-index:6;display:none}
 .tktbar.bk{top:auto;bottom:60px}
@@ -496,7 +498,8 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
   .tcat{font-size:7px;letter-spacing:.1em}
   .tbar{height:16px}
   .tcr{font-size:6px}
-  .tbooked{font-size:20px;padding:9px 18px;border-width:2px;border-radius:11px}
+  .tbooked{font-size:20px;border-width:3px;border-radius:6px}
+  .tbooked:after{inset:4px}
   .tktbar{top:calc(50% + 108px)}
   .tktbtn{height:44px;font-size:14px;padding:0 22px}
 }
@@ -657,8 +660,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
     </div><div class="stem"></div></div>
     <div class="seatpill" id="vpill">
       <span class="ctr">1</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5V11"/><path d="M4 11h16v5H4z"/><path d="M6 16v3M18 16v3"/></svg>
-      <span class="col"><span class="pk">Your VIP seat</span><span class="pv" id="vpillVal">Pick a seat</span></span>
+      <span class="col"><span class="pk">Your VIP seat</span><span class="pv" id="vpillVal">Pick a VIP seat</span></span>
     </div>
   </section>
 
@@ -689,7 +691,6 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
       <div class="tkv"><span class="k">TOTAL</span><span class="v" id="ttot">2,950 SAR</span></div>
     </div>
     <div class="tven" id="tven">Sports City Stadium</div>
-    <div class="tbooked">BOOKED</div>
   </div>
   <div class="tperf"></div>
   <div class="tr">
@@ -712,6 +713,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
     <div class="tbcode"></div>
     <div class="tcr">Powered by K34</div>
   </div>
+  <div class="tbooked">BOOKED</div>
 </div>
 <div class="tktbar" id="tktbar"><button class="tktbtn ghost" id="btnSeat" type="button">Not satisfied? Another seat</button><button class="tktbtn cream" id="btnVip" type="button">Want more? Go VIP</button><button class="tktbtn cream" id="tktbtn" type="button">Confirm</button></div>
 
@@ -775,7 +777,7 @@ const PLATES = {
   bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'},
   crowd: {d:'plate_crowd_1440.jpg', m:'plate_crowd_1440.jpg'},
   seat:  {d:'plate_bowl_1440x918.jpg', m:'plate_phone_bowl2.jpg'},
-  stands:{d:'plate_stands_1440.jpg', m:'plate_stands_1440.jpg'},
+  stands:{d:'plate_stands_1440.jpg?v=63', m:'plate_stands_1440.jpg?v=63'},
   tier:  {d:'plate_tierband_1440.jpg', m:'plate_tierband_1440.jpg'},
   vipt:  {d:'plate_vip_ticket_1440.jpg', m:'plate_vip_ticket_1440.jpg'},
   topdown:{d:'booked_topdown_1440x918.jpg', m:'booked_topdown_1440x918.jpg'},
@@ -872,6 +874,7 @@ function nav(s){
   $('#stephead').classList.remove('nohr');
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
   if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots('#spots');updatePill();hideTip();}
+  if(s==='stands'){standCard(STANDS.find(x=>x.id===st.stand)||STANDS[0]);}
   if(s==='block'){renderBlock();}
   if(s==='vip'){st.vip=true;renderVipSpots();placeVipSpots();fitSpots('#vspots');
     /* the reel opens with a chair already picked: the card sits on it and the pill names it */
@@ -900,9 +903,9 @@ function standCard(s,x,y){
   c.querySelectorAll('.sdots i').forEach((d,i)=>d.style.opacity=s.dots[i]?'1':'.18');
   c.classList.add('on');
   const w=c.offsetWidth,h=c.offsetHeight;
-  const px=(x==null?innerWidth/2:x), py=(y==null?innerHeight/2:y);
-  c.style.left=Math.min(Math.max(px+18,10),innerWidth-w-10)+'px';
-  c.style.top=Math.min(Math.max(py-h/2,10),innerHeight-h-10)+'px';
+  if(x==null){ c.style.left=Math.round(innerWidth*0.319)+'px'; c.style.top=Math.round(innerHeight*0.318)+'px'; return; }
+  c.style.left=Math.min(Math.max(x+18,10),innerWidth-w-10)+'px';
+  c.style.top=Math.min(Math.max(y-h/2,10),innerHeight-h-10)+'px';
 }
 function renderStands(){
   const hc=$('#hcard');
@@ -1085,10 +1088,10 @@ function showVipTip(el0,p){
 }
 function hideVipTip(){const t=$('#vtip'); if(t)t.classList.remove('on');}
 function updateVipPill(){
-  const v=$('#vpillVal'), pill=$('#vpill'); if(!v) return;
-  const on=st.vseat!=null;
-  v.textContent = on ? ('Row '+VIPROW+' · Seat '+seatNum(st.vseat)) : 'Pick a seat';
-  if(pill){ pill.classList.toggle('on',on); pill.classList.toggle('armed',on); pill.setAttribute('role','button'); pill.tabIndex=0; }
+  /* the reel never changes this line during S5: the same pill as S3, dashed ring, fixed copy */
+  const pill=$('#vpill'); if(!pill) return;
+  pill.classList.add('on'); pill.classList.remove('armed');
+  pill.setAttribute('role','button'); pill.tabIndex=0;
 }
 /* object-fit:cover in plate pixels: the same maths the browser uses, so a dot never drifts
    off its seat when the window aspect changes */
