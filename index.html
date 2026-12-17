@@ -387,7 +387,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .tkt{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:5;display:none;
   width:min(605px,42vw);aspect-ratio:2.15/1;border-radius:18px;overflow:hidden;
   grid-template-columns:1.16fr 11px 1fr;
-  background:rgba(9,15,17,.84);border:1px solid rgba(232,242,238,.30);
+  background:rgb(5,35,159);border:1px solid rgba(232,242,238,.30);
   box-shadow:0 34px 80px rgba(0,0,0,.66),0 0 140px 50px rgba(140,120,255,.10),0 0 100px 12px rgba(90,230,180,.09),inset 0 1px 0 rgba(255,255,255,.07);
   backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1)}
 .tkt.on{display:grid}
@@ -397,8 +397,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .tkt:before{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(45deg,rgba(255,255,255,.055) 0 1px,transparent 1px 8px)}
 .tl{padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0;position:relative}
-.tlg{width:44px;height:34px;display:block;align-self:flex-end;flex:none}
-.tlg .ribbon{width:44px;height:34px;display:block}
+.tlg{width:66px;height:64px;display:flex;align-items:center;justify-content:center;align-self:flex-end;flex:none;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.tlg .ribbon{width:44px;height:40px;display:block}
 .tey{margin-top:16px;font-size:10px;color:#cfdedb;line-height:1.3}
 .tt{font-size:25px;font-weight:800;color:#fff;line-height:1.15;margin-top:4px}
 .tdiv{height:1px;background:rgba(255,255,255,.16);margin:auto 0 9px}
@@ -413,12 +413,13 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     justify-content:space-between;gap:6px;position:relative;min-width:0}
 .tmap{width:100%;height:auto;display:block}
 .tcat{font-size:8.5px;letter-spacing:.16em;color:#c3d6d2;text-align:center;line-height:1.3}
-.tbar{width:80%;height:24px;border-radius:2px;opacity:.92;
-  background:repeating-linear-gradient(90deg,#efe7cf 0 2px,transparent 2px 4px,#efe7cf 4px 5px,transparent 5px 9px)}
+.tbar{width:45px;height:45px;border-radius:4px;background:#fff;padding:4px;box-sizing:border-box;display:block}
+.tbar svg{width:100%;height:100%;display:block}
+.tven{font-size:7.5px;letter-spacing:.06em;color:rgba(255,255,255,.72);text-align:center;line-height:1.35}
 .tcr{font-size:7px;letter-spacing:.1em;color:rgba(240,235,215,.55)}
 .tbooked{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);
-  border:2px solid #2ee6a8;color:#3bf0b0;font-size:21px;font-weight:800;padding:7px 16px;border-radius:12px;
-  background:rgba(8,40,32,.6);letter-spacing:.02em;white-space:nowrap;
+  border:3px solid #2ee6a8;color:#3bf0b0;font-size:34px;font-weight:800;padding:16px 34px;border-radius:16px;
+  background:rgba(8,40,32,.62);letter-spacing:.03em;white-space:nowrap;
   text-shadow:0 0 18px rgba(46,230,168,.55);box-shadow:0 0 0 4px rgba(46,230,168,.10),0 10px 30px rgba(0,0,0,.45)}
 .tkt.booked .tbooked{display:block}
 .tkt.booked .tt,.tkt.booked .tey{opacity:0}
@@ -442,7 +443,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .tcat{font-size:7px;letter-spacing:.1em}
   .tbar{height:16px}
   .tcr{font-size:6px}
-  .tbooked{font-size:14px;padding:5px 11px;border-width:1.5px;border-radius:9px}
+  .tbooked{font-size:20px;padding:9px 18px;border-width:2px;border-radius:11px}
   .tktbtn{height:44px;font-size:14px;padding:0 22px}
 }
 
@@ -451,19 +452,20 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .stephead{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:4;text-align:center;
   pointer-events:none;width:calc(100% - 32px)}
 .stephead .eb{display:flex;align-items:center;justify-content:center;gap:9px;
-  font-size:10px;font-weight:600;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+  font-size:11.5px;font-weight:600;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .stephead .eb i{width:26px;height:1px;background:rgba(255,255,255,.6);flex:none}
-.stephead h1{margin:7px 0 0;font-size:25px;line-height:1.12;font-weight:800;color:#fff;
+.stephead h1{margin:7px 0 0;font-size:31px;line-height:1.12;font-weight:800;color:#fff;
   text-shadow:0 2px 18px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.55)}
 .stephead .hr{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
+.stephead.nohr .hr{display:none}
 .stephead .hr i{width:34px;height:1px;background:rgba(255,255,255,.55)}
 .stephead .hr b{width:6px;height:6px;background:rgba(255,255,255,.85);transform:rotate(45deg);border-radius:1px}
 @media (min-width:860px){
   .tkt{top:50%}
   .stephead{top:52px}
-  .stephead .eb{font-size:11px;gap:0}
+  .stephead .eb{font-size:13px;gap:0}
   .stephead .eb i{width:40px}
-  .stephead h1{margin-top:10px;font-size:34px}
+  .stephead h1{margin-top:10px;font-size:44px}
   .stephead .hr{margin-top:16px;gap:10px}
   .stephead .hr i{width:58px}
   .stephead .hr b{width:8px;height:8px}
@@ -505,7 +507,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 
 
 /* ---- stand cards: one compact card each, carousel starting off the left edge ---- */
-#s-stands .rail{left:0!important;right:0!important;width:100%!important;top:50%!important;
+#s-stands .rail{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;
+  left:0!important;right:0!important;width:100%!important;top:50%!important;
   bottom:auto!important;transform:translateY(-50%)!important;max-height:none!important;overflow:visible!important}
 .scards{display:flex;gap:16px;overflow-x:auto;padding:4px 0 8px;margin-inline-start:-118px;
   scrollbar-width:none;-ms-overflow-style:none}
@@ -517,10 +520,13 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .scard.sold{cursor:default}
 .scard.sel{border-color:rgba(46,230,168,.85);box-shadow:0 22px 50px rgba(0,0,0,.6),0 0 0 2px rgba(46,230,168,.3)}
 .sname{font-size:19px;font-weight:800;color:#fff;line-height:1.2;max-width:190px}
+.sfrom{margin-top:8px;font-size:15px;font-weight:800;color:#fff}
+.sfrom small{display:block;font-size:9px;font-weight:600;color:rgba(226,242,238,.62);letter-spacing:.04em;margin-top:2px}
 .schip{position:absolute;top:16px;inset-inline-end:16px;font-size:10px;font-weight:700;color:#ff7676;
   border:1px solid rgba(255,118,118,.5);background:rgba(255,70,70,.16);border-radius:999px;padding:3px 9px}
 .sdots{position:absolute;bottom:16px;inset-inline-start:18px;display:flex;gap:7px}
 .sdots i{width:8px;height:8px;border-radius:50%;display:block}
+.sdots i.off{opacity:.16}
 .sdots i:nth-child(1){background:#2bffc8} .sdots i:nth-child(2){background:#3aa7ff}
 .sdots i:nth-child(3){background:#ff9d3a} .sdots i:nth-child(4){background:#ff5f7e}
 
@@ -530,7 +536,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .tkt.on{animation:tktIn 200ms cubic-bezier(.16,.84,.24,1) both}
 @keyframes badgeIn{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
 .tkt.booked .tbooked{animation:badgeIn 333ms cubic-bezier(.2,.85,.3,1) both}
-@keyframes tktFill{to{background:linear-gradient(135deg,rgba(58,34,120,.94),rgba(28,50,138,.94))}}
+@keyframes tktFill{to{background:rgb(11,11,8)}}
 .tkt.booked{animation:tktFill 200ms linear 333ms forwards}
 </style>
 </head>
@@ -625,8 +631,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
       </g>
     </svg>
     <div class="tcat" id="tcat">VIP · ضيافة</div>
-    <div class="tbar"></div>
-    <div class="tcr">صادر من K34</div>
+    <div class="tbar"><svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><rect width="21" height="21" fill="#fff"/><g fill="#07120f"><rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3"/><rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3"/><rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3"/><rect x="9" y="0" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/></g></svg></div>
+    <div class="tven">استاد الأمم ٢٠٣٤ · المدينة الرياضية</div>
   </div>
 </div>
 <div class="tktbar" id="tktbar"><button class="tktbtn" id="tktbtn" type="button">تأكيد الحجز</button></div>
@@ -654,10 +660,10 @@ const WARMED=new Set();
 let pickedSpot=null;
 
 const STANDS=[
- {id:'N',name:'المدرج الشمالي',tier:'الطابق الأول والثاني',from:1800},
- {id:'S',name:'المدرج الجنوبي',tier:'الطابق الأول',from:2400},
- {id:'E',name:'المدرج الشرقي',tier:'الطابق الأول',from:2100,sold:true},
- {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900}
+ {id:'N',name:'المدرج الشمالي',tier:'الطابق الأول والثاني',from:1800,dots:[1,1,1,1]},
+ {id:'S',name:'المدرج الجنوبي',tier:'الطابق الأول',from:2400,dots:[1,0,1,0]},
+ {id:'E',name:'المدرج الشرقي',tier:'الطابق الأول',from:2100,sold:true,dots:[0,0,0,0]},
+ {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900,dots:[1,1,0,0]}
 ];
 const SOLD=[104,109,111];
 const st={stand:null,block:null,row:11,seat:6,vip:false,picked:false,scr:'stands'};
@@ -757,6 +763,7 @@ function nav(s){
   const sp=STEP[s];
   $('#stephead').style.display=sp?'':'none';
   if(sp){$('#sheb').textContent='الخطوة '+sp[0]+' من ٣'; $('#sht').textContent=sp[1];}
+  $('#stephead').classList.toggle('nohr',s==='stands');
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
   $('#back').classList.toggle('on',s!=='stands');
   if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots();updatePill();hideTip();}
@@ -769,8 +776,9 @@ function renderStands(){
   STANDS.forEach(s=>{
     const c=el('div','scard'+(st.stand===s.id?' sel':'')+(s.sold?' sold':''));
     c.innerHTML=`<div class="sname">${s.name}</div>`+
+      `<div class="sfrom">${money(s.from)}<small>${s.tier}</small></div>`+
       (s.sold?'<span class="schip">مكتمل</span>':'')+
-      `<div class="sdots"><i></i><i></i><i></i><i></i></div>`;
+      `<div class="sdots">${s.dots.map(d=>'<i'+(d?'':' class="off"')+'></i>').join('')}</div>`;
     if(!s.sold) c.onclick=()=>{st.stand=s.id;st.block=null;nav('blocks');};
     box.appendChild(c);
   });
