@@ -121,7 +121,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .demo{font-size:10.5px;margin-top:9px}
   .prow{margin-top:11px} .prow b{font-size:19px} .prow .lbl{font-size:11px}
   .go{height:40px;font-size:14px;flex:0 0 58%;border-radius:10px}
-  .back{top:22px;right:auto;left:44px;width:32px;height:32px;font-size:16px;line-height:30px}
+  .back{top:20px;right:108px;left:auto;width:32px;height:32px;font-size:16px;line-height:30px}
   .top{top:20px;right:44px;left:44px}
   .mark{font-size:14px;letter-spacing:.6px} .mark i{width:22px;height:22px;border-radius:5px}
   .tick{width:52px;height:52px;font-size:26px;line-height:50px;margin:16px 0 0}
@@ -197,6 +197,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .rail .row .m{font-size:9.5px;margin-top:1px}
   .rail .row .p{font-size:11.5px}
   #s-stands .rail,#s-seat .rail{top:auto;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:none}
+  .rail{left:-14px;width:calc(100% + 28px)}
 }
 
 /* --- C: full-bleed plates, floating cards, no dark side panel --- */
@@ -242,6 +243,48 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
                   flex:none;width:auto;height:46px;padding:0 22px;border-radius:12px;font-size:14px}
   #card .demo{grid-column:1/-1;grid-row:4;margin:9px 0 0}
 }
+
+/* ---- seat step: hotspots on the plate ---- */
+.seattitle{position:absolute;top:24px;left:50%;transform:translateX(-50%);text-align:center;z-index:4;display:none}
+.seattitle h1{margin:0;font-size:24px;line-height:1.2;font-weight:800;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.seattitle i{display:block;width:230px;height:1px;margin:10px auto 0;background:rgba(255,255,255,.6)}
+#s-seat.on .seattitle{display:block}
+.spots{position:absolute;z-index:4;display:none}
+#s-seat.on .spots{display:block}
+.spot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);
+  box-shadow:0 0 0 5px rgba(255,255,255,.07),0 2px 10px rgba(0,0,0,.5);cursor:pointer}
+.spot.sold{border-color:rgba(255,255,255,.3);background:rgba(0,0,0,.4);box-shadow:none;opacity:.5;cursor:default}
+.spot.sel{border-color:#31f0c0;background:rgba(49,240,192,.32);box-shadow:0 0 0 6px rgba(49,240,192,.16),0 0 20px rgba(49,240,192,.6)}
+.spot:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(255,255,255,.3)}
+.tip{position:absolute;z-index:6;width:220px;pointer-events:none;transform:translateX(-50%);display:none}
+.tip.on{display:block}
+.tipbox{background:rgba(6,14,17,.88);border:1px solid rgba(205,238,232,.36);border-radius:14px;padding:10px 12px;
+  box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.tip .t1{font-size:13px;font-weight:800;color:#fff;line-height:1.2}
+.tip .t2{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;color:#cfe4e0}
+.tip .dot{width:7px;height:7px;border-radius:50%;background:#31f0c0;flex:none}
+.tip .pr{margin-inline-start:auto;color:#fff;font-weight:700}
+.tip .stem{width:1px;height:16px;margin:0 auto;background:rgba(205,238,232,.55)}
+.seatpill{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;z-index:4;display:none;
+  align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
+  background:rgba(6,14,17,.74);border:1px solid rgba(205,238,232,.28);
+  box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#s-seat.on .seatpill{display:flex}
+.seatpill svg{width:19px;height:19px;flex:none;color:#8fd8cd}
+.seatpill .col{display:flex;flex-direction:column;line-height:1.18}
+.seatpill .pk{font-size:10px;color:#9fbcb8}
+.seatpill .pv{font-size:13.5px;font-weight:800;color:#fff}
+@media (max-width:859px){
+  .seattitle{top:46px}
+  .seattitle h1{font-size:14.5px}
+  .seattitle i{width:120px;margin-top:6px}
+  .spot{width:18px;height:18px;margin:-9px 0 0 -9px}
+  .tip{width:196px}
+  .tip .t1{font-size:12px} .tip .t2{font-size:10.5px}
+  .seatpill{bottom:calc(100px + env(safe-area-inset-bottom,0px));padding:7px 14px;gap:8px}
+  .seatpill .pv{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -268,10 +311,16 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   </section>
 
   <section class="scr" id="s-seat">
-    <div class="rail"><div class="seathead">
-      <h1 id="seatLabel">بلوك ١٠٢ · اختر مقعدك</h1>
-      <div class="pin"></div>
-    </div><div class="seatgrid" id="seatgrid"></div><div class="seatmeta" id="seatmeta"></div></div>
+    <div class="seattitle"><h1 id="seatLabel">بلوك ١٠٢ · اختر مقعدك</h1><i></i></div>
+    <div class="spots" id="spots"></div>
+    <div class="tip" id="tip"><div class="tipbox">
+      <div class="t1" id="tipT1">صف ١١ · مقعد ٥</div>
+      <div class="t2"><span class="dot"></span><span>متاح</span><span class="pr" id="tipPr">١,٨٠٠ جنيه</span></div>
+    </div><div class="stem"></div></div>
+    <div class="seatpill" id="seatpill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v1a2 2 0 0 0 0 3v1a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 14.5v-1a2 2 0 0 0 0-3v-1Z"/><path d="M10 7v10" stroke-dasharray="2 3"/></svg>
+      <span class="col"><span class="pk">مقعدك</span><span class="pv" id="pillVal">اختر مقعد</span></span>
+    </div>
   </section>
 
   <section class="scr" id="s-vip">
@@ -299,6 +348,22 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=n=>String(n).replace(/\d/g,d=>AR[+d]);
 const money=n=>ar(n.toLocaleString('en-US'))+' جنيه';
+const seatNum=n=>String(n);        /* seat numbers in Western digits: ٥ renders as a circle and reads as ٠ */
+const SPOTS=[
+ {r:11,s:5, xd:72.0,yd:63.5, xm:30,ym:71.2},
+ {r:11,s:6, xd:79.4,yd:56.6, xm:38,ym:68.3},
+ {r:11,s:7, xd:84.6,yd:53.2, xm:46,ym:65.9, sold:1},
+ {r:11,s:8, xd:88.8,yd:51.0, xm:54,ym:64.0},
+ {r:12,s:4, xd:64.0,yd:63.3, xm:62,ym:62.1, sold:1},
+ {r:12,s:5, xd:67.5,yd:59.9, xm:70,ym:60.2},
+ {r:12,s:6, xd:71.4,yd:57.2, xm:60,ym:78.4},
+ {r:12,s:7, xd:75.2,yd:54.8, xm:68,ym:75.1},
+ {r:13,s:3, xd:57.2,yd:68.4, xm:76,ym:72.2, sold:1},
+ {r:13,s:4, xd:60.6,yd:65.0, xm:84,ym:69.3}
+];
+const ORDER=['stands','blocks','seat','vip','checkout','done'];
+const WARMED=new Set();
+let pickedSpot=null;
 
 const STANDS=[
  {id:'N',name:'المدرج الشمالي',tier:'الطابق الأول والثاني',from:1800},
@@ -307,7 +372,7 @@ const STANDS=[
  {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900}
 ];
 const SOLD=[104,109,111];
-const st={stand:null,block:null,row:11,seat:8,vip:false,scr:'stands'};
+const st={stand:null,block:null,row:11,seat:5,vip:false,picked:false,scr:'stands'};
 const $=s=>document.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -335,8 +400,9 @@ function nav(s){
   const pb=$('#progbar'); if(pb) pb.style.width=Math.round(k/5*100)+'%';
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
   $('#back').classList.toggle('on',s!=='stands');
-  if(s!=='seat'){document.querySelector('.seathead')||0;}
+  if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots();updatePill();hideTip();}
   render();
+  setTimeout(()=>warmNext(s),300);
 }
 
 function renderStands(){
@@ -377,18 +443,18 @@ function renderCard(){
       <div class="prow"><b>${money(price())}</b><button class="go" ${st.block?'':'disabled'} onclick="nav('seat')">شوف المقعد</button></div>`;
   } else if(st.scr==='seat'){
     c.innerHTML=`<div class="r"><div class="m2">مصر × البرازيل</div><div class="s2">نصف النهائي · ١٢ يوليو</div></div>
-      <div class="d">${standName()} · بلوك ${ar(st.block)} · صف ${ar(st.row)} · مقعد ${ar(st.seat)}</div>
-      <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="nav('vip')">تأكيد المقعد</button></div>`;
+      <div class="d">${standName()} · بلوك ${ar(st.block)} · ${st.picked?'صف '+ar(st.row)+' · مقعد '+seatNum(st.seat):'اختر مقعد من الصورة'}</div>
+      <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="confirmSeat()">تأكيد المقعد</button></div>`;
   } else if(st.scr==='vip'){
     c.innerHTML=`<div class="r"><div class="m2">${st.vip?'VIP':'تذكرة عادية'}</div><div class="s2">بلوك ${ar(st.block)}</div></div>
-      <div class="d">صف ${ar(st.row)} · مقعد ${ar(st.seat)}</div>
+      <div class="d">صف ${ar(st.row)} · مقعد ${seatNum(st.seat)}</div>
       <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="nav('checkout')">كمل الحجز</button></div>`;
   } else if(st.scr==='checkout'){
     c.innerHTML=`<div class="r"><div class="m2">${money(price())}</div><div class="s2">إجمالي</div></div>
       <div class="demo">دفع تجريبي — الصفحة دي عرض، ومفيش أي مبلغ بيتحصل.</div>
       <div class="prow"><b>${st.vip?'VIP':'عادي'}</b><button class="go" onclick="nav('done')">تأكيد الحجز</button></div>`;
   } else {
-    c.innerHTML=`<div class="r"><div class="m2">تذكرتك جاهزة</div><div class="s2">${ar(st.block)} · ${ar(st.row)} · ${ar(st.seat)}</div></div>
+    c.innerHTML=`<div class="r"><div class="m2">تذكرتك جاهزة</div><div class="s2">${ar(st.block)} · ${ar(st.row)} · ${seatNum(st.seat)}</div></div>
       <div class="d">${standName()} · بلوك ${ar(st.block)} · صف ${ar(st.row)} · مقعد ${ar(st.seat)}</div>
       <div class="prow"><b><span class="lbl">الإجمالي</span> ${money(price())}</b><button class="go" onclick="reset()">حجز تاني</button></div>`;
   }
@@ -407,7 +473,7 @@ function renderVip(){
 function renderReview(){
   const box=$('#review'); box.innerHTML='';
   [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · كامب نو'],
-   ['المدرج',standName()],['البلوك',ar(st.block)],['الصف',ar(st.row)],['المقعد',ar(st.seat)],
+   ['المدرج',standName()],['البلوك',ar(st.block)],['الصف',ar(st.row)],['المقعد',seatNum(st.seat)],
    ['التذكرة',st.vip?'VIP':'عادية']].forEach(([k,v])=>{
     const r=el('div','row'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
   });
@@ -420,26 +486,76 @@ function renderDone(){
   });
 }
 const TAKEN=new Set(['3-2','3-3','4-2','5-7','6-6','7-1','8-9','9-4','9-5','2-10','10-8','11-6']);
-function renderSeatGrid(){
-  const box=$('#seatgrid'), meta=$('#seatmeta');
-  if(!box) return;
-  let h='';
-  for(let r=1;r<=11;r++)for(let c=1;c<=12;c++){
-    const cls='st'+(TAKEN.has(r+'-'+c)?' off':'')+((r===st.row&&c===st.seat)?' sel':'');
-    h+=`<i class="${cls}"></i>`;
-  }
-  box.innerHTML=h;
-  if(meta) meta.innerHTML=
-    `<div><div class="k">الصف</div><div class="v">${ar(st.row)}</div></div>`+
-    `<div><div class="k">المقعد</div><div class="v">${ar(st.seat)}</div></div>`+
-    `<div><div class="k">السعر</div><div class="v">${money(price())}</div></div>`;
+function renderSpots(){
+  const box=$('#spots'); if(!box||box.dataset.built) return;
+  box.innerHTML=SPOTS.map((p,i)=>`<button class="spot${p.sold?' sold':''}" data-i="${i}" data-xd="${p.xd}" data-yd="${p.yd}" data-xm="${p.xm}" data-ym="${p.ym}" aria-label="صف ${ar(p.r)} مقعد ${seatNum(p.s)}"></button>`).join('');
+  box.dataset.built='1';
+  box.querySelectorAll('.spot').forEach(b=>{
+    const p=SPOTS[+b.dataset.i];
+    if(p.sold){ b.tabIndex=-1; return; }
+    b.addEventListener('mouseenter',()=>showTip(b,p));
+    b.addEventListener('focus',()=>showTip(b,p));
+    b.addEventListener('mouseleave',()=>{if(!st.picked)hideTip();});
+    b.addEventListener('blur',()=>{if(!st.picked)hideTip();});
+    b.onclick=()=>{
+      st.picked=true; pickedSpot=p; st.row=p.r; st.seat=p.s;
+      box.querySelectorAll('.spot').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel'); showTip(b,p); updatePill(); renderCard();
+    };
+  });
 }
-
+function fitSpots(){
+  const img=$('#photo'), box=$('#spots');
+  if(!img||!box||!img.naturalWidth) return;
+  const ar0=img.naturalWidth/img.naturalHeight;
+  const vw=window.innerWidth, vh=window.innerHeight;
+  let w=vw, h=vw/ar0;
+  if(h<vh){h=vh; w=vh*ar0;}
+  box.style.width=w+'px'; box.style.height=h+'px';
+  box.style.left=((vw-w)/2)+'px'; box.style.top=((vh-h)/2)+'px';
+}
+function placeSpots(){
+  const wide=matchMedia('(min-width:860px)').matches;
+  document.querySelectorAll('#spots .spot').forEach(el0=>{
+    el0.style.left=(wide?el0.dataset.xd:el0.dataset.xm)+'%';
+    el0.style.top=(wide?el0.dataset.yd:el0.dataset.ym)+'%';
+  });
+}
+function showTip(el0,p){
+  const tip=$('#tip'), box=$('#spots'); if(!tip||!box) return;
+  const x=box.offsetLeft+box.offsetWidth*parseFloat(el0.style.left)/100;
+  const y=box.offsetTop+box.offsetHeight*parseFloat(el0.style.top)/100;
+  $('#tipT1').textContent='صف '+ar(p.r)+' · مقعد '+seatNum(p.s);
+  $('#tipPr').textContent=money(price());
+  tip.classList.add('on');
+  const half=tip.offsetWidth/2, h=tip.offsetHeight;
+  tip.style.left=Math.min(Math.max(x,half+8),window.innerWidth-half-8)+'px';
+  tip.style.top=Math.max(6,y-h-2)+'px';
+}
+function hideTip(){const t=$('#tip'); if(t)t.classList.remove('on');}
+function updatePill(){
+  const v=$('#pillVal'); if(!v) return;
+  v.textContent = st.picked ? 'صف '+ar(st.row)+' · مقعد '+seatNum(st.seat) : 'اختر مقعد';
+}
+function confirmSeat(){
+  if(!st.picked){
+    const free=SPOTS.find(p=>!p.sold)||SPOTS[0];
+    st.row=free.r; st.seat=free.s; st.picked=true;
+  }
+  nav('vip');
+}
+function warmNext(s){
+  const i=ORDER.indexOf(s); if(i<0||i>=ORDER.length-1) return;
+  const p=PLATES[PLATE_FOR[ORDER[i+1]]]; if(!p) return;
+  const url=matchMedia('(min-width:860px)').matches?p.d:p.m;
+  if(WARMED.has(url)) return;
+  WARMED.add(url); const im=new Image(); im.src=url;
+}
+window.addEventListener('resize',()=>{if(st.scr==='seat'){placeSpots();fitSpots();}});
 function render(){
   if(st.scr==='stands')renderStands();
   if(st.scr==='blocks')renderBlocks();
-  if(st.scr==='seat')$('#seatLabel').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';
-  if(st.scr==='seat')renderSeatGrid();
+  if(st.scr==='seat'){$('#seatLabel').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';updatePill();}
   if(st.scr==='vip')renderVip();
   if(st.scr==='checkout')renderReview();
   if(st.scr==='done')renderDone();
@@ -447,6 +563,7 @@ function render(){
 }
 function reset(){st.stand=null;st.block=null;st.vip=false;nav('stands');}
 $('#back').onclick=()=>{const o={blocks:'stands',seat:'blocks',vip:'seat',checkout:'vip',done:'checkout'};nav(o[st.scr]||'stands');};
+$('#photo').addEventListener('load',()=>{if(st.scr==='seat'){placeSpots();fitSpots();}});
 // deep link for rendering: ?s=seat&stand=N&block=102&vip=1
 (function(){const q=new URLSearchParams(location.search);
  const S=q.get('s'),sd=q.get('stand'),b=q.get('block'),v=q.get('vip');
