@@ -430,6 +430,9 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .tkt.booked .tbooked{display:block}
 .tkt.booked .tt,.tkt.booked .tey{opacity:0}
 .tktbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(50% + 152px);z-index:6;display:none}
+.tktbar.bk{top:auto;bottom:60px}
+.tktbtn.light{background:#f4efe3!important;color:#101a17!important;border:1px solid rgba(0,0,0,.10)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.42)!important;font-weight:800}
 .tktbar.on{display:block}
 .tktbtn{height:50px;padding:0 28px;border-radius:999px;border:1px solid rgba(205,238,232,.30);
   background:rgba(6,14,17,.82);color:#fff;font:800 15px/1 inherit;cursor:pointer;
@@ -869,6 +872,7 @@ function renderTicket(){
   t.classList.toggle('on',on); t.classList.toggle('booked',booked);
   t.classList.toggle('vipcard',!!st.vip);
   $('#tktbar').classList.toggle('on',on);
+  $('#tktbar').classList.toggle('bk',booked);
   if(on) $('#stephead').style.display='none';
   document.querySelectorAll('#s-checkout .rail,#s-done .rail').forEach(r=>{r.style.display=on?'none':'';});
   if(!on) return;
@@ -892,7 +896,8 @@ function renderTicket(){
   ct.textContent=booked?'\u2713':ar(st.block);
   ct.setAttribute('font-size',booked?'12':'10');
   ct.setAttribute('fill',booked?'#06231a':'#241a08');
-  $('#tktbtn').textContent=booked?'حجز تاني':'تأكيد الحجز';
+  $('#tktbtn').textContent=booked?'اختر مقاعد أخرى':'تأكيد الحجز';
+  $('#tktbtn').classList.toggle('light',booked);
   $('#tktbtn').onclick=()=>{ if(booked){reset();} else {nav('done');} };
 }
 
