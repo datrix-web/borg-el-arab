@@ -265,7 +265,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 #hcard{cursor:pointer}
 .hrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 /* S2 block card, measured off reel frame 215: 279x127 at 489,236, red bar 8 wide inset 13 */
-#bcard{width:279px;height:127px;padding:13px 16px 12px 32px;border-radius:16px;
+#bcard{width:279px;height:118px;padding:13px 16px 12px 32px;border-radius:16px;
   background:linear-gradient(180deg,
     rgba(38,34,40,.90) 0%,rgba(46,32,74,.90) 20%,rgba(26,12,94,.90) 42%,
     rgba(20,14,106,.90) 62%,rgba(16,40,104,.90) 78%,rgba(9,72,86,.90) 91%,rgba(2,26,20,.92) 100%);
@@ -274,14 +274,14 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
   background:linear-gradient(180deg,#f0492f,#d92f2a)}
 #bcard .hk{font-size:11.5px;letter-spacing:.10em;color:rgba(240,232,206,.92)}
 #bcard .hleft{font-size:12px;color:#efe0b0}
-#bcard .hname{font-size:34px;margin-top:7px;line-height:1.06}
+#bcard .hname{font-size:29px;margin-top:7px;line-height:1.06}
 #bcard .hfrom{font-size:15px;margin-top:9px;color:#fff}
 #bcard .hrow{min-width:0}
 #bcard .hleft{flex:none}
 .hk{font-size:10.5px;letter-spacing:.08em;color:rgba(226,242,238,.72);white-space:nowrap}
 .hleft{font-size:11px;font-weight:700;color:#49e39b}
 .hname{margin-top:7px;font-size:25px;font-weight:800;color:#fff;line-height:1.12}
-.hrow2{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px}
+.hrow2{display:flex;align-items:center;justify-content:flex-start;gap:11px;margin-top:8px}
 .hfrom{font-size:13.5px;font-weight:700;color:rgba(240,250,246,.9)}
 .hcard .sdots{position:static;display:flex;gap:6px}
 /* S2: four category pills along the bottom, page y 820-855 of 918 */
@@ -528,19 +528,26 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tven{font-size:8.5px;letter-spacing:.02em;color:rgba(255,255,255,.72);text-align:left;line-height:1.35;margin-top:8px}
 .tbcode{width:100%;height:26px;border-radius:2px;opacity:.95;background:repeating-linear-gradient(90deg,#e6d9b0 0 2px,transparent 2px 4px,#e6d9b0 4px 5px,transparent 5px 8px)}
 .tcr{font-size:7px;letter-spacing:.1em;color:rgba(240,235,215,.55)}
-.tbooked{display:none;position:absolute;left:51.3%;top:41.9%;width:48.1%;height:34.6%;
-  transform:translate(-50%,-50%) rotate(-4deg);align-items:center;justify-content:center;
-  border:6px solid #2ee6a8;border-radius:13px;color:#3bf0b0;background:rgba(4,12,8,.72);
+.tbooked{display:none;position:absolute;left:51.3%;top:41.2%;width:48.1%;height:32.9%;
+  transform:translate(-50%,-50%) rotate(-5deg);align-items:center;justify-content:center;
+  border:6px solid #40e29b;border-radius:13px;color:#46e6a4;background:rgba(4,12,8,.72);
   font-size:44px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1;white-space:nowrap;
   text-shadow:0 0 18px rgba(46,230,168,.45)}
 .tbooked:after{content:"";display:none}
 .tsweep{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
   background:
-    radial-gradient(42% 40% at 18% 88%,rgba(44,196,128,.50) 0%,rgba(24,120,80,.24) 48%,rgba(8,26,18,0) 80%),
+    radial-gradient(60% 58% at 10% 84%,rgba(208,242,220,.90) 0%,rgba(156,214,176,.58) 34%,rgba(64,134,96,.24) 60%,rgba(8,26,18,0) 84%),
     radial-gradient(30% 26% at 30% 56%,rgba(26,130,86,.16) 0%,rgba(8,24,18,0) 76%),
     radial-gradient(34% 30% at 34% 44%,rgba(20,120,70,.26) 0%,rgba(10,50,32,.10) 55%,rgba(6,16,12,0) 82%),
     linear-gradient(180deg,#06070e 0%,#05070d 42%,#050d0a 70%,#06140f 100%)}
 /* the reel's pale panel is mid-tone, so the light text needs its own shadow to separate */
+.tkt.booked .tl,.tkt.s4 .tl{display:grid;grid-template-columns:58px 1fr;column-gap:10px;align-items:center;padding-top:13px}
+.tkt.booked .tl .tlg,.tkt.s4 .tl .tlg{grid-column:1;grid-row:1}
+.tkt.booked .tl .tey,.tkt.s4 .tl .tey{grid-column:2;grid-row:1;margin-top:0}
+.tkt.booked .tl .tt,.tkt.s4 .tl .tt{grid-column:1/-1;grid-row:2;margin-top:7px}
+.tkt.booked .tl .tgrid,.tkt.s4 .tl .tgrid{grid-column:1/-1;grid-row:3}
+.tkt.booked .tl .tven,.tkt.s4 .tl .tven{grid-column:1/-1;grid-row:4}
+.tkt.booked .tl .tt{font-size:32px}
 .tkt.booked .tl .tey,.tkt.booked .tl .tt,.tkt.booked .tl .tkv .k,.tkt.booked .tl .tkv .v,
 .tkt.booked .tl .tven{text-shadow:0 1px 4px rgba(10,6,26,.80),0 0 14px rgba(10,6,26,.40)}
 .tl > *:not(.tsweep){position:relative;z-index:1}
@@ -1064,7 +1071,7 @@ function blockCard(x,y){
   $('#bcFrom').textContent=money(CATS[st.cat!=null?st.cat:0].p);   /* the card names CATEGORY 1, so it must price category 1 */
   c.classList.add('on');
   /* the reel keeps the block card in one box on the band; the pointer only swaps block and count */
-  c.style.left=Math.round(innerWidth*0.3396)+'px'; c.style.top=Math.round(innerHeight*0.2571)+'px';
+  c.style.left=Math.round(innerWidth*0.3396)+'px'; c.style.top=Math.round(innerHeight*0.2669)+'px';
 }
 function renderBlock(){
   const box=$('#btiers');
@@ -1086,7 +1093,7 @@ function renderBlock(){
     if(c){ $('#bcK').textContent='WEST STAND \u00b7 CATEGORY 1'; $('#bcName').textContent='Block 233';
       $('#bcLeft').textContent='29 left'; $('#bcFrom').textContent='5,300 SAR';
       c.classList.add('on');
-      c.style.left=Math.round(innerWidth*0.3396)+'px'; c.style.top=Math.round(innerHeight*0.2571)+'px'; }
+      c.style.left=Math.round(innerWidth*0.3396)+'px'; c.style.top=Math.round(innerHeight*0.2669)+'px'; }
   }
 }
 function price(){
