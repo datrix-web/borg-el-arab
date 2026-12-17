@@ -450,7 +450,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt.vipcard.booked{grid-template-columns:2.55fr 11px 1fr;border-color:rgba(246,242,224,.50);box-shadow:inset 0 0 0 1px rgba(246,242,224,.22),0 34px 80px rgba(0,0,0,.7)}
 .tkt.vipcard.booked .tr{position:relative;background:
   repeating-linear-gradient(45deg,rgba(222,232,236,.12) 0 1px,rgba(255,255,255,0) 1px 3px),
-  linear-gradient(180deg,#18202d 0%,#0e141e 100%);
+  linear-gradient(180deg,#525a64 0%,#49515b 100%);
   box-shadow:inset 1px 0 0 rgba(240,246,236,.55),inset -1px 0 0 rgba(240,246,236,.40)}
 .tkt.vipcard.booked .tmap{display:block;margin:30px auto 0;width:150px;height:141px}
 .tkt.vipcard.booked .tcat{margin-top:8px;text-align:center}
@@ -528,10 +528,10 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tven{font-size:8.5px;letter-spacing:.02em;color:rgba(255,255,255,.72);text-align:left;line-height:1.35;margin-top:8px}
 .tbcode{width:100%;height:26px;border-radius:2px;opacity:.95;background:repeating-linear-gradient(90deg,#e6d9b0 0 2px,transparent 2px 4px,#e6d9b0 4px 5px,transparent 5px 8px)}
 .tcr{font-size:7px;letter-spacing:.1em;color:rgba(240,235,215,.55)}
-.tbooked{display:none;position:absolute;left:59.2%;top:41.4%;width:63.4%;height:36.3%;
+.tbooked{display:none;position:absolute;left:50.3%;top:41.4%;width:46.1%;height:37.4%;
   transform:translate(-50%,-50%) rotate(-5deg);align-items:center;justify-content:center;
   border:6px solid #40e29b;border-radius:13px;color:#46e6a4;background:rgba(4,12,8,.72);
-  font-size:52px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1;white-space:nowrap;
+  font-size:44px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1;white-space:nowrap;
   text-shadow:0 0 18px rgba(46,230,168,.45)}
 .tbooked:after{content:"";display:none}
 .tsweep{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
@@ -539,17 +539,19 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
     repeating-linear-gradient(45deg,rgba(228,238,240,.10) 0 1px,rgba(0,0,0,0) 1px 3px),
     radial-gradient(38% 52% at -6% 69%,rgba(228,255,242,.98) 0%,rgba(188,242,208,.88) 26%,rgba(92,182,126,.44) 52%,rgba(14,50,30,0) 80%),
     radial-gradient(34% 42% at 22% 52%,rgba(20,80,50,.30) 0%,rgba(10,42,26,.12) 58%,rgba(0,0,0,0) 84%),
+    radial-gradient(46% 44% at 2% 104%,rgba(126,200,156,.34) 0%,rgba(36,100,64,.14) 58%,rgba(0,0,0,0) 86%),
+    linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(64,132,92,.16) 72%,rgba(44,110,74,.20) 100%),
     linear-gradient(180deg,rgba(150,148,152,.52) 0px,rgba(136,136,140,.30) 13px,rgba(92,94,96,.10) 25px,rgba(0,0,0,0) 44px),
     linear-gradient(104deg,#0b1510 0%,#060c09 36%,#010202 52%,#000 66%)}
 /* the reel's pale panel is mid-tone, so the light text needs its own shadow to separate */
-.tkt.booked .tl,.tkt.s4 .tl{display:grid;grid-template-columns:85px 1fr;column-gap:18px;align-items:center;padding-top:13px;padding-left:24px}
+.tkt.booked .tl,.tkt.s4 .tl{display:grid;grid-template-columns:85px 1fr;column-gap:18px;align-items:start;padding-top:13px;padding-left:24px}
 .tkt.booked .tl .tlg,.tkt.s4 .tl .tlg{width:84px;height:82px;border-radius:12px}
-.tkt.booked .tl .tlg,.tkt.s4 .tl .tlg{grid-column:1;grid-row:1}
+.tkt.booked .tl .tlg,.tkt.s4 .tl .tlg{grid-column:1;grid-row:1/span 2;align-self:start}
 .tkt.booked .tl .tey,.tkt.s4 .tl .tey{grid-column:2;grid-row:1;margin-top:0}
-.tkt.booked .tl .tt,.tkt.s4 .tl .tt{grid-column:2/-1;grid-row:2;margin-top:7px}
+.tkt.booked .tl .tt,.tkt.s4 .tl .tt{grid-column:2/-1;grid-row:2;margin-top:20px}
 .tkt.booked .tl .tgrid,.tkt.s4 .tl .tgrid{grid-column:1/-1;grid-row:3}
 .tkt.booked .tl .tven,.tkt.s4 .tl .tven{grid-column:1/-1;grid-row:4}
-.tkt.booked .tl .tt{font-size:34px;transform:scaleX(.50);transform-origin:0 50%;letter-spacing:.005em}
+.tkt.booked .tl .tt{font-size:45px;transform:scaleX(.50);transform-origin:0 50%;letter-spacing:.005em}
 .tkt.booked .tl .tey,.tkt.booked .tl .tt,.tkt.booked .tl .tkv .k,.tkt.booked .tl .tkv .v,
 .tkt.booked .tl .tven{text-shadow:0 1px 4px rgba(10,6,26,.80),0 0 14px rgba(10,6,26,.40)}
 .tl > *:not(.tsweep){position:relative;z-index:1}
