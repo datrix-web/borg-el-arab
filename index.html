@@ -366,6 +366,20 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 }
 .vid{opacity:0;transition:opacity .7s linear;pointer-events:none}
 .vid.on{opacity:1}
+
+/* phone stands step: compact the rail so the bowl keeps 60%+ of the frame.
+   Same sparse look, smaller type, tighter rows; all four stands stay visible. */
+@media (max-width:859px){
+  #s-stands .rail{padding:11px 12px 10px;bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  #s-stands .rail .t{font-size:16px;line-height:1.2}
+  #s-stands .rail .sub{font-size:9px;line-height:1.3;margin-top:2px}
+  #s-stands .rail .list{margin-top:7px;gap:5px;max-height:none}
+  #s-stands .rail .row{padding:6px 10px;border-radius:11px}
+  #s-stands .rail .row .n{font-size:11.5px;line-height:1.25}
+  #s-stands .rail .row .m{font-size:8.5px;line-height:1.25;margin-top:0}
+  #s-stands .rail .row .p{font-size:11px}
+  .card{min-height:64px}
+}
 </style>
 </head>
 <body>
