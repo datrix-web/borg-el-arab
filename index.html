@@ -256,11 +256,13 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 /* S1: the stand is chosen on the stadium itself, a card floats on the tier under the pointer */
 .tiers{position:absolute;inset:0;z-index:3}
 .tier{position:absolute;cursor:pointer}
-.hcard{position:absolute;z-index:5;display:none;min-width:250px;padding:13px 15px 12px;border-radius:14px;
+.hcard{position:absolute;z-index:5;display:block;left:0;top:31.8%;width:256px;min-height:160px;
+  padding:14px 16px 13px;border-radius:0 14px 14px 0;
   background:rgba(6,13,16,.90);border:1px solid rgba(226,240,236,.30);
   box-shadow:0 20px 46px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
   backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1);pointer-events:none}
 .hcard.on{display:block}
+#hcard{cursor:pointer}
 .hrow{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
 .hk{font-size:9.5px;letter-spacing:.12em;color:rgba(226,242,238,.72)}
 .hleft{font-size:10px;font-weight:700;color:#49e39b}
@@ -703,7 +705,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     </svg>
     <div class="tcat" id="tcat">VIP · ضيافة</div>
     <div class="tcod"><div class="tbar"><svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><rect width="21" height="21" fill="#fff"/><g fill="#07120f"><rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3"/><rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3"/><rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3"/><rect x="9" y="0" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/></g></svg></div><div class="tstrip"></div></div>
-    <div class="tven">استاد الأمم ٢٠٣٤ · المدينة الرياضية</div>
+    <div class="tven" id="tven">استاد الأمم ٢٠٣٤ · المدينة الرياضية</div>
   </div>
 </div>
 <div class="tktbar" id="tktbar"><button class="tktbtn" id="tktbtn" type="button">تأكيد الحجز</button></div>
@@ -873,22 +875,29 @@ function nav(s){
 }
 
 /* S1: hovering a tier floats the stand card on it, clicking the tier takes that stand */
-function standCard(s,x,y){
+/* the reel keeps a stand card on this shot in every frame, in its own box at the left edge;
+   hovering a tier swaps the contents instead of moving the card */
+function standCard(s){
   const c=$('#hcard'); if(!c) return;
-  if(!s){ c.classList.remove('on'); return; }
+  if(!s) s=STANDS.find(x=>x.id===st.stand)||STANDS[0];
+  c.dataset.id=s.id;
   $('#hcName').textContent=s.name;
   $('#hcLeft').textContent=s.sold?'مكتمل':ar(s.left)+' متاح';
   $('#hcLeft').style.color=s.sold?'#ff8a8a':'#49e39b';
   $('#hcFrom').textContent='من '+money(s.from);
   c.querySelectorAll('.sdots i').forEach((d,i)=>d.style.opacity=s.dots[i]?'1':'.18');
   c.classList.add('on');
-  const w=c.offsetWidth, h=c.offsetHeight;
-  c.style.left=Math.min(Math.max(x-w/2,10),window.innerWidth-w-10)+'px';
-  /* near the top of the page the card goes below the pointer, so it never sits on the title */
-  const ty=(y-h-16<190)? Math.max(y+22,236) : y-h-16;
-  c.style.top=Math.min(Math.max(ty,10),window.innerHeight-h-10)+'px';
 }
 function renderStands(){
+  standCard(null);
+  const hc=$('#hcard');
+  if(hc&&!hc.dataset.bound){ hc.dataset.bound='1';
+    hc.onclick=()=>{ if(st.scr!=='stands') return;
+      const s0=STANDS.find(x=>x.id===hc.dataset.id);
+      if(!s0||s0.sold) return;
+      st.stand=s0.id; st.block=(DEFBLOCK[s0.id]||101); st.row=8+(st.block%7); st.seat=3+(st.block%11);
+      if(st.seat===5) st.seat=6; nav('block'); };
+  }
   const box=$('#tiers'); if(!box) return;
   if(box.dataset.built) return;
   box.innerHTML=Object.keys(TIERS).map(id=>{
@@ -898,11 +907,11 @@ function renderStands(){
   box.dataset.built='1';
   box.querySelectorAll('.tier').forEach(d=>{
     const s=STANDS.find(x=>x.id===d.dataset.id);
-    d.addEventListener('pointermove',e=>{ if(st.scr==='stands') standCard(s,e.clientX,e.clientY); });
+    d.addEventListener('pointermove',()=>{ if(st.scr==='stands') standCard(s); });
     d.addEventListener('pointerleave',()=>standCard(null));
     d.addEventListener('click',()=>{ if(st.scr!=='stands'||s.sold) return;
       st.stand=s.id; st.block=(DEFBLOCK[s.id]||101); st.row=8+(st.block%7); st.seat=3+(st.block%11);
-      if(st.seat===5) st.seat=6; standCard(null); nav('block'); });
+      if(st.seat===5) st.seat=6; nav('block'); });
   });
 }
 /* S2: the block card floats on the tier band and the four category pills sit along the bottom */
@@ -1001,7 +1010,7 @@ function renderTicket(){
   $('#tseat').textContent = vs ? seatNum(st.vseat||3) : seatNum(st.seat);
   $('#ttot').textContent=money(price());
   $('#tcat').textContent = vs ? 'VIP · ضيافة' : 'المدرج · '+standName();
-  $('#tven').textContent='استاد الأمم ٢٠٣٤ · المدينة الرياضية';
+  const ven=$('#tven'); if(ven) ven.textContent='استاد الأمم ٢٠٣٤ · المدينة الرياضية';
   const MP={N:[[88,22,132,22],[110,40]],S:[[88,118,132,118],[110,100]],E:[[210,50,210,90],[184,70]],W:[[10,50,10,90],[36,70]]}[st.stand||'W'];
   const seg=$('#tseg'),chip=$('#tchip'),ct=$('#tchipT');
   seg.setAttribute('x1',MP[0][0]);seg.setAttribute('y1',MP[0][1]);
