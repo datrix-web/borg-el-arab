@@ -859,7 +859,7 @@ function nav(s){
   /* the reel alternates: eyebrow counts the step and the title is the instruction, then the
      title becomes the thing that was chosen; on the VIP screen the eyebrow names the place instead */
   const STEP={stands:['STEP 1 OF 3','Choose your stand'],
-              block:['STEP 2 OF 3',standName()],
+              block:['STEP 2 OF 3','West Stand'],   /* the spec's own title, not the stand just hovered */
               seat:['STEP 3 OF 3','Block 402 · pick your seat'],
               vip:['VIP BOX 12 · WEST STAND','Pick your VIP seat']};
   const sp=STEP[s];
