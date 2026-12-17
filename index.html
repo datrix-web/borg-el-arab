@@ -255,8 +255,8 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 /* S1: the stand is chosen on the stadium itself, a card floats on the tier under the pointer */
 .tiers{position:absolute;inset:0;z-index:3}
 .tier{position:absolute;cursor:pointer}
-.hcard{position:absolute;z-index:5;display:none;left:0;top:0;width:256px;height:160px;
-  padding:15px 16px 13px;border-radius:0 14px 14px 0;
+.hcard{position:absolute;z-index:5;display:none;left:0;top:0;width:260px;min-height:100px;
+  padding:11px 14px 10px;border-radius:14px;
   background:rgba(6,13,16,.90);border:1px solid rgba(226,240,236,.30);
   box-shadow:0 20px 46px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
   backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1);pointer-events:none}
@@ -264,6 +264,15 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 #bcard{width:268px;height:113px;padding:13px 16px 12px;border-left:3px solid #ff5f6e;border-radius:14px}
 #hcard{cursor:pointer}
 .hrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+/* S2 block card, measured off reel frame 215: 279x127 at 489,236, red bar 8 wide inset 13 */
+#bcard{width:279px;height:127px;padding:13px 16px 12px 32px;border-radius:16px;
+  background:rgba(9,10,34,.92);border-color:rgba(226,240,236,.52)}
+#bcard:before{content:"";position:absolute;left:13px;top:26px;bottom:18px;width:8px;border-radius:4px;
+  background:linear-gradient(180deg,#f0492f,#d92f2a)}
+#bcard .hk{font-size:11.5px;letter-spacing:.10em;color:rgba(240,232,206,.92)}
+#bcard .hleft{font-size:12px;color:#efe0b0}
+#bcard .hname{font-size:34px;margin-top:7px;line-height:1.06}
+#bcard .hfrom{font-size:15px;margin-top:9px;color:#fff}
 #bcard .hrow{min-width:0}
 #bcard .hleft{flex:none}
 .hk{font-size:9px;letter-spacing:.07em;color:rgba(226,242,238,.72);white-space:nowrap}
@@ -500,14 +509,15 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tcr{font-size:7px;letter-spacing:.1em;color:rgba(240,235,215,.55)}
 .tbooked{display:none;position:absolute;left:50.2%;top:40.7%;width:44%;height:28%;
   transform:translate(-50%,-50%) rotate(-5deg);align-items:center;justify-content:center;
-  border:4px solid #2ee6a8;border-radius:8px;color:#3bf0b0;background:transparent;
-  font-size:38px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap;
-  text-shadow:0 0 16px rgba(46,230,168,.40)}
-.tbooked:after{content:"";position:absolute;inset:5px;border:1px solid #2ee6a8;border-radius:4px}
+  border:0;border-radius:9px;color:#07150f;background:#2ee6a8;
+  font-size:38px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(0,0,0,.42),0 0 30px rgba(46,230,168,.35)}
+.tbooked:after{content:"";position:absolute;inset:5px;border:1px solid rgba(4,38,26,.30);border-radius:5px}
 .tsweep{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
   background:
-    radial-gradient(34% 32% at 24% 14%,rgba(252,253,255,.96) 0%,rgba(240,246,255,.55) 45%,rgba(235,243,255,0) 78%),
-    linear-gradient(45deg,#0a0705 0%,#1d1614 9%,#7f6a76 20%,#a28ec4 25%,#a99dde 28%,#a4aee8 32%,#9cb6dd 37%,#8dbde8 42%,#8acad9 48%,#88c6b2 53%,#86c2a4 57%,#6cb383 62%,#3d5238 66%,#1b2419 71%,#101a13 78%,#080c0a 100%)}
+    linear-gradient(rgba(5,9,8,.30),rgba(5,9,8,.30)),
+    radial-gradient(34% 32% at 24% 14%,rgba(226,236,246,.42) 0%,rgba(198,214,228,.22) 45%,rgba(190,206,222,0) 78%),
+    linear-gradient(45deg,#070604 0%,#141110 9%,#4d4249 20%,#635a78 25%,#68628a 28%,#636a8e 32%,#5d6d85 37%,#556f88 42%,#527a80 48%,#4f7a6c 53%,#4d7763 57%,#417052 62%,#27351f 66%,#131a11 71%,#0c130e 78%,#060a08 100%)}
 /* the reel's pale panel is mid-tone, so the light text needs its own shadow to separate */
 .tkt.booked .tl .tey,.tkt.booked .tl .tt,.tkt.booked .tl .tkv .k,.tkt.booked .tl .tkv .v,
 .tkt.booked .tl .tven{text-shadow:0 1px 4px rgba(10,6,26,.80),0 0 14px rgba(10,6,26,.40)}
@@ -988,10 +998,8 @@ function standCard(s,x,y){
   $('#hcFrom').textContent='from '+money(s.from);
   c.querySelectorAll('.sdots i').forEach((d,i)=>d.style.opacity=s.dots[i]?'1':'.18');
   c.classList.add('on');
-  const w=c.offsetWidth,h=c.offsetHeight;
-  if(x==null){ c.style.left=Math.round(innerWidth*0.319)+'px'; c.style.top=Math.round(innerHeight*0.318)+'px'; return; }
-  c.style.left=Math.min(Math.max(x+18,10),innerWidth-w-10)+'px';
-  c.style.top=Math.min(Math.max(y-h/2,10),innerHeight-h-10)+'px';
+  /* the reel keeps the card in one box over the near stand; the pointer only swaps its contents */
+  c.style.left=Math.round(innerWidth*0.389)+'px'; c.style.top=Math.round(innerHeight*0.762)+'px';
 }
 function renderStands(){
   const hc=$('#hcard');
@@ -1031,10 +1039,8 @@ function blockCard(x,y){
   $('#bcLeft').textContent=BLK[1]+' left';
   $('#bcFrom').textContent=money(CATS[st.cat!=null?st.cat:0].p);   /* the card names CATEGORY 1, so it must price category 1 */
   c.classList.add('on');
-  const w=c.offsetWidth,h=c.offsetHeight;
-  c.style.left=Math.min(Math.max(x-w/2,10),window.innerWidth-w-10)+'px';
-  const ty=(y-h-16<190)? Math.max(y+22,236) : y-h-16;
-  c.style.top=Math.min(Math.max(ty,10),window.innerHeight-h-10)+'px';
+  /* the reel keeps the block card in one box on the band; the pointer only swaps block and count */
+  c.style.left=Math.round(innerWidth*0.3396)+'px'; c.style.top=Math.round(innerHeight*0.2571)+'px';
 }
 function renderBlock(){
   const box=$('#btiers');
@@ -1043,7 +1049,7 @@ function renderBlock(){
     box.dataset.built='1';
     const t=box.querySelector('.tier');
     t.addEventListener('pointermove',e=>{ if(st.scr==='block') blockCard(e.clientX,e.clientY); });
-    t.addEventListener('pointerleave',()=>$('#bcard').classList.remove('on'));
+    t.addEventListener('pointerleave',()=>{});  /* the reel keeps the block card on the band */
     t.addEventListener('click',()=>nav('seat'));
   }
   const cats=$('#cats'); if(!cats) return;
@@ -1051,6 +1057,13 @@ function renderBlock(){
     '<div class="cat'+(st.cat===i?' sel':'')+'" data-i="'+i+'"><i style="background:'+c.c+'"></i>'+
     '<span class="cn">'+c.n+'</span><span class="cp">'+money(c.p)+'</span></div>').join('');
   cats.querySelectorAll('.cat').forEach(d=>{ d.onclick=()=>{ st.cat=+d.dataset.i; nav('seat'); }; });
+  if(st.scr==='block'){
+    const c=$('#bcard');
+    if(c){ $('#bcK').textContent='WEST STAND \u00b7 CATEGORY 1'; $('#bcName').textContent='Block 233';
+      $('#bcLeft').textContent='29 left'; $('#bcFrom').textContent='6,300 SAR';
+      c.classList.add('on');
+      c.style.left=Math.round(innerWidth*0.3396)+'px'; c.style.top=Math.round(innerHeight*0.2571)+'px'; }
+  }
 }
 function price(){
   if(st.scr==='vipticket'||st.scr==='done') return 9500;
