@@ -470,10 +470,20 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
   font-size:38px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap;
   text-shadow:0 0 16px rgba(46,230,168,.40)}
 .tbooked:after{content:"";position:absolute;inset:5px;border:1px solid #2ee6a8;border-radius:4px}
+.tsweep{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:
+    linear-gradient(112deg,rgba(255,0,120,.10) 0%,rgba(0,200,255,.10) 22%,rgba(255,220,0,.08) 40%,rgba(0,255,170,.10) 62%,rgba(120,0,255,.10) 82%,rgba(255,0,80,.08) 100%),
+    linear-gradient(100deg,#c9c0e8 0%,#e4ddf7 32%,#f8f5ff 58%,#d3cbef 84%,#efeafd 100%)}
+.tl > *{position:relative;z-index:1}
+.tkt.booked .tsweep{opacity:1;animation:tsweep 480ms cubic-bezier(.25,.6,.3,1) both}
+@keyframes tsweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.tkt.booked .tl .tey,.tkt.booked .tl .tt,.tkt.booked .tl .tkv .k,.tkt.booked .tl .tkv .v,
+.tkt.booked .tl .tven{color:#1b1430;text-shadow:none}
+.tkt.booked .tl .tkv,.tkt.booked .tl .tgrid{border-color:rgba(27,20,48,.18)}
 .tkt.booked .tbooked{display:flex}
 
 .tktbar{position:absolute;left:50%;transform:translateX(-50%);bottom:94px;z-index:6;display:none}
-.tktbar.bk{top:auto;bottom:128px}
+.tktbar.bk{top:auto;bottom:128px;left:46.88%}
 .tktbtn.light{background:#f4efe3!important;color:#101a17!important;border:1px solid rgba(0,0,0,.10)!important;
   box-shadow:0 10px 26px rgba(0,0,0,.42)!important;font-weight:800}
 .tktbar.on{display:flex;gap:22px;align-items:center}
@@ -683,6 +693,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
   <div class="tkt" id="tkt" aria-hidden="true">
   <div class="tl">
     <span class="tlg"><svg class="ribbon" viewBox="0 0 60 40" aria-hidden="true"><g transform="skewX(-16)"><rect x="10" y="3" width="10" height="34" rx="2.5" fill="#2bffc8"/><rect x="24" y="7" width="10" height="30" rx="2.5" fill="#3aa7ff"/><rect x="38" y="11" width="10" height="26" rx="2.5" fill="#ff9d3a"/></g></svg></span>
+    <div class="tsweep"></div>
     <div class="tey" id="tey">K34 · 2034 · THE FINAL</div>
     <div class="tt" id="tt">Your seat</div>
     <div class="tgrid">
