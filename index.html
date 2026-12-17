@@ -429,11 +429,13 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt{position:absolute;left:49.93%;top:48.09%;transform:translate(-50%,-50%);z-index:5;display:none;
   width:min(636px,44.17vw);aspect-ratio:636/289;border-radius:18px;overflow:hidden;
   grid-template-columns:3.87fr 11px 1fr;
-  background:rgb(5,35,159);border:1px solid rgba(232,242,238,.30);
+  background:rgba(5,35,159,.62);border:1.5px solid rgba(240,250,255,.88);
   box-shadow:0 34px 80px rgba(0,0,0,.66),0 0 140px 50px rgba(140,120,255,.10),0 0 100px 12px rgba(90,230,180,.09),inset 0 1px 0 rgba(255,255,255,.07);
   backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1)}
 .tkt.on{display:grid}
-.tkt.vipcard{grid-template-columns:3.27fr 11px 1fr;background:linear-gradient(158deg,#1a1214 0%,#0a0708 100%);
+.tkt .tr{background:rgba(5,35,159,.96)}
+.tkt.vipcard .tr{background:#0a0708}
+.tkt.vipcard{grid-template-columns:3.27fr 11px 1fr;background:linear-gradient(158deg,rgba(26,18,20,.64) 0%,rgba(10,7,8,.64) 100%);
   border-color:rgba(232,242,238,.24);box-shadow:0 34px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
 .tkt{direction:ltr}
 .tl{direction:ltr;text-align:left}
@@ -472,11 +474,11 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tbooked:after{content:"";position:absolute;inset:5px;border:1px solid #2ee6a8;border-radius:4px}
 .tsweep{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
   background:
-    linear-gradient(100deg,rgba(150,215,185,0) 26%,rgba(150,215,185,.62) 52%,rgba(150,215,185,0) 78%),
-    linear-gradient(165deg,#d6e3f2 0%,#cbd5ec 26%,#b3a8c9 62%,#a294b7 100%)}
+    radial-gradient(70% 58% at 58% 54%,rgba(150,215,185,.55) 0%,rgba(150,215,185,0) 72%),
+    radial-gradient(128% 118% at 27% 86%,rgba(212,226,241,.95) 0%,rgba(198,208,226,.90) 40%,rgba(180,166,208,.80) 64%,rgba(164,148,185,0) 88%)}
 /* the reel's pale panel is mid-tone, so the light text needs its own shadow to separate */
 .tkt.booked .tl .tey,.tkt.booked .tl .tt,.tkt.booked .tl .tkv .k,.tkt.booked .tl .tkv .v,
-.tkt.booked .tl .tven{text-shadow:0 1px 3px rgba(18,12,38,.55)}
+.tkt.booked .tl .tven{text-shadow:0 1px 4px rgba(10,6,26,.80),0 0 14px rgba(10,6,26,.40)}
 .tl > *:not(.tsweep){position:relative;z-index:1}
 .tkt.booked .tsweep{opacity:1;animation:tsweep 480ms cubic-bezier(.25,.6,.3,1) both}
 @keyframes tsweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
