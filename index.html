@@ -253,6 +253,35 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 #s-seat.on .seattitle{display:block}
 .spots{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;display:none}
 .scr.on .spots{display:block}
+/* S1: the stand is chosen on the stadium itself, a card floats on the tier under the pointer */
+.tiers{position:absolute;inset:0;z-index:3}
+.tier{position:absolute;cursor:pointer}
+.hcard{position:absolute;z-index:5;display:none;min-width:250px;padding:13px 15px 12px;border-radius:14px;
+  background:rgba(6,13,16,.90);border:1px solid rgba(226,240,236,.30);
+  box-shadow:0 20px 46px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1);pointer-events:none}
+.hcard.on{display:block}
+.hrow{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.hk{font-size:9.5px;letter-spacing:.12em;color:rgba(226,242,238,.72)}
+.hleft{font-size:10px;font-weight:700;color:#49e39b}
+.hname{margin-top:6px;font-size:21px;font-weight:800;color:#fff;line-height:1.15}
+.hrow2{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px}
+.hfrom{font-size:12px;font-weight:700;color:rgba(240,250,246,.9)}
+.hcard .sdots{position:static;display:flex;gap:6px}
+/* S2: four category pills along the bottom, page y 820-855 of 918 */
+.cats{position:absolute;left:0;right:0;bottom:56px;z-index:5;display:flex;justify-content:center;gap:12px}
+.cat{display:flex;align-items:center;gap:9px;height:35px;padding:0 15px;border-radius:999px;
+  background:rgba(6,13,16,.90);border:1px solid rgba(226,240,236,.28);cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.cat.sel{border-color:rgba(46,230,168,.85);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 2px rgba(46,230,168,.28)}
+.cat i{width:8px;height:8px;border-radius:50%;flex:none}
+.cat .cn{font-size:11px;font-weight:700;color:#f2f7f6}
+.cat .cp{font-size:11px;font-weight:800;color:#8df3d6}
+@media (max-width:859px){
+  .cats{bottom:calc(84px + env(safe-area-inset-bottom,0px));gap:8px;flex-wrap:wrap}
+  .cat{height:30px;padding:0 10px}
+  .cat .cn,.cat .cp{font-size:9.5px}
+}
 .spot{opacity:0}
 .spot:hover,.spot:focus-visible,.spot.sel{opacity:1}
 .spot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
@@ -578,7 +607,23 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 
   <div class="navpill" id="navpill"><button class="tktbtn" id="navbtn" type="button">التالي</button></div>
   <section class="scr on" id="s-stands">
-    <div class="rail"><div class="scards" id="stands"></div></div>
+    <div class="tiers" id="tiers"></div>
+    <div class="hcard" id="hcard">
+      <div class="hrow"><span class="hk">المدرج</span><span class="hleft" id="hcLeft"></span></div>
+      <div class="hname" id="hcName"></div>
+      <div class="hrow2"><span class="hfrom" id="hcFrom"></span>
+        <span class="sdots"><i></i><i></i><i></i><i></i></span></div>
+    </div>
+  </section>
+
+  <section class="scr" id="s-block">
+    <div class="tiers" id="btiers"></div>
+    <div class="hcard" id="bcard">
+      <div class="hrow"><span class="hk" id="bcK"></span></div>
+      <div class="hname" id="bcName"></div>
+      <div class="hrow2"><span class="hfrom" id="bcFrom"></span></div>
+    </div>
+    <div class="cats" id="cats"></div>
   </section>
 
   <section class="scr" id="s-seat">
@@ -607,6 +652,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     </div>
   </section>
 
+  <section class="scr" id="s-vipticket"></section>
+
   <section class="scr" id="s-checkout">
     <div class="rail"><h1 class="t">مراجعة الحجز</h1>
     <p class="sub">راجع بياناتك قبل التأكيد</p>
@@ -627,7 +674,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     <div class="tt" id="tt">بلوك ١٠١</div>
     <div class="tgrid">
       <div class="tkv"><span class="k" id="tk1k">المدرج</span><span class="v" id="tstand">المدرج الغربي</span></div>
-      <div class="tkv"><span class="k">البلوك · الصف</span><span class="v" id="tbr">١٠١ · ١١</span></div>
+      <div class="tkv"><span class="k" id="tk2k">البلوك · الصف</span><span class="v" id="tbr">١٠١ · ١١</span></div>
       <div class="tkv"><span class="k">المقعد</span><span class="v" id="tseat">٦</span></div>
       <div class="tkv"><span class="k">الإجمالي</span><span class="v" id="ttot">٢٧٠٠ جنيه</span></div>
     </div>
@@ -693,21 +740,27 @@ const VIPSPOTS=[
  {s:10, xd:76.0, yd:55.0, xm:76.0, ym:75.5}
 ];
 const VIPROW='أ';
-const ORDER=['stands','seat','vip','checkout','done'];
+/* the reel's eight screens, with S6 (the fly-through) taken as a straight cut */
+const ORDER=['stands','block','seat','checkout','vip','vipticket','done'];
+/* S2's four category pills, page y 820-855 */
+const CATS=[{n:'الفئة ١',p:5300,c:'#ff5f6e'},{n:'الفئة ٢',p:4450,c:'#a06bff'},
+            {n:'الفئة ٣',p:2950,c:'#ffd93a'},{n:'الفئة ٤',p:2200,c:'#ff9d3a'}];
+/* the four tiers of the stadium-from-above plate, in percent of the plate */
+const TIERS={N:{x:29,y:3,w:42,h:20},S:{x:29,y:78,w:42,h:19},E:{x:80,y:27,w:18,h:46},W:{x:2,y:27,w:18,h:46}};
 const WARMED=new Set();
 let pickedSpot=null;
 
 const STANDS=[
- {id:'N',name:'المدرج الشمالي',tier:'الطابق الأول والثاني',from:1800,dots:[1,1,1,1]},
- {id:'S',name:'المدرج الجنوبي',tier:'الطابق الأول',from:2400,dots:[1,0,1,0]},
- {id:'E',name:'المدرج الشرقي',tier:'الطابق الأول',from:2100,sold:true,dots:[0,0,0,0]},
- {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900,dots:[1,1,0,0]}
+ {id:'N',name:'المدرج الشمالي',tier:'الطابق الأول والثاني',from:1800,left:2120,dots:[1,1,1,1]},
+ {id:'S',name:'المدرج الجنوبي',tier:'الطابق الأول',from:2400,left:1840,dots:[1,0,1,0]},
+ {id:'E',name:'المدرج الشرقي',tier:'الطابق الأول',from:2100,sold:true,left:0,dots:[0,0,0,0]},
+ {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900,left:960,dots:[1,1,0,0]}
 ];
 const SOLD=[104,109,111];
 /* the block is chosen on the bowl once the bowl plate carries the hotspots; until then each stand
    opens on its own default block, so the flow never asks for a block it cannot show */
 const DEFBLOCK={N:101,S:103,E:105,W:107};
-const st={stand:null,block:null,row:11,seat:6,vip:false,picked:false,vseat:null,scr:'stands'};
+const st={stand:null,block:null,row:11,seat:6,vip:false,picked:false,vseat:null,cat:null,scr:'stands'};
 const $=s=>document.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -716,12 +769,15 @@ const PLATES = {
   bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'},
   crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'},
   seat:  {d:'plate_bowl_1440x918.jpg', m:'plate_phone_bowl2.jpg'},
+  stands:{d:'plate_stands_1440.jpg', m:'plate_stands_1440.jpg'},
+  tier:  {d:'plate_tierband_1440.jpg', m:'plate_tierband_1440.jpg'},
+  vipt:  {d:'plate_vip_ticket_1440.jpg', m:'plate_vip_ticket_1440.jpg'},
   topdown:{d:'booked_topdown_1440x918.jpg', m:'booked_topdown_1440x918.jpg'},
   check: {d:'plate_crowd_wide.jpg', m:'plate_phone_bowl2.jpg'},
   vip:   {d:'plate_vip_box_1440x918.jpg', m:'plate_vip_box_1440x918.jpg'},
   arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
-const PLATE_FOR = { stands:'bowl', seat:'crowd', vip:'vip', checkout:'seat', done:'topdown' };
+const PLATE_FOR = { stands:'stands', block:'tier', seat:'crowd', checkout:'seat', vip:'vip', vipticket:'vipt', done:'topdown' };
 /* one entry per step that has a loop: src is the chain the browser tries in order, pd/pm the poster
    per width (frame 0 of the loop), phone:false keeps the phone on its plate and downloads no loop. */
 const VIDEOS = {
@@ -803,7 +859,8 @@ function nav(s){
   /* the reel alternates: eyebrow counts the step and the title is the instruction, then the
      title becomes the thing that was chosen; on the VIP screen the eyebrow names the place instead */
   const STEP={stands:['الخطوة ١ من ٣','اختر المدرج'],
-              seat:['الخطوة ٢ من ٣',standName()],
+              block:['الخطوة ٢ من ٣',standName()],
+              seat:['الخطوة ٣ من ٣','بلوك '+ar(st.block)+' · اختر مقعدك'],
               vip:['صندوق VIP ١٢ · المدرج الغربي','اختر مقعد VIP']};
   const sp=STEP[s];
   $('#stephead').style.display=sp?'':'none';
@@ -811,22 +868,72 @@ function nav(s){
   $('#stephead').classList.remove('nohr');
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
   if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots('#spots');updatePill();hideTip();}
+  if(s==='block'){renderBlock();}
   if(s==='vip'){st.vseat=null;st.vip=true;renderVipSpots();placeVipSpots();fitSpots('#vspots');updateVipPill();hideVipTip();}
   render();
   setTimeout(()=>warmNext(s),300);
 }
 
+/* S1: hovering a tier floats the stand card on it, clicking the tier takes that stand */
+function standCard(s,x,y){
+  const c=$('#hcard'); if(!c) return;
+  if(!s){ c.classList.remove('on'); return; }
+  $('#hcName').textContent=s.name;
+  $('#hcLeft').textContent=s.sold?'مكتمل':ar(s.left)+' متاح';
+  $('#hcLeft').style.color=s.sold?'#ff8a8a':'#49e39b';
+  $('#hcFrom').textContent='من '+money(s.from);
+  c.querySelectorAll('.sdots i').forEach((d,i)=>d.style.opacity=s.dots[i]?'1':'.18');
+  c.classList.add('on');
+  const w=c.offsetWidth, h=c.offsetHeight;
+  c.style.left=Math.min(Math.max(x-w/2,10),window.innerWidth-w-10)+'px';
+  /* near the top of the page the card goes below the pointer, so it never sits on the title */
+  const ty=(y-h-16<190)? y+22 : y-h-16;
+  c.style.top=Math.min(Math.max(ty,10),window.innerHeight-h-10)+'px';
+}
 function renderStands(){
-  const box=$('#stands'); box.innerHTML='';
-  STANDS.forEach(s=>{
-    const c=el('div','scard'+(st.stand===s.id?' sel':'')+(s.sold?' sold':''));
-    c.innerHTML=`<div class="sname">${s.name}</div>`+
-      `<div class="sfrom">${money(s.from)}<small>${s.tier}</small></div>`+
-      (s.sold?'<span class="schip">مكتمل</span>':'')+
-      `<div class="sdots">${s.dots.map(d=>'<i'+(d?'':' class="off"')+'></i>').join('')}</div>`;
-    if(!s.sold) c.onclick=()=>{st.stand=s.id;st.block=(DEFBLOCK[s.id]||101);st.row=8+(st.block%7);st.seat=3+(st.block%11);if(st.seat===5)st.seat=6;nav('seat');};
-    box.appendChild(c);
+  const box=$('#tiers'); if(!box) return;
+  if(box.dataset.built) return;
+  box.innerHTML=Object.keys(TIERS).map(id=>{
+    const t=TIERS[id];
+    return '<div class="tier" data-id="'+id+'" style="left:'+t.x+'%;top:'+t.y+'%;width:'+t.w+'%;height:'+t.h+'%"></div>';
+  }).join('');
+  box.dataset.built='1';
+  box.querySelectorAll('.tier').forEach(d=>{
+    const s=STANDS.find(x=>x.id===d.dataset.id);
+    d.addEventListener('pointermove',e=>{ if(st.scr==='stands') standCard(s,e.clientX,e.clientY); });
+    d.addEventListener('pointerleave',()=>standCard(null));
+    d.addEventListener('click',()=>{ if(st.scr!=='stands'||s.sold) return;
+      st.stand=s.id; st.block=(DEFBLOCK[s.id]||101); st.row=8+(st.block%7); st.seat=3+(st.block%11);
+      if(st.seat===5) st.seat=6; standCard(null); nav('block'); });
   });
+}
+/* S2: the block card floats on the tier band and the four category pills sit along the bottom */
+function blockCard(x,y){
+  const c=$('#bcard'); if(!c) return;
+  $('#bcK').textContent=standName()+' · الفئة '+ar((st.cat!=null?st.cat:0)+1);
+  $('#bcName').textContent='بلوك '+ar(st.block);
+  $('#bcFrom').textContent=money(price());
+  c.classList.add('on');
+  const w=c.offsetWidth,h=c.offsetHeight;
+  c.style.left=Math.min(Math.max(x-w/2,10),window.innerWidth-w-10)+'px';
+  const ty=(y-h-16<190)? y+22 : y-h-16;
+  c.style.top=Math.min(Math.max(ty,10),window.innerHeight-h-10)+'px';
+}
+function renderBlock(){
+  const box=$('#btiers');
+  if(box&&!box.dataset.built){
+    box.innerHTML='<div class="tier" style="left:0;top:6%;width:100%;height:88%"></div>';
+    box.dataset.built='1';
+    const t=box.querySelector('.tier');
+    t.addEventListener('pointermove',e=>{ if(st.scr==='block') blockCard(e.clientX,e.clientY); });
+    t.addEventListener('pointerleave',()=>$('#bcard').classList.remove('on'));
+    t.addEventListener('click',()=>nav('seat'));
+  }
+  const cats=$('#cats'); if(!cats) return;
+  cats.innerHTML=CATS.map((c,i)=>
+    '<div class="cat'+(st.cat===i?' sel':'')+'" data-i="'+i+'"><i style="background:'+c.c+'"></i>'+
+    '<span class="cn">'+c.n+'</span><span class="cp">'+money(c.p)+'</span></div>').join('');
+  cats.querySelectorAll('.cat').forEach(d=>{ d.onclick=()=>{ st.cat=+d.dataset.i; nav('seat'); }; });
 }
 function renderBlocks(){
   const s=STANDS.find(x=>x.id===st.stand);
@@ -840,8 +947,10 @@ function renderBlocks(){
   }
 }
 function price(){
+  if(st.scr==='vipticket'||st.scr==='done') return 9500;
+  if(st.cat!=null) return CATS[st.cat].p;
   const s=STANDS.find(x=>x.id===st.stand);
-  return (s?s.from:2400)+(st.vip?900:0);
+  return s?s.from:2400;
 }
 function renderCard(){
   const c=$('#card');
@@ -874,24 +983,27 @@ function renderCard(){
 
 function renderTicket(){
   const t=$('#tkt'); if(!t) return;
-  const on=(st.scr==='checkout'||st.scr==='done');
+  const on=(st.scr==='checkout'||st.scr==='vipticket'||st.scr==='done');
   const booked=(st.scr==='done');
+  const vs=(st.scr==='vipticket'||booked);
   t.classList.toggle('on',on); t.classList.toggle('booked',booked);
-  t.classList.toggle('vipcard',!!st.vip);
+  t.classList.toggle('vipcard',vs);
   $('#tktbar').classList.toggle('on',on);
   $('#tktbar').classList.toggle('bk',booked);
   if(on) $('#stephead').style.display='none';
   document.querySelectorAll('#s-checkout .rail,#s-done .rail').forEach(r=>{r.style.display=on?'none':'';});
   if(!on) return;
   $('#tey').textContent='بطولة الأمم ٢٠٣٤ · نصف النهائي';
-  const vs=(st.vip&&st.vseat!=null);
+  $('#tey').textContent='بطولة الأمم ٢٠٣٤ · النهائي';
   $('#tt').textContent = vs ? 'صندوق VIP ١٢' : 'مقعدك';
-  $('#tk1k').textContent = vs ? 'المدرج · VIP' : 'المدرج';
-  $('#tstand').textContent = vs ? standName() : standName();
-  $('#tbr').textContent = vs ? ('صندوق ١٢ · '+VIPROW) : (ar(st.block)+' · '+ar(st.row));
-  $('#tseat').textContent = vs ? seatNum(st.vseat) : seatNum(st.seat);
+  $('#tk1k').textContent = 'المدرج';
+  $('#tstand').textContent = standName()+(vs?' · VIP':'');
+  $('#tk2k').textContent = vs ? 'الصندوق · الصف' : 'البلوك · الصف';
+  $('#tbr').textContent = vs ? '١٢ · أ' : (ar(st.block)+' · '+ar(st.row));
+  $('#tseat').textContent = vs ? seatNum(st.vseat||3) : seatNum(st.seat);
   $('#ttot').textContent=money(price());
   $('#tcat').textContent = vs ? 'VIP · ضيافة' : 'المدرج · '+standName();
+  $('#tven').textContent='استاد الأمم ٢٠٣٤ · المدينة الرياضية';
   const MP={N:[[88,22,132,22],[110,40]],S:[[88,118,132,118],[110,100]],E:[[210,50,210,90],[184,70]],W:[[10,50,10,90],[36,70]]}[st.stand||'W'];
   const seg=$('#tseg'),chip=$('#tchip'),ct=$('#tchipT');
   seg.setAttribute('x1',MP[0][0]);seg.setAttribute('y1',MP[0][1]);
@@ -905,7 +1017,7 @@ function renderTicket(){
   ct.setAttribute('fill',booked?'#06231a':'#241a08');
   $('#tktbtn').textContent=booked?'اختر مقاعد أخرى':'تأكيد الحجز';
   $('#tktbtn').classList.toggle('light',booked);
-  $('#tktbtn').onclick=()=>{ if(booked){reset();} else {nav('done');} };
+  $('#tktbtn').onclick=()=>{ if(booked) reset(); else if(st.scr==='vipticket') nav('done'); else nav('vip'); };
 }
 
 
@@ -1044,7 +1156,7 @@ function confirmSeat(){
     const free=SPOTS.find(p=>!p.sold)||SPOTS[0];
     st.row=free.r; st.seat=free.s; st.picked=true;
   }
-  nav('vip');
+  nav('checkout');
 }
 function warmNext(s){
   const i=ORDER.indexOf(s); if(i<0||i>=ORDER.length-1) return;
@@ -1092,7 +1204,7 @@ $('#s-seat').addEventListener('click',e=>{ if(st.scr!=='seat') return; tipAtSeat
 window.addEventListener('resize',()=>{if(st.scr==='seat'){placeSpots();fitSpots('#spots');}if(st.scr==='vip'){placeVipSpots();fitSpots('#vspots');}});
 function render(){
   if(st.scr==='stands')renderStands();
-  if(st.scr==='seat'){$('#sht').textContent=standName();updatePill();}
+  if(st.scr==='seat'){updatePill();}
   if(st.scr==='vip'){st.vip=true;updateVipPill();}
   if(st.scr==='checkout')renderReview();
   if(st.scr==='done')renderDone();
@@ -1100,13 +1212,14 @@ function render(){
   renderNav();
 }
 $('#seatpill').addEventListener('click',()=>{if(st.scr==='seat'&&st.picked)confirmSeat();});
-$('#vpill').addEventListener('click',()=>{if(st.scr==='vip'&&st.vseat!=null)nav('checkout');});
+$('#vpill').addEventListener('click',()=>{if(st.scr==='vip'&&st.vseat!=null)nav('vipticket');});
 function reset(){st.stand=null;st.block=null;st.vip=false;st.vseat=null;nav('stands');}
 $('#photo').addEventListener('load',()=>{if(st.scr==='seat'){placeSpots();fitSpots('#spots');}if(st.scr==='vip'){placeVipSpots();fitSpots('#vspots');}});
 // deep link for rendering: ?s=seat&stand=N&block=102&vip=1
 (function(){const q=new URLSearchParams(location.search);
  const S=q.get('s'),sd=q.get('stand'),b=q.get('block'),v=q.get('vip');
  if(sd)st.stand=sd; if(b)st.block=+b; if(v)st.vip=v==='1';
+ const c0=q.get('cat'); if(c0!=null)st.cat=+c0;
  if(S)nav(S); else nav('stands');})();
 </script>
 </body>
