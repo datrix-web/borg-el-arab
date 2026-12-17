@@ -927,7 +927,7 @@ function blockCard(x,y){
   const c=$('#bcard'); if(!c) return;
   $('#bcK').textContent='WEST STAND · CATEGORY '+(st.cat!=null?st.cat+1:1);
   $('#bcName').textContent='Block 233';
-  $('#bcFrom').textContent=money(price());
+  $('#bcFrom').textContent=money(CATS[st.cat!=null?st.cat:0].p);   /* the card names CATEGORY 1, so it must price category 1 */
   c.classList.add('on');
   const w=c.offsetWidth,h=c.offsetHeight;
   c.style.left=Math.min(Math.max(x-w/2,10),window.innerWidth-w-10)+'px';
@@ -1026,7 +1026,7 @@ function renderTicket(){
   const ac=booked?'#2ee6a8':'#f2a13c';
   seg.setAttribute('stroke',ac);
   chip.querySelector('rect').setAttribute('fill',ac);
-  ct.textContent=booked?'\u2713':ar(st.block);
+  ct.textContent=booked?'\u2713':(vs?'12':ar(st.block));
   ct.setAttribute('font-size',booked?'12':'10');
   ct.setAttribute('fill',booked?'#06231a':'#241a08');
   $('#tktbtn').textContent=booked?'Choose other seats':'Confirm booking';
