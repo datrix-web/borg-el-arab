@@ -464,6 +464,26 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .stephead .hr b{width:8px;height:8px}
 }
 
+
+/* ---- item 3: no panel, the choices float as cards; one bottom-centre pill ---- */
+.rail{background:none!important;border:0!important;box-shadow:none!important;
+      backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important}
+.row,.blk,.opt{background:rgba(9,15,17,.76);color:#f2f7f6;
+  border:1px solid rgba(232,242,238,.22);
+  box-shadow:0 18px 44px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(20px) saturate(1.05);-webkit-backdrop-filter:blur(20px) saturate(1.05)}
+.row .n,.opt h3{color:#fff}
+.row .m,.blk small,.opt p{color:#a9c2be}
+.row .p,.opt .price{color:#7ff0cf}
+.row.sel,.blk.sel,.opt.sel{border-color:rgba(46,230,168,.85);
+  box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 2px rgba(46,230,168,.30),inset 0 1px 0 rgba(255,255,255,.08)}
+.blk{color:#fff}
+.blk.out{opacity:.34}
+.navpill{position:absolute;left:50%;transform:translateX(-50%);
+  bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;display:none}
+.navpill.on{display:block}
+.navpill .tktbtn:disabled{opacity:.45}
+
 </style>
 </head>
 <body>
@@ -482,6 +502,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     <div class="hr"><i></i><b></b><i></i></div>
   </div>
 
+
+  <div class="navpill" id="navpill"><button class="tktbtn" id="navbtn" type="button">التالي</button></div>
   <section class="scr on" id="s-stands">
     <div class="rail"><div class="list" id="stands"></div></div>
   </section>
@@ -771,6 +793,20 @@ function renderTicket(){
   $('#tktbtn').onclick=()=>{ if(booked){reset();} else {nav('done');} };
 }
 
+
+function renderNav(){
+  const p=$('#navpill'), b=$('#navbtn'); if(!p||!b) return;
+  const cfg={
+    stands:['اختر البلوك',!!st.stand,()=>nav('blocks')],
+    blocks:['شوف المقعد',!!st.block,()=>nav('seat')],
+    vip:['كمل الحجز',true,()=>nav('checkout')]
+  }[st.scr];
+  p.classList.toggle('on',!!cfg);
+  if(!cfg) return;
+  b.textContent=cfg[0]; b.disabled=!cfg[1]; b.onclick=cfg[2];
+  $('#card').style.display='none';
+}
+
 function standName(){const s=STANDS.find(x=>x.id===st.stand);return s?s.name:'المدرج';}
 function renderVip(){
   const box=$('#opts'); box.innerHTML='';
@@ -880,6 +916,7 @@ function render(){
   if(st.scr==='done')renderDone();
   renderCard();
   renderTicket();
+  renderNav();
 }
 function reset(){st.stand=null;st.block=null;st.vip=false;nav('stands');}
 $('#back').onclick=()=>{const o={blocks:'stands',seat:'blocks',vip:'seat',checkout:'vip',done:'checkout'};nav(o[st.scr]||'stands');};
