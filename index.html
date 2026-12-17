@@ -474,7 +474,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
   background:
     linear-gradient(112deg,rgba(255,0,120,.10) 0%,rgba(0,200,255,.10) 22%,rgba(255,220,0,.08) 40%,rgba(0,255,170,.10) 62%,rgba(120,0,255,.10) 82%,rgba(255,0,80,.08) 100%),
     linear-gradient(100deg,#c9c0e8 0%,#e4ddf7 32%,#f8f5ff 58%,#d3cbef 84%,#efeafd 100%)}
-.tl > *{position:relative;z-index:1}
+.tl > *:not(.tsweep){position:relative;z-index:1}
 .tkt.booked .tsweep{opacity:1;animation:tsweep 480ms cubic-bezier(.25,.6,.3,1) both}
 @keyframes tsweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .tkt.booked .tl .tey,.tkt.booked .tl .tt,.tkt.booked .tl .tkv .k,.tkt.booked .tl .tkv .v,
