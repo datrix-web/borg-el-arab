@@ -510,6 +510,10 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 #s-stands .rail{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;
   left:0!important;right:0!important;width:100%!important;top:50%!important;
   bottom:auto!important;transform:translateY(-50%)!important;max-height:none!important;overflow:visible!important}
+.vipcap{position:absolute;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:4px;z-index:4}
+.vipcap .vk{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.86);text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.vipcap .vv{font-size:15px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.9)}
 .scards{display:flex;gap:16px;overflow-x:auto;padding:4px 0 8px;margin-inline-start:-118px;
   scrollbar-width:none;-ms-overflow-style:none}
 .scards::-webkit-scrollbar{display:none}
@@ -549,7 +553,6 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   <header class="top">
     <div class="mark"><svg class="ribbon" viewBox="0 0 60 40" aria-hidden="true"><g transform="skewX(-16)"><rect x="10" y="3" width="10" height="34" rx="2.5" fill="#2bffc8"/><rect x="24" y="7" width="10" height="30" rx="2.5" fill="#3aa7ff"/><rect x="38" y="11" width="10" height="26" rx="2.5" fill="#ff9d3a"/></g></svg><span class="wm">K34 · 2034</span></div>
   </header>
-  <div class="back" id="back">‹</div>
   <div class="stephead" id="stephead">
     <div class="eb"><span id="sheb">الخطوة ١ من ٣</span></div>
     <h1 id="sht">اختر المدرج</h1>
@@ -560,10 +563,6 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   <div class="navpill" id="navpill"><button class="tktbtn" id="navbtn" type="button">التالي</button></div>
   <section class="scr on" id="s-stands">
     <div class="rail"><div class="scards" id="stands"></div></div>
-  </section>
-
-  <section class="scr" id="s-blocks">
-    <div class="rail"><div class="grid" id="blocks"></div></div>
   </section>
 
   <section class="scr" id="s-seat">
@@ -579,7 +578,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   </section>
 
   <section class="scr" id="s-vip">
-    <div class="rail"><div id="opts"></div></div>
+    <div class="vipcap"><span class="vk">صالة الضيافة</span><span class="vv" id="vipPrice"></span></div>
   </section>
 
   <section class="scr" id="s-checkout">
@@ -595,8 +594,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     <div class="list" id="doneList"></div></div>
   </section>
 
-  <div class="card" id="card"></div>
-<div class="tkt" id="tkt" aria-hidden="true">
+  <div class="tkt" id="tkt" aria-hidden="true">
   <div class="tl">
     <span class="tlg"><svg class="ribbon" viewBox="0 0 60 40" aria-hidden="true"><g transform="skewX(-16)"><rect x="10" y="3" width="10" height="34" rx="2.5" fill="#2bffc8"/><rect x="24" y="7" width="10" height="30" rx="2.5" fill="#3aa7ff"/><rect x="38" y="11" width="10" height="26" rx="2.5" fill="#ff9d3a"/></g></svg></span>
     <div class="tey" id="tey">بطولة الأمم ٢٠٣٤ · نصف النهائي</div>
@@ -655,7 +653,7 @@ const SPOTS=[
  {r:13,s:6, xd:64.4,yd:64.0, xm:69.7,ym:72.0, sold:1},
  {r:13,s:7, xd:71.6,yd:70.0, xm:71.3,ym:79.0}
 ];
-const ORDER=['stands','blocks','seat','vip','checkout','done'];
+const ORDER=['stands','seat','vip','checkout','done'];
 const WARMED=new Set();
 let pickedSpot=null;
 
@@ -666,6 +664,9 @@ const STANDS=[
  {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900,dots:[1,1,0,0]}
 ];
 const SOLD=[104,109,111];
+/* the block is chosen on the bowl once the bowl plate carries the hotspots; until then each stand
+   opens on its own default block, so the flow never asks for a block it cannot show */
+const DEFBLOCK={N:101,S:103,E:105,W:107};
 const st={stand:null,block:null,row:11,seat:6,vip:false,picked:false,scr:'stands'};
 const $=s=>document.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
@@ -679,7 +680,7 @@ const PLATES = {
   vip:   {d:'plate_vip_wide.jpg', m:'plate_phone_vip.jpg'},
   arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
-const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'seat', vip:'vip', checkout:'check', done:'arrival' };
+const PLATE_FOR = { stands:'bowl', seat:'seat', vip:'vip', checkout:'check', done:'bowl' };
 /* one entry per step that has a loop: src is the chain the browser tries in order, pd/pm the poster
    per width (frame 0 of the loop), phone:false keeps the phone on its plate and downloads no loop. */
 const VIDEOS = {
@@ -759,13 +760,12 @@ function nav(s){
   setPlate(s);
   if(!videoSrc(s)) stopVideo();   /* a step with no loop drops the video now, not on the next idle tick */
   queueVideo(s);
-  const STEP={stands:['١','اختر المدرج'],blocks:['٢','اختر البلوك'],seat:['٣','اختر مقعدك'],vip:['٣','نوع التذكرة']};
+  const STEP={stands:['١','اختر المدرج'],seat:['٢','اختر مقعدك'],vip:['٣','صالة الضيافة']};
   const sp=STEP[s];
   $('#stephead').style.display=sp?'':'none';
   if(sp){$('#sheb').textContent='الخطوة '+sp[0]+' من ٣'; $('#sht').textContent=sp[1];}
   $('#stephead').classList.toggle('nohr',s==='stands');
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
-  $('#back').classList.toggle('on',s!=='stands');
   if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots();updatePill();hideTip();}
   render();
   setTimeout(()=>warmNext(s),300);
@@ -779,7 +779,7 @@ function renderStands(){
       `<div class="sfrom">${money(s.from)}<small>${s.tier}</small></div>`+
       (s.sold?'<span class="schip">مكتمل</span>':'')+
       `<div class="sdots">${s.dots.map(d=>'<i'+(d?'':' class="off"')+'></i>').join('')}</div>`;
-    if(!s.sold) c.onclick=()=>{st.stand=s.id;st.block=null;nav('blocks');};
+    if(!s.sold) c.onclick=()=>{st.stand=s.id;st.block=(DEFBLOCK[s.id]||101);st.row=8+(st.block%7);st.seat=3+(st.block%11);if(st.seat===5)st.seat=6;nav('seat');};
     box.appendChild(c);
   });
 }
@@ -802,7 +802,7 @@ function renderCard(){
   const c=$('#card');
   if(st.scr==='stands'){
     c.innerHTML=`<div class="r"><div class="m2">مصر × البرازيل</div><div class="s2">نصف النهائي</div></div>
-      <div class="d">بطولة الأمم ٢٠٣٤ · ١٢ يوليو · كامب نو</div>
+      <div class="d">بطولة الأمم ٢٠٣٤ · ١٢ يوليو · المدينة الرياضية</div>
       <div class="prow"><b><span class="lbl">يبدأ من</span> ١٨٠٠ جنيه</b><button class="go" ${st.stand?'':'disabled'} onclick="nav('blocks')">اختر البلوك</button></div>`;
   } else if(st.scr==='blocks'){
     c.innerHTML=`<div class="r"><div class="m2">مصر × البرازيل</div><div class="s2">نصف النهائي</div></div>
@@ -833,7 +833,6 @@ function renderTicket(){
   const booked=(st.scr==='done');
   t.classList.toggle('on',on); t.classList.toggle('booked',booked);
   $('#tktbar').classList.toggle('on',on);
-  $('#card').style.display=on?'none':'';
   if(on) $('#stephead').style.display='none';
   document.querySelectorAll('#s-checkout .rail,#s-done .rail').forEach(r=>{r.style.display=on?'none':'';});
   if(!on) return;
@@ -866,10 +865,8 @@ function renderNav(){
     vip:['كمل الحجز',true,()=>nav('checkout')]
   }[st.scr];
   p.classList.toggle('on',!!cfg);
-  if(st.scr==='stands'||st.scr==='blocks'||st.scr==='vip') $('#card').style.display='none';
   if(!cfg) return;
   b.textContent=cfg[0]; b.disabled=!cfg[1]; b.onclick=cfg[2];
-  $('#card').style.display='none';
 }
 
 function standName(){const s=STANDS.find(x=>x.id===st.stand);return s?s.name:'المدرج';}
@@ -885,7 +882,7 @@ function renderVip(){
 }
 function renderReview(){
   const box=$('#review'); box.innerHTML='';
-  [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · كامب نو'],
+  [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · المدينة الرياضية'],
    ['المدرج',standName()],['البلوك',ar(st.block)],['الصف',ar(st.row)],['المقعد',seatNum(st.seat)],
    ['التذكرة',st.vip?'VIP':'عادية']].forEach(([k,v])=>{
     const r=el('div','row kv'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
@@ -893,7 +890,7 @@ function renderReview(){
 }
 function renderDone(){
   const box=$('#doneList'); box.innerHTML='';
-  [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · كامب نو'],
+  [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · المدينة الرياضية'],
    ['التذكرة',st.vip?'VIP':'عادية'],['الإجمالي',money(price())]].forEach(([k,v])=>{
     const r=el('div','row kv'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
   });
@@ -913,7 +910,7 @@ function renderSpots(){
     b.onclick=()=>{
       st.picked=true; pickedSpot=p; st.row=p.r; st.seat=p.s;
       box.querySelectorAll('.spot').forEach(x=>x.classList.remove('sel'));
-      b.classList.add('sel'); showTip(b,p); updatePill(); renderCard();
+      b.classList.add('sel'); showTip(b,p); updatePill();
     };
   });
 }
@@ -974,17 +971,14 @@ function warmNext(s){
 window.addEventListener('resize',()=>{if(st.scr==='seat'){placeSpots();fitSpots();}});
 function render(){
   if(st.scr==='stands')renderStands();
-  if(st.scr==='blocks')renderBlocks();
   if(st.scr==='seat'){$('#sht').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';updatePill();}
-  if(st.scr==='vip')renderVip();
+  if(st.scr==='vip'){st.vip=true; const e=$('#vipPrice'); if(e) e.textContent=money(price())+' · دخول منفصل';}
   if(st.scr==='checkout')renderReview();
   if(st.scr==='done')renderDone();
-  renderCard();
   renderTicket();
   renderNav();
 }
 function reset(){st.stand=null;st.block=null;st.vip=false;nav('stands');}
-$('#back').onclick=()=>{const o={blocks:'stands',seat:'blocks',vip:'seat',checkout:'vip',done:'checkout'};nav(o[st.scr]||'stands');};
 $('#photo').addEventListener('load',()=>{if(st.scr==='seat'){placeSpots();fitSpots();}});
 // deep link for rendering: ?s=seat&stand=N&block=102&vip=1
 (function(){const q=new URLSearchParams(location.search);
