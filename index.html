@@ -993,7 +993,6 @@ function renderTicket(){
   seg.setAttribute('x2',MP[0][2]);seg.setAttribute('y2',MP[0][3]);
   const ac=booked?'#2ee6a8':'#f2a13c';
   seg.setAttribute('stroke',ac);
-  chip.querySelector('rect').setAttribute('fill',ac);
   ct.setAttribute('font-size',booked?'12':'10');
   ct.setAttribute('fill',booked?'#06231a':'#241a08');
   const bar=$('#tktbar'); bar.classList.toggle('s7', st.scr==='vipticket');
