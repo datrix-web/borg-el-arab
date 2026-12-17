@@ -741,7 +741,7 @@ const VIPSPOTS=[
  {s:9,  xd:62.8, yd:55.3, xm:62.8, ym:76.0},
  {s:10, xd:76.0, yd:55.0, xm:76.0, ym:75.5}
 ];
-const VIPROW='أ';
+const VIPROW='A';
 /* the reel's eight screens, with S6 (the fly-through) taken as a straight cut */
 const ORDER=['stands','block','seat','checkout','vip','vipticket','done'];
 /* S2's four category pills, page y 820-855 */
@@ -871,7 +871,7 @@ function nav(s){
   if(s==='block'){renderBlock();}
   if(s==='vip'){st.vip=true;renderVipSpots();placeVipSpots();fitSpots('#vspots');
     /* the reel opens with a chair already picked: the card sits on it and the pill names it */
-    const first=VIPSPOTS.find(p=>!p.taken);
+    const first=VIPSPOTS.find(p=>p.s===3)||VIPSPOTS.find(p=>!p.taken);
     st.vseat=first.s;
     const dots=$('#vspots').querySelectorAll('.spot');
     dots.forEach(d=>d.classList.remove('sel'));
@@ -1111,6 +1111,7 @@ function placeVipSpots(){placeDots('#vspots');}
 function showVipTip(el0,p){
   const tip=$('#vtip'); if(!tip) return;
   const x=parseFloat(el0.style.left), y=parseFloat(el0.style.top);
+  if(!isFinite(x)||!isFinite(y)) return;   /* the plate has not been measured yet */
   $('#vtipT1').textContent='Row '+VIPROW+' · Seat '+seatNum(p.s);
   $('#vtipPr').textContent=p.taken?'':'9,500 SAR';
   const dl=$('#vtip').querySelector('.t2 .dot'), ll=$('#vtip').querySelector('.t2 span:nth-child(2)');
@@ -1157,6 +1158,7 @@ function placeSpots(){placeDots('#spots');}
 function showTip(el0,p){
   const tip=$('#tip'); if(!tip) return;
   const x=parseFloat(el0.style.left), y=parseFloat(el0.style.top);
+  if(!isFinite(x)||!isFinite(y)) return;
   $('#tipT1').textContent='صف '+ar(p.r)+' · مقعد '+seatNum(p.s);
   $('#tipPr').textContent=money(price());
   tip.classList.add('on');
@@ -1232,7 +1234,12 @@ function render(){
 $('#seatpill').addEventListener('click',()=>{if(st.scr==='seat'&&st.picked)confirmSeat();});
 $('#vpill').addEventListener('click',()=>{if(st.scr==='vip'&&st.vseat!=null)nav('vipticket');});
 function reset(){st.stand=null;st.block=null;st.vip=false;st.vseat=null;nav('stands');}
-$('#photo').addEventListener('load',()=>{if(st.scr==='seat'){placeSpots();fitSpots('#spots');}if(st.scr==='vip'){placeVipSpots();fitSpots('#vspots');}});
+$('#photo').addEventListener('load',()=>{
+  if(st.scr==='seat'){placeSpots();fitSpots('#spots');}
+  if(st.scr==='vip'){placeVipSpots();fitSpots('#vspots');
+    const d=$('#vspots').querySelector('.spot.sel'); const p=VIPSPOTS.find(x=>x.s===st.vseat);
+    if(d&&p) showVipTip(d,p);}
+});
 // deep link for rendering: ?s=seat&stand=N&block=102&vip=1
 (function(){const q=new URLSearchParams(location.search);
  const S=q.get('s'),sd=q.get('stand'),b=q.get('block'),v=q.get('vip');
