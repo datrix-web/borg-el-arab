@@ -274,7 +274,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .hfrom{font-size:12px;font-weight:700;color:rgba(240,250,246,.9)}
 .hcard .sdots{position:static;display:flex;gap:6px}
 /* S2: four category pills along the bottom, page y 820-855 of 918 */
-.cats{position:absolute;left:0;right:0;bottom:82px;z-index:5;display:flex;justify-content:center;gap:27px}
+.cats{position:absolute;left:0;right:0;bottom:66px;z-index:5;display:flex;justify-content:center;gap:27px}
 .cat{display:flex;align-items:center;gap:10px;height:33px;width:236px;padding:0;justify-content:center;border-radius:999px;
   background:rgba(6,13,16,.90);border:1px solid rgba(255,255,255,.90);cursor:pointer;
   box-shadow:0 12px 30px rgba(0,0,0,.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
@@ -426,8 +426,8 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 }
 
 /* ---- ticket card (reel 28-32s) ---- */
-.tkt{position:absolute;left:46.88%;top:45.37%;transform:translate(-50%,-50%);z-index:5;display:none;
-  width:min(594px,41.25vw);aspect-ratio:594/283;border-radius:18px;overflow:hidden;
+.tkt{position:absolute;left:49.93%;top:48.09%;transform:translate(-50%,-50%);z-index:5;display:none;
+  width:min(636px,44.17vw);aspect-ratio:636/289;border-radius:18px;overflow:hidden;
   grid-template-columns:3.87fr 11px 1fr;
   background:rgb(5,35,159);border:1px solid rgba(232,242,238,.30);
   box-shadow:0 34px 80px rgba(0,0,0,.66),0 0 140px 50px rgba(140,120,255,.10),0 0 100px 12px rgba(90,230,180,.09),inset 0 1px 0 rgba(255,255,255,.07);
@@ -464,8 +464,8 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tven{font-size:8.5px;letter-spacing:.02em;color:rgba(255,255,255,.72);text-align:left;line-height:1.35;margin-top:8px}
 .tbcode{width:100%;height:26px;border-radius:2px;opacity:.95;background:repeating-linear-gradient(90deg,#efe7cf 0 2px,transparent 2px 4px,#efe7cf 4px 5px,transparent 5px 8px)}
 .tcr{font-size:7px;letter-spacing:.1em;color:rgba(240,235,215,.55)}
-.tbooked{display:none;position:absolute;left:48.7%;top:38%;width:44.6%;height:30%;
-  transform:translate(-50%,-50%) rotate(-8deg);align-items:center;justify-content:center;
+.tbooked{display:none;position:absolute;left:50.2%;top:40.7%;width:44%;height:28%;
+  transform:translate(-50%,-50%) rotate(-5deg);align-items:center;justify-content:center;
   border:4px solid #2ee6a8;border-radius:8px;color:#3bf0b0;background:transparent;
   font-size:38px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap;
   text-shadow:0 0 16px rgba(46,230,168,.40)}
@@ -477,13 +477,11 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tl > *:not(.tsweep){position:relative;z-index:1}
 .tkt.booked .tsweep{opacity:1;animation:tsweep 480ms cubic-bezier(.25,.6,.3,1) both}
 @keyframes tsweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.tkt.booked .tl .tey,.tkt.booked .tl .tt,.tkt.booked .tl .tkv .k,.tkt.booked .tl .tkv .v,
-.tkt.booked .tl .tven{color:#1b1430;text-shadow:none}
-.tkt.booked .tl .tkv,.tkt.booked .tl .tgrid{border-color:rgba(27,20,48,.18)}
+
 .tkt.booked .tbooked{display:flex}
 
 .tktbar{position:absolute;left:50%;transform:translateX(-50%);bottom:94px;z-index:6;display:none}
-.tktbar.bk{top:auto;bottom:128px;left:46.88%}
+.tktbar.bk{top:auto;bottom:63px;left:50%}
 .tktbtn.light{background:#f4efe3!important;color:#101a17!important;border:1px solid rgba(0,0,0,.10)!important;
   box-shadow:0 10px 26px rgba(0,0,0,.42)!important;font-weight:800}
 .tktbar.on{display:flex;gap:22px;align-items:center}
@@ -495,7 +493,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tktbtn.cream{background:#f4efe3;color:#101a17;border:0;width:212px;height:40px}
 .tktbar.s7{bottom:78px}
 .tktbar.s7 .tktbtn{width:132px;height:39px;font-size:13px}
-.tktbar.bk .tktbtn{width:205px;height:42px;font-size:14px}
+.tktbar.bk .tktbtn{width:218px;height:48px;font-size:15px}
 @media (max-width:859px){
   .tkt{width:calc(100% - 32px);top:44%;border-radius:14px;grid-template-columns:1.05fr 9px 1fr;aspect-ratio:1.72/1}
   .tl{padding:11px 11px 10px}
@@ -531,7 +529,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .stephead .hr i{width:90px;height:1px;background:rgba(255,255,255,.55)}
 .stephead .hr b{width:6px;height:6px;background:rgba(255,255,255,.85);transform:rotate(45deg);border-radius:1px}
 @media (min-width:860px){
-  .tkt{top:45.37%}
+  .tkt{top:48.09%}
   .stephead{top:0;padding-top:68.3px}
   .stephead .eb{font-size:12.4px;gap:0}
   .stephead .eb i{width:40px}
@@ -951,8 +949,8 @@ function blockCard(x,y){
   /* the reel walks Block 201 / 7 left to Block 202 / 13 left as the pointer crosses the band */
   const box=$('#btiers').getBoundingClientRect();
   const f=Math.min(0.9999,Math.max(0,(x-box.left)/Math.max(1,box.width)));
-  /* the reel only ever shows two blocks, so the band has two zones and nothing else is invented */
-  const BLK=[['Block 201',7],['Block 202',13]][f<0.5?0:1];
+  /* the reel shows exactly three: 201 / 7 left, 233 / 29 left, 202 / 13 left */
+  const BLK=[['Block 201',7],['Block 233',29],['Block 202',13]][Math.min(2,Math.floor(f*3))];
   $('#bcName').textContent=BLK[0];
   $('#bcLeft').textContent=BLK[1]+' left';
   $('#bcFrom').textContent=money(CATS[st.cat!=null?st.cat:0].p);   /* the card names CATEGORY 1, so it must price category 1 */
