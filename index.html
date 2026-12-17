@@ -465,12 +465,14 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt.vipcard.booked .tmap rect.torg{x:57px;y:40px;width:26px;height:11px;rx:3.5px;fill:#e8862f;stroke:none;display:block}
 .tkt.vipcard.booked .tmap rect.tgrn{x:25px;y:51px;width:90px;height:38px;rx:11px;display:block;fill:#3ed489;filter:drop-shadow(0 2px 7px rgba(24,120,72,.65)) drop-shadow(0 -1px 5px rgba(198,255,224,.55))}
 .tkt.vipcard.booked .tcat,.tkt.vipcard.booked .tcr{color:rgba(246,242,224,.92)}
-.tkt.vipcard:not(.booked) .tr{background:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(160deg,rgba(120,126,140,.62) 0%,rgba(82,88,104,.70) 100%);backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05)}
+.tkt.vipcard:not(.booked) .tr{background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(160deg,rgba(96,102,106,.97) 0%,rgba(76,82,86,.98) 100%);backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05)}
 .tkt.vipcard{grid-template-columns:3.27fr 11px 1fr;
   background:linear-gradient(158deg,rgba(14,11,12,.95) 0%,rgba(6,5,6,.96) 100%);
   border-color:rgba(232,242,238,.24);box-shadow:0 34px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
 /* the vip ticket card is bright frosted glass in the reel: the bowl reads through it */
 .tkt.vipcard:not(.booked){background:
+  linear-gradient(114deg,rgba(8,10,14,0) 34%,rgba(8,10,14,.42) 56%,rgba(6,8,12,.80) 78%,rgba(3,5,9,.92) 100%),
+  repeating-linear-gradient(114deg,rgba(255,255,255,.10) 0 1px,rgba(0,0,0,0) 1px 4px),
   radial-gradient(116% 126% at 4% -16%,rgba(216,250,234,.36) 0%,rgba(216,250,234,0) 56%),
   radial-gradient(100% 110% at 46% 66%,rgba(178,238,198,.34) 0%,rgba(178,238,198,0) 70%),
   radial-gradient(98% 118% at 8% 100%,rgba(178,136,238,.62) 0%,rgba(178,136,238,0) 78%),
@@ -491,9 +493,9 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt.s4 .tr{background:repeating-linear-gradient(45deg,rgba(255,255,255,.24) 0 1.5px,rgba(255,255,255,0) 1.5px 5px),linear-gradient(160deg,rgba(92,118,186,.97) 0%,rgba(82,108,178,.98) 100%)}
 .tkt.s4 .tperf{background:linear-gradient(90deg,rgba(206,228,255,.50),rgba(240,248,255,.98),rgba(206,228,255,.50))}
 .tkt.s4:before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 1.4px,transparent 1.4px 13px)}
-.tkt.s4 .tmap rect,.tkt.s4 .tmap path,.tkt.s4 .tmap circle,.tkt.s4 .tmap line{stroke:#fbf7ea}
-.tkt.s4 .tmap{filter:drop-shadow(0 0 5px rgba(255,252,240,.45))}
-.tkt.s4 .tmap rect[fill]{fill:#4fbf83}
+.tkt.s4 .tmap rect,.tkt.s4 .tmap path,.tkt.s4 .tmap circle,.tkt.s4 .tmap line{stroke:#fdfaef;stroke-width:3.4}
+.tkt.s4 .tmap{filter:drop-shadow(0 0 11px rgba(255,250,232,.80)) drop-shadow(0 0 3px rgba(255,255,248,.9))}
+.tkt.s4 .tmap rect[fill]{x:16px;y:28px;width:108px;height:66px;rx:12px;fill:#46d18c;filter:drop-shadow(0 0 10px rgba(120,255,190,.60))}
 .tkt.s4 #tseg{stroke:#f2a13c!important}
 .tkt.s4 .tbcode{background:repeating-linear-gradient(90deg,#f2f2ea 0 2px,transparent 2px 4px,#f2f2ea 4px 5px,transparent 5px 8px)}
 .tkt.s4 .tcr{color:rgba(255,255,255,.78)}
@@ -538,7 +540,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tsweep{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
   background:
     repeating-linear-gradient(45deg,rgba(228,238,240,.055) 0 1px,rgba(0,0,0,0) 1px 3px),
-    radial-gradient(42% 58% at 3% 74%,rgba(226,246,240,.95) 0%,rgba(186,224,208,.74) 30%,rgba(98,146,140,.32) 58%,rgba(14,40,38,0) 84%),
+    radial-gradient(42% 58% at 3% 74%,rgba(224,250,230,.96) 0%,rgba(178,232,192,.76) 30%,rgba(96,154,132,.34) 58%,rgba(12,44,34,0) 84%),
     radial-gradient(34% 42% at 22% 52%,rgba(26,74,62,.24) 0%,rgba(12,36,30,.10) 58%,rgba(0,0,0,0) 84%),
     radial-gradient(46% 44% at 2% 104%,rgba(140,190,206,.34) 0%,rgba(40,92,104,.14) 58%,rgba(0,0,0,0) 86%),
     linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(70,120,124,.15) 72%,rgba(50,100,104,.19) 100%),
@@ -552,7 +554,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt.booked .tl .tt,.tkt.s4 .tl .tt{grid-column:2/-1;grid-row:2;margin-top:0}
 .tkt.booked .tl .tgrid,.tkt.s4 .tl .tgrid{grid-column:1/-1;grid-row:3}
 .tkt.booked .tl .tven,.tkt.s4 .tl .tven{grid-column:1/-1;grid-row:4}
-.tkt.booked .tl .tt{font-size:32px;transform:scaleX(.90);transform-origin:0 50%;letter-spacing:.01em}
+.tkt.booked .tl .tt{font-size:26px;transform:scaleX(.82);transform-origin:0 50%;letter-spacing:.012em;-webkit-text-stroke:.55px currentColor;paint-order:stroke fill}
 .tkt.s4 .tl .tt{font-size:26px;letter-spacing:.005em}
 .tkt.booked .tl .tey,.tkt.booked .tl .tt,.tkt.booked .tl .tkv .k,.tkt.booked .tl .tkv .v,
 .tkt.booked .tl .tven{text-shadow:0 1px 4px rgba(10,6,26,.80),0 0 14px rgba(10,6,26,.40)}
