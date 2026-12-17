@@ -465,15 +465,16 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt.vipcard.booked .tmap rect.torg{x:57px;y:40px;width:26px;height:11px;rx:3.5px;fill:#e8862f;stroke:none;display:block}
 .tkt.vipcard.booked .tmap rect.tgrn{x:25px;y:51px;width:90px;height:38px;rx:11px;display:block;fill:#3ed489;filter:drop-shadow(0 2px 7px rgba(24,120,72,.65)) drop-shadow(0 -1px 5px rgba(198,255,224,.55))}
 .tkt.vipcard.booked .tcat,.tkt.vipcard.booked .tcr{color:rgba(246,242,224,.92)}
-.tkt.vipcard:not(.booked) .tr{background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(160deg,rgba(96,102,106,.97) 0%,rgba(76,82,86,.98) 100%);backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05)}
+.tkt.vipcard:not(.booked) .tr{background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(160deg,rgba(146,152,154,.97) 0%,rgba(124,130,132,.98) 100%);backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05)}
 .tkt.vipcard{grid-template-columns:3.27fr 11px 1fr;
   background:linear-gradient(158deg,rgba(14,11,12,.95) 0%,rgba(6,5,6,.96) 100%);
   border-color:rgba(232,242,238,.24);box-shadow:0 34px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
 /* the vip ticket card is bright frosted glass in the reel: the bowl reads through it */
 .tkt.vipcard:not(.booked){background:
-  linear-gradient(114deg,rgba(8,10,14,0) 34%,rgba(8,10,14,.42) 56%,rgba(6,8,12,.80) 78%,rgba(3,5,9,.92) 100%),
+  linear-gradient(114deg,rgba(8,10,14,0) 36%,rgba(8,10,14,.30) 60%,rgba(6,8,12,.60) 80%,rgba(2,4,7,.78) 100%),
   repeating-linear-gradient(114deg,rgba(255,255,255,.10) 0 1px,rgba(0,0,0,0) 1px 4px),
-  radial-gradient(116% 126% at 4% -16%,rgba(216,250,234,.36) 0%,rgba(216,250,234,0) 56%),
+  radial-gradient(116% 126% at 4% -16%,rgba(240,253,246,.50) 0%,rgba(240,253,246,0) 58%),
+  radial-gradient(90% 120% at 2% 62%,rgba(212,226,255,.30) 0%,rgba(212,226,255,0) 62%),
   radial-gradient(100% 110% at 46% 66%,rgba(178,238,198,.34) 0%,rgba(178,238,198,0) 70%),
   radial-gradient(98% 118% at 8% 100%,rgba(178,136,238,.62) 0%,rgba(178,136,238,0) 78%),
   radial-gradient(52% 58% at 12% 108%,rgba(150,116,240,.18) 0%,rgba(150,116,240,0) 72%),
@@ -495,8 +496,12 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt.s4:before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 1.4px,transparent 1.4px 13px)}
 .tkt.s4 .tmap rect,.tkt.s4 .tmap path,.tkt.s4 .tmap circle,.tkt.s4 .tmap line{stroke:#fdfaef;stroke-width:3.4}
 .tkt.s4 .tmap{filter:drop-shadow(0 0 11px rgba(255,250,232,.80)) drop-shadow(0 0 3px rgba(255,255,248,.9))}
-.tkt.s4 .tmap rect[fill]{x:16px;y:28px;width:108px;height:66px;rx:12px;fill:#46d18c;filter:drop-shadow(0 0 10px rgba(120,255,190,.60))}
-.tkt.s4 #tseg{stroke:#f2a13c!important}
+.tkt.s4 .tmap rect[fill]{x:25px;y:51px;width:90px;height:38px;rx:11px;fill:#31c47a;filter:drop-shadow(0 0 10px rgba(120,255,190,.60))}
+.tkt.s4 #tseg{display:none}
+.tkt.s4 .tmap rect:nth-of-type(2),.tkt.s4 .tmap rect:nth-of-type(3){display:none}
+.tkt.s4 .tmap g{display:none}
+.tkt.s4 .tmap rect.torg{display:block;x:57px;y:40px;width:26px;height:11px;rx:3.5px;fill:#e8862f;stroke:none}
+.tkt.s4 .tmap rect.tgrn{display:block;x:25px;y:51px;width:90px;height:38px;rx:11px;fill:none;stroke:rgba(246,242,224,.95);stroke-width:2.2}
 .tkt.s4 .tbcode{background:repeating-linear-gradient(90deg,#f2f2ea 0 2px,transparent 2px 4px,#f2f2ea 4px 5px,transparent 5px 8px)}
 .tkt.s4 .tcr{color:rgba(255,255,255,.78)}
 .tkt.s4 #tcat{color:rgba(255,255,255,.95);text-shadow:0 1px 3px rgba(20,40,80,.35)}
