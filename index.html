@@ -524,6 +524,14 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .sdots i:nth-child(1){background:#2bffc8} .sdots i:nth-child(2){background:#3aa7ff}
 .sdots i:nth-child(3){background:#ff9d3a} .sdots i:nth-child(4){background:#ff5f7e}
 
+
+/* motion: measured off the reel (200ms card in, 333ms badge, fill +330ms, no pulse, no parallax) */
+@keyframes tktIn{from{opacity:0;translate:0 12px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+.tkt.on{animation:tktIn 200ms cubic-bezier(.16,.84,.24,1) both}
+@keyframes badgeIn{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+.tkt.booked .tbooked{animation:badgeIn 333ms cubic-bezier(.2,.85,.3,1) both}
+@keyframes tktFill{to{background:linear-gradient(135deg,rgba(58,34,120,.94),rgba(28,50,138,.94))}}
+.tkt.booked{animation:tktFill 200ms linear 333ms forwards}
 </style>
 </head>
 <body>
