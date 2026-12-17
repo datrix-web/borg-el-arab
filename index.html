@@ -658,29 +658,29 @@ const ar=n=>String(n).replace(/\d/g,d=>AR[+d]);
 const money=n=>ar(n.toLocaleString('en-US'))+' جنيه';
 const seatNum=n=>ar(n);             /* Arabic-Indic; no hotspot uses seat ٥, which reads as a circle in this font */
 const SPOTS=[
- {r:11,s:6, xd:16.0,yd:60.0, xm:20.4,ym:58.0},
- {r:11,s:7, xd:24.0,yd:64.5, xm:30.3,ym:63.0},
- {r:11,s:8, xd:31.5,yd:40.0, xm:38.5,ym:69.0, sold:1},
- {r:11,s:9, xd:20.0,yd:65.0, xm:25.4,ym:74.0},
- {r:12,s:1, xd:28.0,yd:57.0, xm:35.2,ym:79.0, sold:1},
- {r:12,s:2, xd:44.0,yd:63.0, xm:79.6,ym:56.0},
- {r:12,s:3, xd:52.0,yd:58.0, xm:73.0,ym:62.0},
- {r:12,s:4, xd:61.0,yd:64.0, xm:78.7,ym:68.0},
- {r:13,s:6, xd:70.0,yd:44.0, xm:69.7,ym:72.0, sold:1},
- {r:13,s:7, xd:78.0,yd:65.0, xm:71.3,ym:79.0}
+ {r:11,s:6, xd:16.0,yd:43.9, xm:20.4,ym:58.0},
+ {r:11,s:7, xd:24.0,yd:47.1, xm:30.3,ym:63.0},
+ {r:11,s:8, xd:31.5,yd:29.5, xm:38.5,ym:69.0, sold:1},
+ {r:11,s:9, xd:20.0,yd:47.5, xm:25.4,ym:74.0},
+ {r:12,s:1, xd:28.0,yd:41.7, xm:35.2,ym:79.0, sold:1},
+ {r:12,s:2, xd:44.0,yd:46.0, xm:79.6,ym:56.0},
+ {r:12,s:3, xd:52.0,yd:42.4, xm:73.0,ym:62.0},
+ {r:12,s:4, xd:61.0,yd:46.7, xm:78.7,ym:68.0},
+ {r:13,s:6, xd:70.0,yd:32.4, xm:69.7,ym:72.0, sold:1},
+ {r:13,s:7, xd:78.0,yd:47.5, xm:71.3,ym:79.0}
 ];
 /* the reel's nine armchairs, read off plate_vip_box_1440 (1440x658), front row then back row.
    Seats skip ٥ on purpose: in this font ٥ reads as a circle, and the card prints the number. */
 const VIPSPOTS=[
- {s:1,  xd:22.9, yd:86.0, xm:22.9, ym:86.0},
- {s:2,  xd:36.8, yd:85.0, xm:36.8, ym:85.0},
- {s:3,  xd:51.4, yd:86.0, xm:51.4, ym:86.0},
- {s:4,  xd:65.3, yd:85.0, xm:65.3, ym:85.0},
- {s:6,  xd:79.5, yd:84.0, xm:79.5, ym:84.0},
- {s:7,  xd:28.8, yd:75.5, xm:28.8, ym:75.5},
- {s:8,  xd:50.0, yd:76.0, xm:50.0, ym:76.0},
- {s:9,  xd:62.8, yd:76.0, xm:62.8, ym:76.0},
- {s:10, xd:76.0, yd:75.5, xm:76.0, ym:75.5}
+ {s:1,  xd:22.9, yd:62.5, xm:22.9, ym:86.0},
+ {s:2,  xd:36.8, yd:61.8, xm:36.8, ym:85.0},
+ {s:3,  xd:51.4, yd:62.5, xm:51.4, ym:86.0},
+ {s:4,  xd:65.3, yd:61.8, xm:65.3, ym:85.0},
+ {s:6,  xd:79.5, yd:61.1, xm:79.5, ym:84.0},
+ {s:7,  xd:28.8, yd:55.0, xm:28.8, ym:75.5},
+ {s:8,  xd:50.0, yd:55.3, xm:50.0, ym:76.0},
+ {s:9,  xd:62.8, yd:55.3, xm:62.8, ym:76.0},
+ {s:10, xd:76.0, yd:55.0, xm:76.0, ym:75.5}
 ];
 const VIPROW='أ';
 const ORDER=['stands','seat','vip','checkout','done'];
@@ -705,10 +705,10 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 const PLATES = {
   bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'},
   crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'},
-  seat:  {d:'plate_bowl_1440.jpg', m:'plate_phone_bowl2.jpg'},
+  seat:  {d:'plate_bowl_1440x918.jpg', m:'plate_phone_bowl2.jpg'},
   topdown:{d:'booked_topdown_1440x918.jpg', m:'booked_topdown_1440x918.jpg'},
   check: {d:'plate_crowd_wide.jpg', m:'plate_phone_bowl2.jpg'},
-  vip:   {d:'plate_vip_box_1440.jpg', m:'plate_vip_box_1440.jpg'},
+  vip:   {d:'plate_vip_box_1440x918.jpg', m:'plate_vip_box_1440x918.jpg'},
   arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
 const PLATE_FOR = { stands:'bowl', seat:'seat', vip:'vip', checkout:'check', done:'topdown' };
