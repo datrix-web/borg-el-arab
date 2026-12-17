@@ -472,8 +472,11 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tbooked:after{content:"";position:absolute;inset:5px;border:1px solid #2ee6a8;border-radius:4px}
 .tsweep{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
   background:
-    linear-gradient(112deg,rgba(255,0,120,.10) 0%,rgba(0,200,255,.10) 22%,rgba(255,220,0,.08) 40%,rgba(0,255,170,.10) 62%,rgba(120,0,255,.10) 82%,rgba(255,0,80,.08) 100%),
-    linear-gradient(100deg,#c9c0e8 0%,#e4ddf7 32%,#f8f5ff 58%,#d3cbef 84%,#efeafd 100%)}
+    linear-gradient(100deg,rgba(150,215,185,0) 26%,rgba(150,215,185,.62) 52%,rgba(150,215,185,0) 78%),
+    linear-gradient(165deg,#d6e3f2 0%,#cbd5ec 26%,#b3a8c9 62%,#a294b7 100%)}
+/* the reel's pale panel is mid-tone, so the light text needs its own shadow to separate */
+.tkt.booked .tl .tey,.tkt.booked .tl .tt,.tkt.booked .tl .tkv .k,.tkt.booked .tl .tkv .v,
+.tkt.booked .tl .tven{text-shadow:0 1px 3px rgba(18,12,38,.55)}
 .tl > *:not(.tsweep){position:relative;z-index:1}
 .tkt.booked .tsweep{opacity:1;animation:tsweep 480ms cubic-bezier(.25,.6,.3,1) both}
 @keyframes tsweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
