@@ -441,6 +441,28 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .tktbtn{height:44px;font-size:14px;padding:0 22px}
 }
 
+
+/* ---- centred step header (reel: eyebrow, large title, diamond rule) ---- */
+.stephead{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:4;text-align:center;
+  pointer-events:none;width:calc(100% - 32px)}
+.stephead .eb{display:flex;align-items:center;justify-content:center;gap:9px;
+  font-size:10px;font-weight:600;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.stephead .eb i{width:26px;height:1px;background:rgba(255,255,255,.6);flex:none}
+.stephead h1{margin:7px 0 0;font-size:25px;line-height:1.12;font-weight:800;color:#fff;
+  text-shadow:0 2px 18px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.55)}
+.stephead .hr{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
+.stephead .hr i{width:34px;height:1px;background:rgba(255,255,255,.55)}
+.stephead .hr b{width:6px;height:6px;background:rgba(255,255,255,.85);transform:rotate(45deg);border-radius:1px}
+@media (min-width:860px){
+  .stephead{top:52px}
+  .stephead .eb{font-size:11.5px;gap:12px}
+  .stephead .eb i{width:40px}
+  .stephead h1{margin-top:12px;font-size:44px}
+  .stephead .hr{margin-top:16px;gap:10px}
+  .stephead .hr i{width:58px}
+  .stephead .hr b{width:8px;height:8px}
+}
+
 </style>
 </head>
 <body>
@@ -453,22 +475,21 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     <div class="mark"><i></i>K34</div>
   </header>
   <div class="back" id="back">‹</div>
-  <div class="prog"><span id="stept">خطوة ١ / ٦</span><b><i id="progbar"></i></b></div>
+  <div class="stephead" id="stephead">
+    <div class="eb"><i></i><span id="sheb">الخطوة ١ من ٣</span><i></i></div>
+    <h1 id="sht">اختر المدرج</h1>
+    <div class="hr"><i></i><b></b><i></i></div>
+  </div>
 
   <section class="scr on" id="s-stands">
-    <div class="rail"><h1 class="t">اختر المدرج</h1>
-    <p class="sub">نصف النهائي · ١٢ يوليو · كامب نو</p>
-    <div class="list" id="stands"></div></div>
+    <div class="rail"><div class="list" id="stands"></div></div>
   </section>
 
   <section class="scr" id="s-blocks">
-    <div class="rail"><h1 class="t" id="blockTitle">البلوكات</h1>
-    <p class="sub">اختر البلوك اللي تحب تقعد فيه</p>
-    <div class="grid" id="blocks"></div></div>
+    <div class="rail"><div class="grid" id="blocks"></div></div>
   </section>
 
   <section class="scr" id="s-seat">
-    <div class="seattitle"><h1 id="seatLabel">بلوك ١٠٢ · اختر مقعدك</h1><i></i></div>
     <div class="spots" id="spots"></div>
     <div class="tip" id="tip"><div class="tipbox">
       <div class="t1" id="tipT1">صف ١١ · مقعد ٦</div>
@@ -481,9 +502,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   </section>
 
   <section class="scr" id="s-vip">
-    <div class="rail"><h1 class="t">نوع التذكرة</h1>
-    <p class="sub">نفس المقعد · تجربة مختلفة</p>
-    <div id="opts"></div></div>
+    <div class="rail"><div id="opts"></div></div>
   </section>
 
   <section class="scr" id="s-checkout">
@@ -647,9 +666,10 @@ function nav(s){
   setPlate(s);
   if(!videoSrc(s)) stopVideo();   /* a step with no loop drops the video now, not on the next idle tick */
   queueVideo(s);
-  const k={stands:1,blocks:2,seat:3,vip:4,checkout:5,done:6}[s]||1;
-  const st1=$('#stept'); if(st1) st1.textContent='خطوة '+ar(k)+' / ٦';
-  const pb=$('#progbar'); if(pb) pb.style.width=Math.round(k/6*100)+'%';
+  const STEP={stands:['١','اختر المدرج'],blocks:['٢','اختر البلوك'],seat:['٣','اختر مقعدك'],vip:['٣','نوع التذكرة']};
+  const sp=STEP[s];
+  $('#stephead').style.display=sp?'':'none';
+  if(sp){$('#sheb').textContent='الخطوة '+sp[0]+' من ٣'; $('#sht').textContent=sp[1];}
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
   $('#back').classList.toggle('on',s!=='stands');
   if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots();updatePill();hideTip();}
@@ -669,7 +689,6 @@ function renderStands(){
 }
 function renderBlocks(){
   const s=STANDS.find(x=>x.id===st.stand);
-  $('#blockTitle').textContent=s?s.name:'البلوكات';
   const g=$('#blocks'); g.innerHTML='';
   for(let i=101;i<=112;i++){
     const sold=SOLD.includes(i);
@@ -719,6 +738,7 @@ function renderTicket(){
   t.classList.toggle('on',on); t.classList.toggle('booked',booked);
   $('#tktbar').classList.toggle('on',on);
   $('#card').style.display=on?'none':'';
+  if(on) $('#stephead').style.display='none';
   document.querySelectorAll('#s-checkout .rail,#s-done .rail').forEach(r=>{r.style.display=on?'none':'';});
   if(!on) return;
   $('#tey').textContent='بطولة الأمم ٢٠٣٤ · نصف النهائي';
@@ -836,7 +856,7 @@ window.addEventListener('resize',()=>{if(st.scr==='seat'){placeSpots();fitSpots(
 function render(){
   if(st.scr==='stands')renderStands();
   if(st.scr==='blocks')renderBlocks();
-  if(st.scr==='seat'){$('#seatLabel').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';updatePill();}
+  if(st.scr==='seat'){$('#sht').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';updatePill();}
   if(st.scr==='vip')renderVip();
   if(st.scr==='checkout')renderReview();
   if(st.scr==='done')renderDone();
