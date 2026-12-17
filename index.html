@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بطولة الأمم ٢٠٣٤ — اختر مقعدك</title>
+<link rel="preload" as="image" href="plate_hero_wide.jpg" media="(min-width:860px)" fetchpriority="high">
+<link rel="preload" as="image" href="plate_phone_bowl2.jpg" media="(max-width:859px)" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3d33'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%232bffc8'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Cairo;src:url(cairo-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Cairo;src:url(cairo-600.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -347,18 +350,30 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .card{padding-bottom:12px}
   .card .demo{font-size:9.5px!important;margin-top:4px!important}
 }
+
+/* phone: no backdrop-filter at all. Each one is its own compositing layer re-blurring the
+   plate behind it; the fill carries the same look without the per-paint cost. */
+@media (max-width:859px){
+  .rail,.card,.row,.blk,.opt{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  /* without the blur the fill has to carry the glass: at .80 the crowd reads through as
+     sharp speckle behind the rows, so the panel sits at .94-.97 with a slight gradient */
+  .rail{background:linear-gradient(180deg,rgba(12,20,24,.94) 0%,rgba(7,13,16,.97) 100%)!important;
+        border:1px solid rgba(205,238,232,.20)!important;
+        box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)!important}
+  #card{background:linear-gradient(180deg,rgba(12,20,24,.95) 0%,rgba(7,13,16,.97) 100%)!important}
+}
 </style>
 </head>
 <body>
 <div class="stage">
-  <picture><source media="(min-width:860px)" srcset="plate_hero_wide.jpg"><img class="photo" id="photo" src="plate_phone_bowl2.jpg" alt=""></picture>
+  <picture><source media="(min-width:860px)" srcset="plate_hero_wide.jpg"><img class="photo" id="photo" src="plate_phone_bowl2.jpg" alt="" decoding="async" fetchpriority="high"></picture>
   <div class="haze"></div><div class="vig"></div><div class="scrim"></div><div class="grain"></div>
 
   <header class="top">
     <div class="mark"><i></i>K34</div>
   </header>
   <div class="back" id="back">‹</div>
-  <div class="prog"><span id="stept">خطوة ١ / ٥</span><b><i id="progbar"></i></b></div>
+  <div class="prog"><span id="stept">خطوة ١ / ٦</span><b><i id="progbar"></i></b></div>
 
   <section class="scr on" id="s-stands">
     <div class="rail"><h1 class="t">اختر المدرج</h1>
@@ -458,9 +473,9 @@ function setPlate(s){
 function nav(s){
   st.scr=s;
   setPlate(s);
-  const k={stands:1,blocks:2,seat:3,vip:4,checkout:5,done:5}[s]||1;
-  const st1=$('#stept'); if(st1) st1.textContent='خطوة '+ar(k)+' / ٥';
-  const pb=$('#progbar'); if(pb) pb.style.width=Math.round(k/5*100)+'%';
+  const k={stands:1,blocks:2,seat:3,vip:4,checkout:5,done:6}[s]||1;
+  const st1=$('#stept'); if(st1) st1.textContent='خطوة '+ar(k)+' / ٦';
+  const pb=$('#progbar'); if(pb) pb.style.width=Math.round(k/6*100)+'%';
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
   $('#back').classList.toggle('on',s!=='stands');
   if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots();updatePill();hideTip();}
@@ -612,7 +627,14 @@ function warmNext(s){
   const p=PLATES[PLATE_FOR[ORDER[i+1]]]; if(!p) return;
   const url=matchMedia('(min-width:860px)').matches?p.d:p.m;
   if(WARMED.has(url)) return;
-  WARMED.add(url); const im=new Image(); im.src=url;
+  /* never race the plate the user is looking at: on a slow link a prefetch halves its speed */
+  const c=navigator.connection||{};
+  if(c.saveData||/(^|-)2g$|(^|-)3g$/.test(c.effectiveType||'')) return;
+  const go=()=>{ if(WARMED.has(url)) return; WARMED.add(url);
+    const im=new Image(); im.decoding='async'; im.src=url; };
+  const idle=()=>{ (window.requestIdleCallback||function(f){return setTimeout(f,900);})(go,{timeout:3000}); };
+  const img=document.getElementById('photo');
+  if(img&&!img.complete) img.addEventListener('load',idle,{once:true}); else idle();
 }
 window.addEventListener('resize',()=>{if(st.scr==='seat'){placeSpots();fitSpots();}});
 function render(){
