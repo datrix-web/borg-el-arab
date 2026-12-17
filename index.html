@@ -16,7 +16,10 @@ html,body{margin:0;height:100%;background:#04070a;overflow:hidden}
 body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .stage{position:fixed;inset:0;overflow:hidden}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
-       filter:brightness(1.015) saturate(1.02)}
+       filter:brightness(1.015) saturate(1.02);transform-origin:50% 50%;will-change:transform;
+       animation:platePush 16s linear both}
+@keyframes platePush{from{transform:scale(1.0)}to{transform:scale(1.045)}}
+@media (prefers-reduced-motion: reduce){.photo{animation:none!important;transform:none!important}}
 .haze{position:absolute;inset:0;pointer-events:none;
       background:linear-gradient(180deg,rgba(6,16,22,.04) 0%,rgba(6,16,22,0) 9%)}
 .vig{position:absolute;inset:0;pointer-events:none;background:none}
@@ -978,6 +981,9 @@ function queueVideo(s){
 })();
 function setPlate(s){
   const p = PLATES[PLATE_FOR[s]] || PLATES.bowl;
+  /* the reel drifts slowly on every step: restart the push-in so each screen gets its own pass */
+  const ph=document.getElementById('photo');
+  if(ph){ ph.style.animation='none'; void ph.offsetWidth; ph.style.animation=''; }
   /* the phone plate carries a dark roof soffit across its top fifth: on the stands step the
      framing is pushed down so the rim and the crowd take the band instead */
   document.querySelectorAll('#photo,#vid').forEach(function(el){ el.classList.toggle('push', s==='stands'); });
