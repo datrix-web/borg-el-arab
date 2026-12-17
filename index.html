@@ -285,6 +285,59 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .seatpill{bottom:calc(100px + env(safe-area-inset-bottom,0px));padding:7px 14px;gap:8px}
   .seatpill .pv{font-size:12.5px}
 }
+
+/* ---- dark glass family: one panel language for the whole reel ---- */
+.rail{background:rgba(7,13,16,.66);border:1px solid rgba(205,238,232,.20);color:#f2f7f6;
+  box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(20px) saturate(1.05);-webkit-backdrop-filter:blur(20px) saturate(1.05)}
+@media (min-width:860px){
+  .scr .rail{background:rgba(7,13,16,.66)!important;border:1px solid rgba(205,238,232,.20)!important;
+    box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)!important;
+    left:44px!important;padding:16px 18px 15px!important;
+    backdrop-filter:blur(20px) saturate(1.05)!important;-webkit-backdrop-filter:blur(20px) saturate(1.05)!important}
+}
+.rail .t,.scr .rail .t{color:#f2f7f6!important;text-shadow:none!important}
+.rail .sub{color:rgba(207,228,228,.74)}
+.rail .seathead h1{color:#f2f7f6}
+.rail .row{background:rgba(255,255,255,.05);border:1px solid rgba(205,238,232,.14);box-shadow:none}
+.rail .row.sel{background:rgba(49,240,192,.12);border:1px solid rgba(49,240,192,.55);box-shadow:0 0 0 1px rgba(49,240,192,.22)}
+.rail .blk,.rail .opt{background:rgba(255,255,255,.05);border:1px solid rgba(205,238,232,.14);box-shadow:none}
+.rail .blk.sel,.rail .opt.sel{background:rgba(49,240,192,.12);border:1px solid rgba(49,240,192,.55);box-shadow:0 0 0 1px rgba(49,240,192,.22)}
+.rail .blk.out{opacity:.4}
+.row .n,.blk,.opt h3{color:#f2f7f6}
+.row .m,.blk small,.opt p{color:rgba(207,228,228,.66)}
+.row .p{color:#f2f7f6}
+.row .g,.opt .price{color:#31f0c0}
+.scr .rail .seatmeta>div{background:rgba(255,255,255,.05)!important;border:1px solid rgba(205,238,232,.14)!important}
+.scr .rail .seatmeta .k{color:rgba(207,228,228,.66)!important}
+.scr .rail .seatmeta .v{color:#f2f7f6!important}
+.scr .rail .seatgrid i{background:rgba(205,238,232,.20)!important;border-color:rgba(205,238,232,.18)!important}
+.scr .rail .seatgrid i.off{background:rgba(205,238,232,.05)!important}
+#card{background:rgba(7,13,16,.74);border:1px solid rgba(205,238,232,.20);color:#f2f7f6;
+  box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(18px) saturate(1.05);-webkit-backdrop-filter:blur(18px) saturate(1.05)}
+.m2{color:#f2f7f6}
+.s2{color:rgba(207,228,228,.72)}
+.d{color:rgba(207,228,228,.66)}
+.d2{color:rgba(207,228,228,.56)}
+.prow b{color:#f2f7f6}
+.prow .lbl{color:rgba(207,228,228,.66)}
+.demo{background:rgba(255,255,255,.05);border:1px solid rgba(205,238,232,.16);color:rgba(207,228,228,.72)}
+.go{background:#eef6f4;color:#08120f;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.go:disabled{background:#eef6f4;color:#08120f;opacity:.9}
+/* seat markers: a little more presence, still not buttons */
+.spot{width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid rgba(255,255,255,.92);
+  background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.50),rgba(255,255,255,.16) 62%,rgba(255,255,255,.09));
+  box-shadow:0 0 0 6px rgba(255,255,255,.09),0 0 18px rgba(255,255,255,.22),0 2px 10px rgba(0,0,0,.55)}
+.spot.sold{border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.34);box-shadow:none;opacity:.42}
+.spot.sel{border-color:#31f0c0;background:rgba(49,240,192,.34);
+  box-shadow:0 0 0 6px rgba(49,240,192,.16),0 0 22px rgba(49,240,192,.6),0 2px 10px rgba(0,0,0,.5)}
+.row.kv .n{color:rgba(207,228,228,.68);font-weight:600}
+.row.kv .p{color:#f2f7f6;font-weight:700}
+@media (max-width:859px){
+  .spot{width:20px;height:20px;margin:-10px 0 0 -10px}
+  .seatpill{bottom:calc(106px + env(safe-area-inset-bottom,0px));border-color:rgba(205,238,232,.34)}
+}
 </style>
 </head>
 <body>
@@ -314,7 +367,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     <div class="seattitle"><h1 id="seatLabel">بلوك ١٠٢ · اختر مقعدك</h1><i></i></div>
     <div class="spots" id="spots"></div>
     <div class="tip" id="tip"><div class="tipbox">
-      <div class="t1" id="tipT1">صف ١١ · مقعد ٥</div>
+      <div class="t1" id="tipT1">صف ١١ · مقعد ٦</div>
       <div class="t2"><span class="dot"></span><span>متاح</span><span class="pr" id="tipPr">١,٨٠٠ جنيه</span></div>
     </div><div class="stem"></div></div>
     <div class="seatpill" id="seatpill">
@@ -348,18 +401,18 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=n=>String(n).replace(/\d/g,d=>AR[+d]);
 const money=n=>ar(n.toLocaleString('en-US'))+' جنيه';
-const seatNum=n=>String(n);        /* seat numbers in Western digits: ٥ renders as a circle and reads as ٠ */
+const seatNum=n=>ar(n);             /* Arabic-Indic; no hotspot uses seat ٥, which reads as a circle in this font */
 const SPOTS=[
- {r:11,s:5, xd:72.0,yd:63.5, xm:30,ym:71.2},
- {r:11,s:6, xd:79.4,yd:56.6, xm:38,ym:68.3},
- {r:11,s:7, xd:84.6,yd:53.2, xm:46,ym:65.9, sold:1},
- {r:11,s:8, xd:88.8,yd:51.0, xm:54,ym:64.0},
- {r:12,s:4, xd:64.0,yd:63.3, xm:62,ym:62.1, sold:1},
- {r:12,s:5, xd:67.5,yd:59.9, xm:70,ym:60.2},
- {r:12,s:6, xd:71.4,yd:57.2, xm:60,ym:78.4},
- {r:12,s:7, xd:75.2,yd:54.8, xm:68,ym:75.1},
- {r:13,s:3, xd:57.2,yd:68.4, xm:76,ym:72.2, sold:1},
- {r:13,s:4, xd:60.6,yd:65.0, xm:84,ym:69.3}
+ {r:11,s:6, xd:72.0,yd:63.5, xm:30,ym:71.2},
+ {r:11,s:7, xd:79.4,yd:56.6, xm:38,ym:68.3},
+ {r:11,s:8, xd:84.6,yd:53.2, xm:46,ym:65.9, sold:1},
+ {r:11,s:9, xd:88.8,yd:51.0, xm:54,ym:64.0},
+ {r:12,s:1, xd:64.0,yd:63.3, xm:62,ym:62.1, sold:1},
+ {r:12,s:2, xd:67.5,yd:59.9, xm:70,ym:60.2},
+ {r:12,s:3, xd:71.4,yd:57.2, xm:60,ym:78.4},
+ {r:12,s:4, xd:75.2,yd:54.8, xm:68,ym:75.1},
+ {r:13,s:6, xd:57.2,yd:68.4, xm:76,ym:72.2, sold:1},
+ {r:13,s:7, xd:60.6,yd:65.0, xm:84,ym:69.3}
 ];
 const ORDER=['stands','blocks','seat','vip','checkout','done'];
 const WARMED=new Set();
@@ -410,7 +463,7 @@ function renderStands(){
   STANDS.forEach(s=>{
     const r=el('div','row'+(st.stand===s.id?' sel':''));
     r.appendChild(el('div','',`<div class="n">${s.name}</div><div class="m">${s.tier}</div>`));
-    r.appendChild(el('div','p','من '+money(s.from)));
+    r.appendChild(el('div','p g','من '+money(s.from)));
     r.onclick=()=>{st.stand=s.id;st.block=null;nav('blocks');};
     box.appendChild(r);
   });
@@ -475,14 +528,14 @@ function renderReview(){
   [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · كامب نو'],
    ['المدرج',standName()],['البلوك',ar(st.block)],['الصف',ar(st.row)],['المقعد',seatNum(st.seat)],
    ['التذكرة',st.vip?'VIP':'عادية']].forEach(([k,v])=>{
-    const r=el('div','row'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
+    const r=el('div','row kv'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
   });
 }
 function renderDone(){
   const box=$('#doneList'); box.innerHTML='';
   [['المباراة','مصر × البرازيل · نصف النهائي'],['التاريخ','١٢ يوليو · ٩ مساءً · كامب نو'],
    ['التذكرة',st.vip?'VIP':'عادية'],['الإجمالي',money(price())]].forEach(([k,v])=>{
-    const r=el('div','row'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
+    const r=el('div','row kv'); r.innerHTML=`<div class="n">${k}</div><div class="p">${v}</div>`; box.appendChild(r);
   });
 }
 const TAKEN=new Set(['3-2','3-3','4-2','5-7','6-6','7-1','8-9','9-4','9-5','2-10','10-8','11-6']);
