@@ -196,7 +196,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .rail .row .n{font-size:12.5px}
   .rail .row .m{font-size:9.5px;margin-top:1px}
   .rail .row .p{font-size:11.5px}
-  #s-stands .rail,#s-seat .rail{top:auto;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:none}
+  #s-stands .rail,#s-seat .rail,#s-vip .rail{top:auto;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:none}
   .rail{left:-14px;width:calc(100% + 28px)}
 }
 
@@ -337,6 +337,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 @media (max-width:859px){
   .spot{width:20px;height:20px;margin:-10px 0 0 -10px}
   .seatpill{bottom:calc(106px + env(safe-area-inset-bottom,0px));border-color:rgba(205,238,232,.34)}
+  #s-stands .rail{background:rgba(7,13,16,.78)}
 }
 </style>
 </head>
@@ -425,7 +426,7 @@ const STANDS=[
  {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900}
 ];
 const SOLD=[104,109,111];
-const st={stand:null,block:null,row:11,seat:5,vip:false,picked:false,scr:'stands'};
+const st={stand:null,block:null,row:11,seat:6,vip:false,picked:false,scr:'stands'};
 const $=s=>document.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -435,9 +436,10 @@ const PLATES = {
   crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'},
   seat:  {d:'plate_seat_wide.jpg',  m:'plate_phone_seat.jpg'},
   check: {d:'plate_crowd_wide.jpg', m:'plate_phone_bowl2.jpg'},
+  vip:   {d:'plate_vip_wide.jpg', m:'plate_phone_vip.jpg'},
   arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
-const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'seat', vip:'bowl', checkout:'check', done:'arrival' };
+const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'seat', vip:'vip', checkout:'check', done:'arrival' };
 function setPlate(s){
   const p = PLATES[PLATE_FOR[s]] || PLATES.bowl;
   const img = document.getElementById('photo');
@@ -476,7 +478,7 @@ function renderBlocks(){
     const sold=SOLD.includes(i);
     const b=el('div','blk'+(st.block===i?' sel':'')+(sold?' out':''));
     b.innerHTML=`${ar(i)}<small>${sold?'مكتمل':'متاح'}</small>`;
-    if(!sold) b.onclick=()=>{st.block=i;st.row=8+(i%7);st.seat=3+(i%11);nav('seat');};
+    if(!sold) b.onclick=()=>{st.block=i;st.row=8+(i%7);st.seat=3+(i%11);if(st.seat===5)st.seat=6;nav('seat');};
     g.appendChild(b);
   }
 }
