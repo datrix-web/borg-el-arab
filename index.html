@@ -781,10 +781,8 @@ const PLATE_FOR = { stands:'stands', block:'tier', seat:'crowd', checkout:'seat'
 /* one entry per step that has a loop: src is the chain the browser tries in order, pd/pm the poster
    per width (frame 0 of the loop), phone:false keeps the phone on its plate and downloads no loop. */
 const VIDEOS = {
-  stands:{src:['hero_1440x896.mp4','hero_832x518.mp4','hero_720x448.mp4'],
-          phone_src:['hero_phone_552x1196.mp4'],
-          pd:'hero_1440x896_poster.jpg', pm:'hero_phone_552x1196_poster.jpg', phone:true},
-  /* the seat step now runs on the reel's bowl plate; the old crowd loop is a different scene */
+  /* the reel's screens are stills: every step runs on its own plate, so no loop is queued.
+     (the hero loop was a different scene and it covered the stands plate) */
 };
 let vidStep = null;
 function videoSrc(s){
@@ -887,7 +885,7 @@ function standCard(s,x,y){
   const w=c.offsetWidth, h=c.offsetHeight;
   c.style.left=Math.min(Math.max(x-w/2,10),window.innerWidth-w-10)+'px';
   /* near the top of the page the card goes below the pointer, so it never sits on the title */
-  const ty=(y-h-16<190)? y+22 : y-h-16;
+  const ty=(y-h-16<190)? Math.max(y+22,236) : y-h-16;
   c.style.top=Math.min(Math.max(ty,10),window.innerHeight-h-10)+'px';
 }
 function renderStands(){
@@ -916,7 +914,7 @@ function blockCard(x,y){
   c.classList.add('on');
   const w=c.offsetWidth,h=c.offsetHeight;
   c.style.left=Math.min(Math.max(x-w/2,10),window.innerWidth-w-10)+'px';
-  const ty=(y-h-16<190)? y+22 : y-h-16;
+  const ty=(y-h-16<190)? Math.max(y+22,236) : y-h-16;
   c.style.top=Math.min(Math.max(ty,10),window.innerHeight-h-10)+'px';
 }
 function renderBlock(){
