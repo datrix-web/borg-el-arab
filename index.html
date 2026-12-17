@@ -733,7 +733,10 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 <div class="tktbar" id="tktbar"><button class="tktbtn ghost" id="btnSeat" type="button">Not satisfied? Another seat</button><button class="tktbtn cream" id="btnVip" type="button">Want more? Go VIP</button><button class="tktbtn cream" id="tktbtn" type="button">Confirm</button></div>
 
 </div>
+<script src="plates.js?v=72"></script>
 <script>
+/* every plate is served from plates.js as a WebP data URL: one cached file, index.html stays small */
+function plateURL(u){ if(!u) return u; const k=String(u).split("?")[0]; const D=window.PLATE_DATA; return (D&&D[k])||u; }
 const AR='0123456789';
 const ar=n=>String(n);   /* the reel prints latin numerals throughout */
 const money=n=>ar(n.toLocaleString('en-US'))+' SAR';
@@ -818,7 +821,7 @@ function videoSrc(s){
    a step with no poster of its own falls back to its plate */
 function posterURL(s){
   const v=VIDEOS[s]||{}, wide=matchMedia('(min-width:860px)').matches, p=PLATES[PLATE_FOR[s]]||PLATES.bowl;
-  return (wide?v.pd:v.pm)||(wide?p.d:p.m);
+  return plateURL((wide?v.pd:v.pm)||(wide?p.d:p.m));
 }
 function motionOK(){
   try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return false; }catch(e){}
@@ -869,8 +872,9 @@ function setPlate(s){
   const vd=document.getElementById('vid'); if(vd) vd.classList.toggle('crop', s==='seat');
   const img = document.getElementById('photo');
   const src = document.querySelector('picture source');
-  if (src && src.getAttribute('srcset') !== p.d) src.setAttribute('srcset', p.d);
-  if (img && img.getAttribute('src') !== p.m) img.setAttribute('src', p.m);
+  const dUrl = plateURL(p.d), mUrl = plateURL(p.m);
+  if (src && src.getAttribute('srcset') !== dUrl) src.setAttribute('srcset', dUrl);
+  if (img && img.getAttribute('src') !== mUrl) img.setAttribute('src', mUrl);
 }
 function nav(s){
   st.scr=s;
