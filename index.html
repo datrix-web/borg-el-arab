@@ -400,7 +400,10 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .tey{margin-top:16px;font-size:10px;color:#cfdedb;line-height:1.3}
 .tt{font-size:25px;font-weight:800;color:#fff;line-height:1.15;margin-top:4px}
 .tdiv{height:1px;background:rgba(255,255,255,.16);margin:auto 0 9px}
-.tkv{display:flex;flex-direction:column;gap:1px;margin-bottom:7px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;column-gap:14px}
+.tkv{display:flex;flex-direction:column;gap:1px;padding:8px 0 2px;
+     border-top:1px solid rgba(255,255,255,.14)}
+.tkv:nth-child(2n){border-inline-start:1px solid rgba(255,255,255,.10);padding-inline-start:14px}
 .tkv .k{font-size:9.5px;color:#a8bfbb}
 .tkv .v{font-size:15px;font-weight:800;color:#fff;line-height:1.2}
 .tperf{background:linear-gradient(180deg,rgba(170,220,255,.12),rgba(150,215,255,.8),rgba(170,220,255,.12))}
@@ -430,7 +433,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .tey{font-size:9.5px;margin-top:12px}
   .tt{font-size:22px;margin-top:5px}
   .tdiv{margin:8px 0 7px}
-  .tkv{margin-bottom:5px}
+  .tkv{padding:6px 0 1px}
   .tkv .k{font-size:9px} .tkv .v{font-size:14px}
   .tdiv{margin:10px 0 8px}
   .tr{padding:8px 8px 7px;gap:4px}
@@ -455,9 +458,9 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .stephead .hr b{width:6px;height:6px;background:rgba(255,255,255,.85);transform:rotate(45deg);border-radius:1px}
 @media (min-width:860px){
   .stephead{top:52px}
-  .stephead .eb{font-size:11.5px;gap:12px}
+  .stephead .eb{font-size:11px;gap:0}
   .stephead .eb i{width:40px}
-  .stephead h1{margin-top:12px;font-size:44px}
+  .stephead h1{margin-top:10px;font-size:34px}
   .stephead .hr{margin-top:16px;gap:10px}
   .stephead .hr i{width:58px}
   .stephead .hr b{width:8px;height:8px}
@@ -510,7 +513,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   </header>
   <div class="back" id="back">‹</div>
   <div class="stephead" id="stephead">
-    <div class="eb"><i></i><span id="sheb">الخطوة ١ من ٣</span><i></i></div>
+    <div class="eb"><span id="sheb">الخطوة ١ من ٣</span></div>
     <h1 id="sht">اختر المدرج</h1>
     <div class="hr"><i></i><b></b><i></i></div>
   </div>
@@ -560,9 +563,12 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     <span class="tlg">K34</span>
     <div class="tey" id="tey">بطولة الأمم ٢٠٣٤ · نصف النهائي</div>
     <div class="tt" id="tt">بلوك ١٠١</div>
-    <div class="tdiv"></div>
-    <div class="tkv"><span class="k">الصف · المقعد</span><span class="v" id="trs">١٧ · ٤</span></div>
-    <div class="tkv"><span class="k">الإجمالي</span><span class="v" id="ttot">٢٧٠٠ جنيه</span></div>
+    <div class="tgrid">
+      <div class="tkv"><span class="k">المدرج</span><span class="v" id="tstand">المدرج الغربي</span></div>
+      <div class="tkv"><span class="k">البلوك · الصف</span><span class="v" id="tbr">١٠١ · ١١</span></div>
+      <div class="tkv"><span class="k">المقعد</span><span class="v" id="tseat">٦</span></div>
+      <div class="tkv"><span class="k">الإجمالي</span><span class="v" id="ttot">٢٧٠٠ جنيه</span></div>
+    </div>
     <div class="tbooked">تم الحجز</div>
   </div>
   <div class="tperf"></div>
@@ -788,7 +794,9 @@ function renderTicket(){
   if(!on) return;
   $('#tey').textContent='بطولة الأمم ٢٠٣٤ · نصف النهائي';
   $('#tt').textContent=(st.vip?'VIP · ':'')+'بلوك '+ar(st.block);
-  $('#trs').textContent='صف '+ar(st.row)+' · مقعد '+seatNum(st.seat);
+  $('#tstand').textContent=standName()+(st.vip?' · VIP':'');
+  $('#tbr').textContent=ar(st.block)+' · '+ar(st.row);
+  $('#tseat').textContent=seatNum(st.seat);
   $('#ttot').textContent=money(price());
   $('#tcat').textContent=(st.vip?'VIP · ضيافة':'المدرج · '+standName());
   const MP={N:[[88,22,132,22],[110,40]],S:[[88,118,132,118],[110,100]],E:[[210,50,210,90],[184,70]],W:[[10,50,10,90],[36,70]]}[st.stand||'W'];
