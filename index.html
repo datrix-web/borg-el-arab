@@ -435,8 +435,12 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tkt.on{display:grid}
 .tkt .tr{background:rgba(5,35,159,.96)}
 .tkt.vipcard .tr{background:#0a0708}
-.tkt.vipcard{grid-template-columns:3.27fr 11px 1fr;background:linear-gradient(158deg,rgba(26,18,20,.64) 0%,rgba(10,7,8,.64) 100%);
+.tkt.vipcard{grid-template-columns:3.27fr 11px 1fr;
+  background:linear-gradient(158deg,rgba(30,22,26,.84) 0%,rgba(11,8,9,.86) 100%);
   border-color:rgba(232,242,238,.24);box-shadow:0 34px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
+.tkt.s7{left:calc(50% + 17px);top:calc(50% - 60.5px);margin-left:-276px;margin-top:-125.5px;
+  width:552px;aspect-ratio:552/251;border-radius:16px;
+  transform:perspective(800px) rotateY(5.5deg) rotate(1.75deg);transform-origin:50% 50%}
 .tkt{direction:ltr}
 .tl{direction:ltr;text-align:left}
 .tr{direction:ltr}
@@ -496,11 +500,12 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .tktbtn:active{transform:scale(.98)}
 .tktbtn.ghost{width:272px;height:40px}
 .tktbtn.cream{background:#f4efe3;color:#101a17;border:0;width:212px;height:40px}
-.tktbar.s7{bottom:78px}
-.tktbar.s7 .tktbtn{width:132px;height:39px;font-size:13px}
+.tktbar.s7{bottom:63px}
+.tktbar.s7 .tktbtn{width:132px;height:49px;font-size:13px}
 .tktbar.bk .tktbtn{width:218px;height:48px;font-size:15px}
 @media (max-width:859px){
   .tkt{width:calc(100% - 32px);top:44%;border-radius:14px;grid-template-columns:1.05fr 9px 1fr;aspect-ratio:1.72/1}
+  .tkt.s7{margin:0;left:50%;top:44%;width:calc(100% - 32px);transform:translate(-50%,-50%)}
   .tl{padding:11px 11px 10px}
   .tlg{width:30px;height:30px;font-size:8.5px;border-radius:8px}
   .tey{font-size:9.5px;margin-top:12px}
@@ -999,6 +1004,7 @@ function renderTicket(){
   const vs=(st.scr==='vipticket'||booked);
   t.classList.toggle('on',on); t.classList.toggle('booked',booked);
   t.classList.toggle('vipcard',vs);
+  t.classList.toggle('s7',st.scr==='vipticket');
   $('#tktbar').classList.toggle('on',on);
   $('#tktbar').classList.toggle('bk',booked);
   if(on) $('#stephead').style.display='none';
