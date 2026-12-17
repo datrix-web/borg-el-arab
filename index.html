@@ -364,7 +364,9 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
         box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)!important}
   #card{background:linear-gradient(180deg,rgba(12,20,24,.95) 0%,rgba(7,13,16,.97) 100%)!important}
 }
-@media (max-width:859px){ #photo.push,#vid.push{transform:scale(1.10);transform-origin:50% 100%} }
+@media (max-width:859px){ #photo.push,#vid.push{transform:scale(1.10);transform-origin:50% 100%}
+  /* the seat loop is 1440x830; this window puts the stair where the phone plate has it */
+  #vid.crop{object-position:42% 50%} }
 .vid{opacity:0;transition:opacity .7s linear;pointer-events:none}
 .vid.on{opacity:1}
 
@@ -447,16 +449,16 @@ const ar=n=>String(n).replace(/\d/g,d=>AR[+d]);
 const money=n=>ar(n.toLocaleString('en-US'))+' جنيه';
 const seatNum=n=>ar(n);             /* Arabic-Indic; no hotspot uses seat ٥, which reads as a circle in this font */
 const SPOTS=[
- {r:11,s:6, xd:72.0,yd:63.5, xm:30,ym:71.2},
- {r:11,s:7, xd:79.4,yd:56.6, xm:38,ym:68.3},
- {r:11,s:8, xd:84.6,yd:53.2, xm:46,ym:65.9, sold:1},
- {r:11,s:9, xd:88.8,yd:51.0, xm:54,ym:64.0},
- {r:12,s:1, xd:64.0,yd:63.3, xm:62,ym:62.1, sold:1},
- {r:12,s:2, xd:67.5,yd:59.9, xm:70,ym:60.2},
- {r:12,s:3, xd:71.4,yd:57.2, xm:60,ym:78.4},
- {r:12,s:4, xd:75.2,yd:54.8, xm:68,ym:75.1},
- {r:13,s:6, xd:57.2,yd:68.4, xm:76,ym:72.2, sold:1},
- {r:13,s:7, xd:60.6,yd:65.0, xm:84,ym:69.3}
+ {r:11,s:6, xd:17.6,yd:52.0, xm:20.4,ym:58.0},
+ {r:11,s:7, xd:27.5,yd:60.0, xm:30.3,ym:63.0},
+ {r:11,s:8, xd:34.7,yd:68.0, xm:38.5,ym:69.0, sold:1},
+ {r:11,s:9, xd:22.1,yd:70.0, xm:25.4,ym:74.0},
+ {r:12,s:1, xd:32.9,yd:78.0, xm:35.2,ym:79.0, sold:1},
+ {r:12,s:2, xd:60.8,yd:46.0, xm:79.6,ym:56.0},
+ {r:12,s:3, xd:68.0,yd:55.0, xm:73.0,ym:62.0},
+ {r:12,s:4, xd:78.8,yd:50.0, xm:78.7,ym:68.0},
+ {r:13,s:6, xd:64.4,yd:64.0, xm:69.7,ym:72.0, sold:1},
+ {r:13,s:7, xd:71.6,yd:70.0, xm:71.3,ym:79.0}
 ];
 const ORDER=['stands','blocks','seat','vip','checkout','done'];
 const WARMED=new Set();
@@ -477,17 +479,30 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 const PLATES = {
   bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'},
   crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'},
-  seat:  {d:'plate_seat_wide.jpg',  m:'plate_phone_seat.jpg'},
+  seat:  {d:'seat_block_804_1440.jpg',  m:'seat_block_804_phone_768x1365.jpg'},
   check: {d:'plate_crowd_wide.jpg', m:'plate_phone_bowl2.jpg'},
   vip:   {d:'plate_vip_wide.jpg', m:'plate_phone_vip.jpg'},
   arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
 const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'seat', vip:'vip', checkout:'check', done:'arrival' };
-/* one line per step when its loop lands:  stands:{d:'loop_stands_wide.mp4', m:'loop_stands_phone.mp4'},
-   every entry the same shape as PLATES. Empty today: the plates are the backgrounds and nothing downloads. */
-const VIDEOS = {};
+/* one entry per step that has a loop: src is the chain the browser tries in order, pd/pm the poster
+   per width (frame 0 of the loop), phone:false keeps the phone on its plate and downloads no loop. */
+const VIDEOS = {
+  stands:{src:['stands_loop_5s_1440.mp4'], pd:'stands_poster_1440.jpg', pm:null, phone:false},
+  seat:  {src:['seat_loop_6s_1440.mp4','seat_loop_6s_720.mp4','seat_loop_6s_832.mp4'],
+          pd:'seat_poster_1440.jpg', pm:'phone_loop_poster_768x1365.jpg', phone:true}
+};
 let vidStep = null;
-function videoURL(s){ const v=VIDEOS[s]; if(!v) return null; return matchMedia('(min-width:860px)').matches ? v.d : v.m; }
+function videoSrc(s){
+  const v=VIDEOS[s]; if(!v) return null;
+  return (v.phone||matchMedia('(min-width:860px)').matches) ? v.src : null;
+}
+/* the poster is the loop's own first frame, so the swap from plate to loop never shows an empty frame;
+   a step with no poster of its own falls back to its plate */
+function posterURL(s){
+  const v=VIDEOS[s]||{}, wide=matchMedia('(min-width:860px)').matches, p=PLATES[PLATE_FOR[s]]||PLATES.bowl;
+  return (wide?v.pd:v.pm)||(wide?p.d:p.m);
+}
 function motionOK(){
   try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return false; }catch(e){}
   const c=navigator.connection||{};
@@ -498,16 +513,18 @@ function motionOK(){
 function stopVideo(){
   const v=document.getElementById('vid'); if(!v) return;
   vidStep=null; v.classList.remove('on');
-  if(v.getAttribute('src')){ v.pause(); v.removeAttribute('src'); v.load(); }
+  if(v.getAttribute('src')||v.firstChild){ v.pause(); v.innerHTML=''; v.removeAttribute('src'); v.load(); }
 }
 function playVideo(s){
   const v=document.getElementById('vid'); if(!v) return;
-  const url=videoURL(s);
-  if(!url||!motionOK()||document.hidden){ stopVideo(); return; }
-  if(vidStep===s&&v.getAttribute('src')===url) return;
+  const list=videoSrc(s);
+  if(!list||!motionOK()||document.hidden){ stopVideo(); return; }
+  if(vidStep===s) return;
   vidStep=s; v.classList.remove('on');
-  v.poster=PLATES[PLATE_FOR[s]].m;           /* poster is the plate: the first frame is never empty */
-  v.preload='auto'; v.src=url;
+  v.poster=posterURL(s);                     /* frame 0 of the loop: the layer never paints black */
+  v.preload='auto';
+  v.innerHTML=''; list.forEach(function(u){ const o=document.createElement('source'); o.src=u; v.appendChild(o); });
+  v.load();
   const p=v.play&&v.play(); if(p&&p.catch) p.catch(function(){});
 }
 function queueVideo(s){
@@ -519,7 +536,7 @@ function queueVideo(s){
 }
 (function(){
   const v=document.getElementById('vid'); if(!v) return;
-  v.addEventListener('playing',function(){ if(vidStep&&this.getAttribute('src')) this.classList.add('on'); });
+  v.addEventListener('playing',function(){ if(vidStep&&this.currentSrc) this.classList.add('on'); });
   v.addEventListener('error',function(){ vidStep=null; this.classList.remove('on'); });
   document.addEventListener('visibilitychange',function(){
     const el=document.getElementById('vid'); if(!el) return;
@@ -532,6 +549,7 @@ function setPlate(s){
   /* the phone plate carries a dark roof soffit across its top fifth: on the stands step the
      framing is pushed down so the rim and the crowd take the band instead */
   document.querySelectorAll('#photo,#vid').forEach(function(el){ el.classList.toggle('push', s==='stands'); });
+  const vd=document.getElementById('vid'); if(vd) vd.classList.toggle('crop', s==='seat');
   const img = document.getElementById('photo');
   const src = document.querySelector('picture source');
   if (src && src.getAttribute('srcset') !== p.d) src.setAttribute('srcset', p.d);
@@ -540,6 +558,7 @@ function setPlate(s){
 function nav(s){
   st.scr=s;
   setPlate(s);
+  if(!videoSrc(s)) stopVideo();   /* a step with no loop drops the video now, not on the next idle tick */
   queueVideo(s);
   const k={stands:1,blocks:2,seat:3,vip:4,checkout:5,done:6}[s]||1;
   const st1=$('#stept'); if(st1) st1.textContent='خطوة '+ar(k)+' / ٦';
