@@ -1206,7 +1206,8 @@ function warmNext(s){
   const c=navigator.connection||{};
   if(c.saveData||/(^|-)2g$|(^|-)3g$/.test(c.effectiveType||'')) return;
   const go=()=>{ if(WARMED.has(url)) return; WARMED.add(url);
-    const im=new Image(); im.decoding='async'; im.src=url; };
+    const src=plateURL(url); if(!src||src===PLATE_BLANK) return;
+    const im=new Image(); im.decoding='async'; im.src=src; };
   const idle=()=>{ (window.requestIdleCallback||function(f){return setTimeout(f,900);})(go,{timeout:3000}); };
   const img=document.getElementById('photo');
   if(img&&!img.complete) img.addEventListener('load',idle,{once:true}); else idle();
