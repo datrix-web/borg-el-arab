@@ -251,8 +251,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .seattitle h1{margin:0;font-size:24px;line-height:1.2;font-weight:800;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.7)}
 .seattitle i{display:block;width:230px;height:1px;margin:10px auto 0;background:rgba(255,255,255,.6)}
 #s-seat.on .seattitle{display:block}
-.spots{position:absolute;z-index:4;display:none}
-#s-seat.on .spots{display:block}
+.spots{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;display:none}
+.scr.on .spots{display:block}
 .spot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
   border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);
   box-shadow:0 0 0 5px rgba(255,255,255,.07),0 2px 10px rgba(0,0,0,.5);cursor:pointer}
@@ -272,11 +272,13 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
   background:rgba(6,14,17,.74);border:1px solid rgba(205,238,232,.28);
   box-shadow:0 12px 30px rgba(0,0,0,.5)}
-#s-seat.on .seatpill{display:flex}
+.scr.on .seatpill{display:flex}
 .seatpill svg{width:19px;height:19px;flex:none;color:#8fd8cd}
 .seatpill .col{display:flex;flex-direction:column;line-height:1.18}
 .seatpill .pk{font-size:10px;color:#9fbcb8}
 .seatpill .pv{font-size:13.5px;font-weight:800;color:#fff}
+.seatpill{cursor:pointer}
+.seatpill.armed{border-color:rgba(49,240,192,.75)}
 @media (max-width:859px){
   .seattitle{top:46px}
   .seattitle h1{font-size:14.5px}
@@ -391,6 +393,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   box-shadow:0 34px 80px rgba(0,0,0,.66),0 0 140px 50px rgba(140,120,255,.10),0 0 100px 12px rgba(90,230,180,.09),inset 0 1px 0 rgba(255,255,255,.07);
   backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1)}
 .tkt.on{display:grid}
+.tkt.vipcard{background:linear-gradient(158deg,#1a1214 0%,#0a0708 100%);
+  border-color:rgba(232,242,238,.24);box-shadow:0 34px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
 .tkt{direction:ltr}
 .tl{direction:rtl;text-align:right}
 .tr{direction:ltr}
@@ -452,24 +456,25 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 
 
 /* ---- centred step header (reel: eyebrow, large title, diamond rule) ---- */
-.stephead{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:4;text-align:center;
+.stephead{position:absolute;top:9%;left:50%;transform:translateX(-50%);z-index:4;text-align:center;
   pointer-events:none;width:calc(100% - 32px)}
 .stephead .eb{display:flex;align-items:center;justify-content:center;gap:9px;
-  font-size:11.5px;font-weight:600;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+  font-size:11.5px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.92);
+  text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .stephead .eb i{width:26px;height:1px;background:rgba(255,255,255,.6);flex:none}
-.stephead h1{margin:7px 0 0;font-size:31px;line-height:1.12;font-weight:800;color:#fff;
+.stephead h1{margin:14px 0 0;font-size:33px;line-height:1.1;font-weight:800;color:#fff;
   text-shadow:0 2px 18px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.55)}
-.stephead .hr{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
+.stephead .hr{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:18px}
 .stephead.nohr .hr{display:none}
 .stephead .hr i{width:34px;height:1px;background:rgba(255,255,255,.55)}
 .stephead .hr b{width:6px;height:6px;background:rgba(255,255,255,.85);transform:rotate(45deg);border-radius:1px}
 @media (min-width:860px){
   .tkt{top:50%}
-  .stephead{top:52px}
+  .stephead{top:12%}
   .stephead .eb{font-size:13px;gap:0}
   .stephead .eb i{width:40px}
-  .stephead h1{margin-top:10px;font-size:44px}
-  .stephead .hr{margin-top:16px;gap:10px}
+  .stephead h1{margin-top:20px;font-size:47px}
+  .stephead .hr{margin-top:26px;gap:10px}
   .stephead .hr i{width:58px}
   .stephead .hr b{width:8px;height:8px}
 }
@@ -581,7 +586,15 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   </section>
 
   <section class="scr" id="s-vip">
-    <div class="vipcap"><span class="vk">صالة الضيافة</span><span class="vv" id="vipPrice"></span></div>
+    <div class="spots" id="vspots"></div>
+    <div class="tip" id="vtip"><div class="tipbox">
+      <div class="t1" id="vtipT1">صف أ · مقعد ١</div>
+      <div class="t2"><span class="dot"></span><span>متاح</span><span class="pr" id="vtipPr"></span></div>
+    </div><div class="stem"></div></div>
+    <div class="seatpill" id="vpill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5V11"/><path d="M4 11h16v5H4z"/><path d="M6 16v3M18 16v3"/></svg>
+      <span class="col"><span class="pk">كرسيك</span><span class="pv" id="vpillVal">اختر كرسي</span></span>
+    </div>
   </section>
 
   <section class="scr" id="s-checkout">
@@ -603,7 +616,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     <div class="tey" id="tey">بطولة الأمم ٢٠٣٤ · نصف النهائي</div>
     <div class="tt" id="tt">بلوك ١٠١</div>
     <div class="tgrid">
-      <div class="tkv"><span class="k">المدرج</span><span class="v" id="tstand">المدرج الغربي</span></div>
+      <div class="tkv"><span class="k" id="tk1k">المدرج</span><span class="v" id="tstand">المدرج الغربي</span></div>
       <div class="tkv"><span class="k">البلوك · الصف</span><span class="v" id="tbr">١٠١ · ١١</span></div>
       <div class="tkv"><span class="k">المقعد</span><span class="v" id="tseat">٦</span></div>
       <div class="tkv"><span class="k">الإجمالي</span><span class="v" id="ttot">٢٧٠٠ جنيه</span></div>
@@ -656,6 +669,20 @@ const SPOTS=[
  {r:13,s:6, xd:70.0,yd:44.0, xm:69.7,ym:72.0, sold:1},
  {r:13,s:7, xd:78.0,yd:65.0, xm:71.3,ym:79.0}
 ];
+/* the reel's nine armchairs, read off plate_vip_box_1440 (1440x658), front row then back row.
+   Seats skip ٥ on purpose: in this font ٥ reads as a circle, and the card prints the number. */
+const VIPSPOTS=[
+ {s:1,  xd:22.9, yd:86.0, xm:22.9, ym:86.0},
+ {s:2,  xd:36.8, yd:85.0, xm:36.8, ym:85.0},
+ {s:3,  xd:51.4, yd:86.0, xm:51.4, ym:86.0},
+ {s:4,  xd:65.3, yd:85.0, xm:65.3, ym:85.0},
+ {s:6,  xd:79.5, yd:84.0, xm:79.5, ym:84.0},
+ {s:7,  xd:28.8, yd:75.5, xm:28.8, ym:75.5},
+ {s:8,  xd:50.0, yd:76.0, xm:50.0, ym:76.0},
+ {s:9,  xd:62.8, yd:76.0, xm:62.8, ym:76.0},
+ {s:10, xd:76.0, yd:75.5, xm:76.0, ym:75.5}
+];
+const VIPROW='أ';
 const ORDER=['stands','seat','vip','checkout','done'];
 const WARMED=new Set();
 let pickedSpot=null;
@@ -670,7 +697,7 @@ const SOLD=[104,109,111];
 /* the block is chosen on the bowl once the bowl plate carries the hotspots; until then each stand
    opens on its own default block, so the flow never asks for a block it cannot show */
 const DEFBLOCK={N:101,S:103,E:105,W:107};
-const st={stand:null,block:null,row:11,seat:6,vip:false,picked:false,scr:'stands'};
+const st={stand:null,block:null,row:11,seat:6,vip:false,picked:false,vseat:null,scr:'stands'};
 const $=s=>document.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -681,7 +708,7 @@ const PLATES = {
   seat:  {d:'plate_bowl_1440.jpg', m:'plate_phone_bowl2.jpg'},
   topdown:{d:'booked_topdown_1440x914.jpg', m:'booked_topdown_1440x914.jpg'},
   check: {d:'plate_crowd_wide.jpg', m:'plate_phone_bowl2.jpg'},
-  vip:   {d:'plate_vip_wide.jpg', m:'plate_phone_vip.jpg'},
+  vip:   {d:'plate_vip_box_1440.jpg', m:'plate_vip_box_1440.jpg'},
   arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
 const PLATE_FOR = { stands:'bowl', seat:'seat', vip:'vip', checkout:'check', done:'topdown' };
@@ -763,13 +790,18 @@ function nav(s){
   setPlate(s);
   if(!videoSrc(s)) stopVideo();   /* a step with no loop drops the video now, not on the next idle tick */
   queueVideo(s);
-  const STEP={stands:['١','اختر المدرج'],seat:['٢','اختر مقعدك'],vip:['٣','صالة الضيافة']};
+  /* the reel alternates: eyebrow counts the step and the title is the instruction, then the
+     title becomes the thing that was chosen; on the VIP screen the eyebrow names the place instead */
+  const STEP={stands:['الخطوة ١ من ٣','اختر المدرج'],
+              seat:['الخطوة ٢ من ٣',standName()],
+              vip:['صندوق VIP ١٢ · المدرج الغربي','اختر مقعد VIP']};
   const sp=STEP[s];
   $('#stephead').style.display=sp?'':'none';
-  if(sp){$('#sheb').textContent='الخطوة '+sp[0]+' من ٣'; $('#sht').textContent=sp[1];}
-  $('#stephead').classList.toggle('nohr',s==='stands');
+  if(sp){$('#sheb').textContent=sp[0]; $('#sht').textContent=sp[1];}
+  $('#stephead').classList.remove('nohr');
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
-  if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots();updatePill();hideTip();}
+  if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots('#spots');updatePill();hideTip();}
+  if(s==='vip'){st.vseat=null;st.vip=true;renderVipSpots();placeVipSpots();fitSpots('#vspots');updateVipPill();hideVipTip();}
   render();
   setTimeout(()=>warmNext(s),300);
 }
@@ -835,17 +867,20 @@ function renderTicket(){
   const on=(st.scr==='checkout'||st.scr==='done');
   const booked=(st.scr==='done');
   t.classList.toggle('on',on); t.classList.toggle('booked',booked);
+  t.classList.toggle('vipcard',!!st.vip);
   $('#tktbar').classList.toggle('on',on);
   if(on) $('#stephead').style.display='none';
   document.querySelectorAll('#s-checkout .rail,#s-done .rail').forEach(r=>{r.style.display=on?'none':'';});
   if(!on) return;
   $('#tey').textContent='بطولة الأمم ٢٠٣٤ · نصف النهائي';
-  $('#tt').textContent=(st.vip?'VIP · ':'')+'بلوك '+ar(st.block);
-  $('#tstand').textContent=standName()+(st.vip?' · VIP':'');
-  $('#tbr').textContent=ar(st.block)+' · '+ar(st.row);
-  $('#tseat').textContent=seatNum(st.seat);
+  const vs=(st.vip&&st.vseat!=null);
+  $('#tt').textContent = vs ? 'صندوق VIP ١٢' : 'مقعدك';
+  $('#tk1k').textContent = vs ? 'المدرج · VIP' : 'المدرج';
+  $('#tstand').textContent = vs ? standName() : standName();
+  $('#tbr').textContent = vs ? ('صندوق ١٢ · '+VIPROW) : (ar(st.block)+' · '+ar(st.row));
+  $('#tseat').textContent = vs ? seatNum(st.vseat) : seatNum(st.seat);
   $('#ttot').textContent=money(price());
-  $('#tcat').textContent=(st.vip?'VIP · ضيافة':'المدرج · '+standName());
+  $('#tcat').textContent = vs ? 'VIP · ضيافة' : 'المدرج · '+standName();
   const MP={N:[[88,22,132,22],[110,40]],S:[[88,118,132,118],[110,100]],E:[[210,50,210,90],[184,70]],W:[[10,50,10,90],[36,70]]}[st.stand||'W'];
   const seg=$('#tseg'),chip=$('#tchip'),ct=$('#tchipT');
   seg.setAttribute('x1',MP[0][0]);seg.setAttribute('y1',MP[0][1]);
@@ -864,9 +899,7 @@ function renderTicket(){
 
 function renderNav(){
   const p=$('#navpill'), b=$('#navbtn'); if(!p||!b) return;
-  const cfg={
-    vip:['كمل الحجز',true,()=>nav('checkout')]
-  }[st.scr];
+  const cfg=null;
   p.classList.toggle('on',!!cfg);
   if(!cfg) return;
   b.textContent=cfg[0]; b.disabled=!cfg[1]; b.onclick=cfg[2];
@@ -917,27 +950,70 @@ function renderSpots(){
     };
   });
 }
-function fitSpots(){
-  const img=$('#photo'), box=$('#spots');
-  if(!img||!box||!img.naturalWidth) return;
-  const ar0=img.naturalWidth/img.naturalHeight;
-  const vw=window.innerWidth, vh=window.innerHeight;
-  let w=vw, h=vw/ar0;
-  if(h<vh){h=vh; w=vh*ar0;}
-  box.style.width=w+'px'; box.style.height=h+'px';
-  box.style.left=((vw-w)/2)+'px'; box.style.top=((vh-h)/2)+'px';
-}
-function placeSpots(){
-  const wide=matchMedia('(min-width:860px)').matches;
-  document.querySelectorAll('#spots .spot').forEach(el0=>{
-    el0.style.left=(wide?el0.dataset.xd:el0.dataset.xm)+'%';
-    el0.style.top=(wide?el0.dataset.yd:el0.dataset.ym)+'%';
+function renderVipSpots(){
+  const box=$('#vspots'); if(!box||box.dataset.built) return;
+  box.innerHTML=VIPSPOTS.map((p,i)=>`<button class="spot" data-i="${i}" data-xd="${p.xd}" data-yd="${p.yd}" data-xm="${p.xm}" data-ym="${p.ym}" aria-label="صف ${VIPROW} كرسي ${seatNum(p.s)}"></button>`).join('');
+  box.dataset.built='1';
+  box.querySelectorAll('.spot').forEach(b=>{
+    const p=VIPSPOTS[+b.dataset.i];
+    b.addEventListener('mouseenter',()=>showVipTip(b,p));
+    b.addEventListener('focus',()=>showVipTip(b,p));
+    b.addEventListener('mouseleave',()=>{if(st.vseat==null)hideVipTip();});
+    b.addEventListener('blur',()=>{if(st.vseat==null)hideVipTip();});
+    b.onclick=()=>{
+      st.vseat=p.s;
+      box.querySelectorAll('.spot').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel'); showVipTip(b,p); updateVipPill();
+    };
   });
 }
+function placeVipSpots(){placeDots('#vspots');}
+function showVipTip(el0,p){
+  const tip=$('#vtip'); if(!tip) return;
+  const x=parseFloat(el0.style.left), y=parseFloat(el0.style.top);
+  $('#vtipT1').textContent='صف '+VIPROW+' · كرسي '+seatNum(p.s);
+  $('#vtipPr').textContent=money(price());
+  tip.classList.add('on');
+  const half=tip.offsetWidth/2, h=tip.offsetHeight;
+  tip.style.left=Math.min(Math.max(x,half+8),window.innerWidth-half-8)+'px';
+  tip.style.top=Math.max(6,y-h-2)+'px';
+}
+function hideVipTip(){const t=$('#vtip'); if(t)t.classList.remove('on');}
+function updateVipPill(){
+  const v=$('#vpillVal'), pill=$('#vpill'); if(!v) return;
+  const on=st.vseat!=null;
+  v.textContent = on ? 'صف '+VIPROW+' · كرسي '+seatNum(st.vseat) : 'اختر كرسي';
+  if(pill){ pill.classList.toggle('armed',on); pill.setAttribute('role','button'); pill.tabIndex=0; }
+}
+/* object-fit:cover in plate pixels: the same maths the browser uses, so a dot never drifts
+   off its seat when the window aspect changes */
+function coverRect(){
+  const img=$('#photo'); if(!img||!img.naturalWidth) return null;
+  const r=img.getBoundingClientRect();
+  const sc=Math.max(r.width/img.naturalWidth, r.height/img.naturalHeight);
+  const dw=img.naturalWidth*sc, dh=img.naturalHeight*sc;
+  /* the page is RTL and a plate rule anchors the crop, so read the position instead of assuming 50% */
+  const cs=getComputedStyle(img);
+  const tok=(t,d)=>{ if(!t) return d; if(t==='left'||t==='top') return 0; if(t==='right'||t==='bottom') return 100;
+                     if(t==='center') return 50; const v=parseFloat(t); return isNaN(v)?d:v; };
+  const pr=(cs.objectPosition||'50% 50%').trim().split(/\s+/);
+  const px=tok(pr[0],50)/100, py=tok(pr[1],50)/100;
+  return {ox:r.left+(r.width-dw)*px, oy:r.top+(r.height-dh)*py, dw, dh};
+}
+function fitSpots(){ /* kept for the resize path: placement is now absolute */ }
+function placeDots(sel){
+  const c=coverRect(); if(!c) return;
+  const wide=matchMedia('(min-width:860px)').matches;
+  document.querySelectorAll(sel+' .spot').forEach(el0=>{
+    const x=+(wide?el0.dataset.xd:el0.dataset.xm), y=+(wide?el0.dataset.yd:el0.dataset.ym);
+    el0.style.left=(c.ox+c.dw*x/100)+'px';
+    el0.style.top=(c.oy+c.dh*y/100)+'px';
+  });
+}
+function placeSpots(){placeDots('#spots');}
 function showTip(el0,p){
-  const tip=$('#tip'), box=$('#spots'); if(!tip||!box) return;
-  const x=box.offsetLeft+box.offsetWidth*parseFloat(el0.style.left)/100;
-  const y=box.offsetTop+box.offsetHeight*parseFloat(el0.style.top)/100;
+  const tip=$('#tip'); if(!tip) return;
+  const x=parseFloat(el0.style.left), y=parseFloat(el0.style.top);
   $('#tipT1').textContent='صف '+ar(p.r)+' · مقعد '+seatNum(p.s);
   $('#tipPr').textContent=money(price());
   tip.classList.add('on');
@@ -971,18 +1047,20 @@ function warmNext(s){
   const img=document.getElementById('photo');
   if(img&&!img.complete) img.addEventListener('load',idle,{once:true}); else idle();
 }
-window.addEventListener('resize',()=>{if(st.scr==='seat'){placeSpots();fitSpots();}});
+window.addEventListener('resize',()=>{if(st.scr==='seat'){placeSpots();fitSpots('#spots');}if(st.scr==='vip'){placeVipSpots();fitSpots('#vspots');}});
 function render(){
   if(st.scr==='stands')renderStands();
-  if(st.scr==='seat'){$('#sht').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';updatePill();}
-  if(st.scr==='vip'){st.vip=true; const e=$('#vipPrice'); if(e) e.textContent='';}
+  if(st.scr==='seat'){$('#sht').textContent=standName();updatePill();}
+  if(st.scr==='vip'){st.vip=true;updateVipPill();}
   if(st.scr==='checkout')renderReview();
   if(st.scr==='done')renderDone();
   renderTicket();
   renderNav();
 }
-function reset(){st.stand=null;st.block=null;st.vip=false;nav('stands');}
-$('#photo').addEventListener('load',()=>{if(st.scr==='seat'){placeSpots();fitSpots();}});
+$('#seatpill').addEventListener('click',()=>{if(st.scr==='seat'&&st.picked)confirmSeat();});
+$('#vpill').addEventListener('click',()=>{if(st.scr==='vip'&&st.vseat!=null)nav('checkout');});
+function reset(){st.stand=null;st.block=null;st.vip=false;st.vseat=null;nav('stands');}
+$('#photo').addEventListener('load',()=>{if(st.scr==='seat'){placeSpots();fitSpots('#spots');}if(st.scr==='vip'){placeVipSpots();fitSpots('#vspots');}});
 // deep link for rendering: ?s=seat&stand=N&block=102&vip=1
 (function(){const q=new URLSearchParams(location.search);
  const S=q.get('s'),sd=q.get('stand'),b=q.get('block'),v=q.get('vip');
