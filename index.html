@@ -454,7 +454,18 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
   width:570px;aspect-ratio:570/256;border-radius:16px;
   transform:perspective(800px) rotateY(5.5deg) rotate(1.75deg);transform-origin:50% 50%}
 .tkt.s4{left:calc(50% + 9px);top:calc(50% - 67.5px);margin-left:-290px;margin-top:-133.5px;
-  width:580px;aspect-ratio:580/267;transform:none;border-radius:18px}
+  width:580px;aspect-ratio:580/267;transform:none;border-radius:18px;
+  background:radial-gradient(120% 90% at 6% 0%,rgba(210,226,255,.30) 0%,rgba(210,226,255,0) 58%),rgba(36,64,132,.62)}
+/* the seat card's stub is a pale blue panel with dark marks, not a dark panel with white marks */
+.tkt.s4 .tr{background:linear-gradient(160deg,rgba(128,152,206,.93) 0%,rgba(120,146,200,.95) 100%)}
+.tkt.s4 .tperf{background:linear-gradient(90deg,rgba(206,228,255,.50),rgba(240,248,255,.98),rgba(206,228,255,.50))}
+.tkt.s4:before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 1.4px,transparent 1.4px 13px)}
+.tkt.s4 .tmap rect,.tkt.s4 .tmap path,.tkt.s4 .tmap circle,.tkt.s4 .tmap line{stroke:#16305c}
+.tkt.s4 .tmap rect[fill]{fill:#2fbf74}
+.tkt.s4 .tbcode{background:repeating-linear-gradient(90deg,#16305c 0 2px,transparent 2px 4px,#16305c 4px 5px,transparent 5px 8px)}
+.tkt.s4 .tcr{color:rgba(22,48,92,.85)}
+.tkt.s4 #tcat{color:rgba(22,48,92,.9);text-shadow:none}
+.tkt.s4 .tven{color:rgba(22,48,92,.8)}
 .tkt{direction:ltr}
 .tl{direction:ltr;text-align:left}
 .tr{direction:ltr}
