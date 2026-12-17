@@ -364,11 +364,14 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
         box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)!important}
   #card{background:linear-gradient(180deg,rgba(12,20,24,.95) 0%,rgba(7,13,16,.97) 100%)!important}
 }
+.vid{opacity:0;transition:opacity .7s linear;pointer-events:none}
+.vid.on{opacity:1}
 </style>
 </head>
 <body>
 <div class="stage">
   <picture><source media="(min-width:860px)" srcset="plate_hero_wide.jpg"><img class="photo" id="photo" src="plate_phone_bowl2.jpg" alt="" decoding="async" fetchpriority="high"></picture>
+  <video class="photo vid" id="vid" muted loop playsinline preload="none" aria-hidden="true" disablePictureInPicture></video>
   <div class="haze"></div><div class="vig"></div><div class="scrim"></div><div class="grain"></div>
 
   <header class="top">
@@ -465,6 +468,50 @@ const PLATES = {
   arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
 const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'seat', vip:'vip', checkout:'check', done:'arrival' };
+/* one line per step when its loop lands:  stands:{d:'loop_stands_wide.mp4', m:'loop_stands_phone.mp4'},
+   every entry the same shape as PLATES. Empty today: the plates are the backgrounds and nothing downloads. */
+const VIDEOS = {};
+let vidStep = null;
+function videoURL(s){ const v=VIDEOS[s]; if(!v) return null; return matchMedia('(min-width:860px)').matches ? v.d : v.m; }
+function motionOK(){
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return false; }catch(e){}
+  const c=navigator.connection||{};
+  if(c.saveData) return false;
+  if(/(^|-)2g$|(^|-)3g$/.test(c.effectiveType||'')) return false;
+  return true;
+}
+function stopVideo(){
+  const v=document.getElementById('vid'); if(!v) return;
+  vidStep=null; v.classList.remove('on');
+  if(v.getAttribute('src')){ v.pause(); v.removeAttribute('src'); v.load(); }
+}
+function playVideo(s){
+  const v=document.getElementById('vid'); if(!v) return;
+  const url=videoURL(s);
+  if(!url||!motionOK()||document.hidden){ stopVideo(); return; }
+  if(vidStep===s&&v.getAttribute('src')===url) return;
+  vidStep=s; v.classList.remove('on');
+  v.poster=PLATES[PLATE_FOR[s]].m;           /* poster is the plate: the first frame is never empty */
+  v.preload='auto'; v.src=url;
+  const p=v.play&&v.play(); if(p&&p.catch) p.catch(function(){});
+}
+function queueVideo(s){
+  /* same rule as the prefetch: never race the plate the user is looking at */
+  const go=function(){ playVideo(s); };
+  const idle=function(){ (window.requestIdleCallback||function(f){return setTimeout(f,900);})(go,{timeout:3000}); };
+  const img=document.getElementById('photo');
+  if(img&&!img.complete) img.addEventListener('load',idle,{once:true}); else idle();
+}
+(function(){
+  const v=document.getElementById('vid'); if(!v) return;
+  v.addEventListener('playing',function(){ if(vidStep&&this.getAttribute('src')) this.classList.add('on'); });
+  v.addEventListener('error',function(){ vidStep=null; this.classList.remove('on'); });
+  document.addEventListener('visibilitychange',function(){
+    const el=document.getElementById('vid'); if(!el) return;
+    if(document.hidden){ el.pause(); }
+    else if(vidStep){ const p=el.play&&el.play(); if(p&&p.catch) p.catch(function(){}); }
+  });
+})();
 function setPlate(s){
   const p = PLATES[PLATE_FOR[s]] || PLATES.bowl;
   const img = document.getElementById('photo');
@@ -475,6 +522,7 @@ function setPlate(s){
 function nav(s){
   st.scr=s;
   setPlate(s);
+  queueVideo(s);
   const k={stands:1,blocks:2,seat:3,vip:4,checkout:5,done:6}[s]||1;
   const st1=$('#stept'); if(st1) st1.textContent='خطوة '+ar(k)+' / ٦';
   const pb=$('#progbar'); if(pb) pb.style.width=Math.round(k/6*100)+'%';
