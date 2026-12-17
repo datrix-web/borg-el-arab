@@ -80,7 +80,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .opt p{margin:3px 0 0;font-size:10px;color:#4c605d;line-height:1.6}
 .opt .price{margin-inline-start:auto;font-size:12px;font-weight:700;white-space:nowrap}
 
-.card{position:absolute;left:10px;right:10px;bottom:18px;z-index:5;
+.card{position:absolute;left:10px;right:10px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:5;
       background:rgba(255,255,255,.96);color:#08120f;border:1px solid rgba(255,255,255,.8);border-radius:16px;
       padding:10px 12px 10px;backdrop-filter:blur(12px);box-shadow:0 14px 36px rgba(0,0,0,.42)}
 .r{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -192,6 +192,11 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .scr .rail .seatmeta .v{color:#08120f!important}
   .scr .rail .seatgrid i{background:rgba(18,60,54,.14)!important;border-color:rgba(18,60,54,.10)!important}
   .scr .rail .seatgrid i.off{background:rgba(18,60,54,.04)!important}
+
+  html,body{background:#07120f}
+  .stage{background:#07120f}
+  .photo{min-width:100%;min-height:100%;display:block}
+  .prog{letter-spacing:0;font-size:11px}
 </style>
 </head>
 <body>
@@ -203,7 +208,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
     <div class="mark"><i></i>K34</div>
   </header>
   <div class="back" id="back">‹</div>
-  <div class="prog"><span id="stept">١ / ٥</span><b><i id="progbar"></i></b></div>
+  <div class="prog"><span id="stept">خطوة ١ من ٥</span><b><i id="progbar"></i></b></div>
 
   <section class="scr on" id="s-stands">
     <div class="rail"><h1 class="t">اختر المدرج</h1>
@@ -277,7 +282,7 @@ function nav(s){
   st.scr=s;
   setPlate(s);
   const k={stands:1,blocks:2,seat:3,vip:4,checkout:5,done:5}[s]||1;
-  const st1=$('#stept'); if(st1) st1.textContent=ar(k)+' / ٥';
+  const st1=$('#stept'); if(st1) st1.textContent='خطوة '+ar(k)+' من ٥';
   const pb=$('#progbar'); if(pb) pb.style.width=Math.round(k/5*100)+'%';
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
   $('#back').classList.toggle('on',s!=='stands');
