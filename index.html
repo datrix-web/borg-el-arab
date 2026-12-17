@@ -415,6 +415,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .tcat{font-size:8.5px;letter-spacing:.16em;color:#c3d6d2;text-align:center;line-height:1.3}
 .tbar{width:45px;height:45px;border-radius:4px;background:#fff;padding:4px;box-sizing:border-box;display:block}
 .tbar svg{width:100%;height:100%;display:block}
+.tcod{display:flex;align-items:center;gap:10px}
+.tstrip{width:26px;height:44px;border-radius:2px;opacity:.95;background:repeating-linear-gradient(180deg,#efe7cf 0 2px,transparent 2px 4px,#efe7cf 4px 5px,transparent 5px 8px)}
 .tven{font-size:7.5px;letter-spacing:.06em;color:rgba(255,255,255,.72);text-align:center;line-height:1.35}
 .tcr{font-size:7px;letter-spacing:.1em;color:rgba(240,235,215,.55)}
 .tbooked{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);
@@ -423,7 +425,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   text-shadow:0 0 18px rgba(46,230,168,.55);box-shadow:0 0 0 4px rgba(46,230,168,.10),0 10px 30px rgba(0,0,0,.45)}
 .tkt.booked .tbooked{display:block}
 .tkt.booked .tt,.tkt.booked .tey{opacity:0}
-.tktbar{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;z-index:6;display:none}
+.tktbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(50% + 152px);z-index:6;display:none}
 .tktbar.on{display:block}
 .tktbtn{height:50px;padding:0 28px;border-radius:999px;border:1px solid rgba(205,238,232,.30);
   background:rgba(6,14,17,.82);color:#fff;font:800 15px/1 inherit;cursor:pointer;
@@ -444,6 +446,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .tbar{height:16px}
   .tcr{font-size:6px}
   .tbooked{font-size:20px;padding:9px 18px;border-width:2px;border-radius:11px}
+  .tktbar{top:calc(50% + 108px)}
   .tktbtn{height:44px;font-size:14px;padding:0 22px}
 }
 
@@ -629,7 +632,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
       </g>
     </svg>
     <div class="tcat" id="tcat">VIP · ضيافة</div>
-    <div class="tbar"><svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><rect width="21" height="21" fill="#fff"/><g fill="#07120f"><rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3"/><rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3"/><rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3"/><rect x="9" y="0" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/></g></svg></div>
+    <div class="tcod"><div class="tbar"><svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><rect width="21" height="21" fill="#fff"/><g fill="#07120f"><rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3"/><rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3"/><rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3"/><rect x="9" y="0" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/></g></svg></div><div class="tstrip"></div></div>
     <div class="tven">استاد الأمم ٢٠٣٤ · المدينة الرياضية</div>
   </div>
 </div>
@@ -642,16 +645,16 @@ const ar=n=>String(n).replace(/\d/g,d=>AR[+d]);
 const money=n=>ar(n.toLocaleString('en-US'))+' جنيه';
 const seatNum=n=>ar(n);             /* Arabic-Indic; no hotspot uses seat ٥, which reads as a circle in this font */
 const SPOTS=[
- {r:11,s:6, xd:17.6,yd:52.0, xm:20.4,ym:58.0},
- {r:11,s:7, xd:27.5,yd:60.0, xm:30.3,ym:63.0},
- {r:11,s:8, xd:34.7,yd:68.0, xm:38.5,ym:69.0, sold:1},
- {r:11,s:9, xd:22.1,yd:70.0, xm:25.4,ym:74.0},
- {r:12,s:1, xd:32.9,yd:78.0, xm:35.2,ym:79.0, sold:1},
- {r:12,s:2, xd:60.8,yd:46.0, xm:79.6,ym:56.0},
- {r:12,s:3, xd:68.0,yd:55.0, xm:73.0,ym:62.0},
- {r:12,s:4, xd:78.8,yd:50.0, xm:78.7,ym:68.0},
- {r:13,s:6, xd:64.4,yd:64.0, xm:69.7,ym:72.0, sold:1},
- {r:13,s:7, xd:71.6,yd:70.0, xm:71.3,ym:79.0}
+ {r:11,s:6, xd:16.0,yd:60.0, xm:20.4,ym:58.0},
+ {r:11,s:7, xd:24.0,yd:64.5, xm:30.3,ym:63.0},
+ {r:11,s:8, xd:31.5,yd:40.0, xm:38.5,ym:69.0, sold:1},
+ {r:11,s:9, xd:20.0,yd:65.0, xm:25.4,ym:74.0},
+ {r:12,s:1, xd:28.0,yd:57.0, xm:35.2,ym:79.0, sold:1},
+ {r:12,s:2, xd:44.0,yd:63.0, xm:79.6,ym:56.0},
+ {r:12,s:3, xd:52.0,yd:58.0, xm:73.0,ym:62.0},
+ {r:12,s:4, xd:61.0,yd:64.0, xm:78.7,ym:68.0},
+ {r:13,s:6, xd:70.0,yd:44.0, xm:69.7,ym:72.0, sold:1},
+ {r:13,s:7, xd:78.0,yd:65.0, xm:71.3,ym:79.0}
 ];
 const ORDER=['stands','seat','vip','checkout','done'];
 const WARMED=new Set();
@@ -675,20 +678,20 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 const PLATES = {
   bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'},
   crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'},
-  seat:  {d:'seat_block_804_1440.jpg',  m:'seat_block_804_phone_768x1365.jpg'},
+  seat:  {d:'plate_bowl_1440.jpg', m:'plate_phone_bowl2.jpg'},
+  topdown:{d:'booked_topdown_1440x914.jpg', m:'booked_topdown_1440x914.jpg'},
   check: {d:'plate_crowd_wide.jpg', m:'plate_phone_bowl2.jpg'},
   vip:   {d:'plate_vip_wide.jpg', m:'plate_phone_vip.jpg'},
   arrival:{d:'plate_approach_wide.jpg', m:'plate_phone_bowl2.jpg'}
 };
-const PLATE_FOR = { stands:'bowl', seat:'seat', vip:'vip', checkout:'check', done:'bowl' };
+const PLATE_FOR = { stands:'bowl', seat:'seat', vip:'vip', checkout:'check', done:'topdown' };
 /* one entry per step that has a loop: src is the chain the browser tries in order, pd/pm the poster
    per width (frame 0 of the loop), phone:false keeps the phone on its plate and downloads no loop. */
 const VIDEOS = {
   stands:{src:['hero_1440x896.mp4','hero_832x518.mp4','hero_720x448.mp4'],
           phone_src:['hero_phone_552x1196.mp4'],
           pd:'hero_1440x896_poster.jpg', pm:'hero_phone_552x1196_poster.jpg', phone:true},
-  seat:  {src:['seat_loop_6s_1440.mp4','seat_loop_6s_720.mp4','seat_loop_6s_832.mp4'],
-          pd:'seat_poster_1440.jpg', pm:'phone_loop_poster_768x1365.jpg', phone:true}
+  /* the seat step now runs on the reel's bowl plate; the old crowd loop is a different scene */
 };
 let vidStep = null;
 function videoSrc(s){
