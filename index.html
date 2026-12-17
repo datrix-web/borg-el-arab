@@ -256,8 +256,8 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 /* S1: the stand is chosen on the stadium itself, a card floats on the tier under the pointer */
 .tiers{position:absolute;inset:0;z-index:3}
 .tier{position:absolute;cursor:pointer}
-.hcard{position:absolute;z-index:5;display:block;left:0;top:31.8%;width:256px;min-height:160px;
-  padding:14px 16px 13px;border-radius:0 14px 14px 0;
+.hcard{position:absolute;z-index:5;display:block;left:0;top:31.8%;width:256px;height:160px;
+  padding:15px 16px 13px;border-radius:0 14px 14px 0;
   background:rgba(6,13,16,.90);border:1px solid rgba(226,240,236,.30);
   box-shadow:0 20px 46px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
   backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1);pointer-events:none}
@@ -631,7 +631,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   <section class="scr" id="s-seat">
     <div class="spots" id="spots"></div>
     <div class="tip" id="tip"><div class="tipbox">
-      <div class="t1" id="tipT1">Row 11 · Seat 6</div>
+      <div class="t1" id="tipT1">Row 17 · Seat 17</div>
       <div class="t2"><span class="dot"></span><span>Available</span><span class="pr" id="tipPr">2,200 SAR</span></div>
     </div><div class="stem"></div></div>
     <div class="seatpill" id="seatpill">
@@ -732,7 +732,7 @@ const SPOTS=[
    Seats skip ٥ on purpose: in this font ٥ reads as a circle, and the card prints the number. */
 const VIPSPOTS=[
  {s:1,  xd:22.9, yd:62.5, xm:22.9, ym:86.0},
- {s:2,  xd:36.8, yd:61.8, xm:36.8, ym:85.0},
+ {s:5,  xd:36.8, yd:61.8, xm:36.8, ym:85.0, taken:1},
  {s:3,  xd:51.4, yd:62.5, xm:51.4, ym:86.0},
  {s:4,  xd:65.3, yd:61.8, xm:65.3, ym:85.0},
  {s:6,  xd:79.5, yd:61.1, xm:79.5, ym:84.0},
@@ -762,7 +762,7 @@ const SOLD=[104,109,111];
 /* the block is chosen on the bowl once the bowl plate carries the hotspots; until then each stand
    opens on its own default block, so the flow never asks for a block it cannot show */
 const DEFBLOCK={N:102,S:102,E:102,W:102};
-const st={stand:'W',block:102,row:11,seat:6,vip:false,picked:false,vseat:null,cat:null,scr:'stands'};
+const st={stand:'E',block:102,row:17,seat:17,vip:false,picked:false,vseat:null,cat:null,scr:'stands'};
 const $=s=>document.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -869,7 +869,15 @@ function nav(s){
   document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
   if(s==='seat'){st.picked=false;pickedSpot=null;renderSpots();placeSpots();fitSpots('#spots');updatePill();hideTip();}
   if(s==='block'){renderBlock();}
-  if(s==='vip'){st.vseat=null;st.vip=true;renderVipSpots();placeVipSpots();fitSpots('#vspots');updateVipPill();hideVipTip();}
+  if(s==='vip'){st.vip=true;renderVipSpots();placeVipSpots();fitSpots('#vspots');
+    /* the reel opens with a chair already picked: the card sits on it and the pill names it */
+    const first=VIPSPOTS.find(p=>!p.taken);
+    st.vseat=first.s;
+    const dots=$('#vspots').querySelectorAll('.spot');
+    dots.forEach(d=>d.classList.remove('sel'));
+    const idx=VIPSPOTS.indexOf(first);
+    if(dots[idx]){ dots[idx].classList.add('sel'); showVipTip(dots[idx],first); }
+    updateVipPill();}
   render();
   setTimeout(()=>warmNext(s),300);
 }
@@ -882,7 +890,7 @@ function standCard(s){
   if(!s) s=STANDS.find(x=>x.id===st.stand)||STANDS[0];
   c.dataset.id=s.id;
   $('#hcName').textContent=s.name;
-  $('#hcLeft').textContent=s.sold?'Sold out':ar(s.left)+' left';
+  $('#hcLeft').textContent=s.sold?'Sold out':s.left.toLocaleString('en-US')+' left';
   $('#hcLeft').style.color=s.sold?'#ff8a8a':'#49e39b';
   $('#hcFrom').textContent='from '+money(s.from);
   c.querySelectorAll('.sdots i').forEach((d,i)=>d.style.opacity=s.dots[i]?'1':'.18');
@@ -1082,15 +1090,17 @@ function renderSpots(){
 }
 function renderVipSpots(){
   const box=$('#vspots'); if(!box||box.dataset.built) return;
-  box.innerHTML=VIPSPOTS.map((p,i)=>`<button class="spot" data-i="${i}" data-xd="${p.xd}" data-yd="${p.yd}" data-xm="${p.xm}" data-ym="${p.ym}" aria-label="صف ${VIPROW} كرسي ${seatNum(p.s)}"></button>`).join('');
+  box.innerHTML=VIPSPOTS.map((p,i)=>`<button class="spot${p.taken?' sold':''}" data-i="${i}" data-xd="${p.xd}" data-yd="${p.yd}" data-xm="${p.xm}" data-ym="${p.ym}" aria-label="Row ${VIPROW} seat ${p.s}"></button>`).join('');
   box.dataset.built='1';
   box.querySelectorAll('.spot').forEach(b=>{
     const p=VIPSPOTS[+b.dataset.i];
+    if(p.taken){ b.tabIndex=-1; }
     b.addEventListener('mouseenter',()=>showVipTip(b,p));
     b.addEventListener('focus',()=>showVipTip(b,p));
     b.addEventListener('mouseleave',()=>{if(st.vseat==null)hideVipTip();});
     b.addEventListener('blur',()=>{if(st.vseat==null)hideVipTip();});
     b.onclick=()=>{
+      if(p.taken) return;
       st.vseat=p.s;
       box.querySelectorAll('.spot').forEach(x=>x.classList.remove('sel'));
       b.classList.add('sel'); showVipTip(b,p); updateVipPill();
@@ -1102,7 +1112,10 @@ function showVipTip(el0,p){
   const tip=$('#vtip'); if(!tip) return;
   const x=parseFloat(el0.style.left), y=parseFloat(el0.style.top);
   $('#vtipT1').textContent='Row '+VIPROW+' · Seat '+seatNum(p.s);
-  $('#vtipPr').textContent='9,500 SAR';
+  $('#vtipPr').textContent=p.taken?'':'9,500 SAR';
+  const dl=$('#vtip').querySelector('.t2 .dot'), ll=$('#vtip').querySelector('.t2 span:nth-child(2)');
+  if(dl) dl.style.background=p.taken?'#ff5f6e':'#2bffc8';
+  if(ll) ll.textContent=p.taken?'Booked':'VIP seat';
   tip.classList.add('on');
   const half=tip.offsetWidth/2, h=tip.offsetHeight;
   tip.style.left=Math.min(Math.max(x,half+8),window.innerWidth-half-8)+'px';
@@ -1183,9 +1196,8 @@ function seatAt(x,y){
   const c=coverRect(); if(!c) return null;
   const px=(x-c.ox)/c.dw, py=(y-c.oy)/c.dh;
   if(py<0.36||py>0.99||px<0.02||px>0.98) return null;
-  const row=11+Math.min(6,Math.max(0,Math.floor((py-0.36)/0.09)));
-  let seat=1+Math.floor(px*20);
-  if(seat===5) seat=6;
+  const row=15+Math.min(4,Math.max(0,Math.floor((py-0.36)/0.12)));
+  const seat=11+Math.min(12,Math.max(0,Math.floor(px*13)));
   const taken=((row*3+seat)%7===0);
   return {row, seat, taken};
 }
