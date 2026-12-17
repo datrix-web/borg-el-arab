@@ -737,7 +737,10 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 <script async src="plates.js?v=76" onload="try{setPlate(st.scr)}catch(e){}"></script>
 <script>
 /* every plate is served from plates.js as a WebP data URL: one cached file, index.html stays small */
-function plateURL(u){ if(!u) return u; const k=String(u).split("?")[0]; const D=window.PLATE_DATA; return (D&&D[k])||u; }
+const PLATE_BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+function plateURL(u){ if(!u) return u; const k=String(u).split("?")[0]; const D=window.PLATE_DATA; if(D&&D[k]) return D[k];
+  /* the plate files themselves are gone from the repo: a missing key must show nothing, not old art */
+  return /^(plate_(stands|tierband|crowd|bowl|vip_box|vip_ticket)_|booked_topdown_)/.test(k) ? PLATE_BLANK : u; }
 const AR='0123456789';
 const ar=n=>String(n);   /* the reel prints latin numerals throughout */
 const money=n=>ar(n.toLocaleString('en-US'))+' SAR';
