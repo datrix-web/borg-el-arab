@@ -972,7 +972,7 @@ window.addEventListener('resize',()=>{if(st.scr==='seat'){placeSpots();fitSpots(
 function render(){
   if(st.scr==='stands')renderStands();
   if(st.scr==='seat'){$('#sht').textContent='بلوك '+ar(st.block)+' · اختر مقعدك';updatePill();}
-  if(st.scr==='vip'){st.vip=true; const e=$('#vipPrice'); if(e) e.textContent=money(price())+' · دخول منفصل';}
+  if(st.scr==='vip'){st.vip=true; const e=$('#vipPrice'); if(e) e.textContent='';}
   if(st.scr==='checkout')renderReview();
   if(st.scr==='done')renderDone();
   renderTicket();
