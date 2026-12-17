@@ -313,9 +313,10 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 
 /* one image path per step: swap a plate by editing this map */
 const PLATES = {
-  bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'}
+  bowl:  {d:'plate_hero_wide.jpg', m:'plate_phone_bowl2.jpg'},
+  crowd: {d:'plate_crowd_wide.jpg', m:'plate_phone_crowd.jpg'}
 };
-const PLATE_FOR = { stands:'bowl', blocks:'bowl', seat:'bowl', vip:'bowl', checkout:'bowl', done:'bowl' };
+const PLATE_FOR = { stands:'bowl', blocks:'crowd', seat:'bowl', vip:'bowl', checkout:'bowl', done:'bowl' };
 function setPlate(s){
   const p = PLATES[PLATE_FOR[s]] || PLATES.bowl;
   const img = document.getElementById('photo');
