@@ -484,6 +484,19 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .navpill.on{display:block}
 .navpill .tktbtn:disabled{opacity:.45}
 
+
+/* item 3 tuning: cards sit clear of the header and the pill */
+@media (max-width:859px){
+  .rail{left:16px!important;right:auto!important;width:calc(100% - 32px)!important;
+        top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;
+        transform:none!important;max-height:50vh!important;overflow:auto!important}
+  .rail .list{max-height:none!important}
+}
+@media (min-width:860px){
+  .rail{left:auto!important;right:44px!important;width:360px!important;top:150px!important;
+        transform:none!important;max-height:calc(100vh - 300px)!important;overflow:auto!important}
+}
+
 </style>
 </head>
 <body>
