@@ -29,8 +29,9 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .step{font-size:10.5px;font-weight:800;letter-spacing:.6px;color:#08120f;background:rgba(255,255,255,.92);
       border-radius:20px;padding:4px 10px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
 .mark{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.4px;color:#eaf7f2}
-.mark i{width:18px;height:18px;border-radius:4px;display:block;
-        background:linear-gradient(135deg,#2bffc8,#0f7d68);box-shadow:0 0 12px rgba(43,255,200,.55)}
+.mark i{width:26px;height:26px;border-radius:6px;display:block;
+        background:linear-gradient(135deg,#2bffc8 0 34%,#3aa7ff 34% 67%,#ff9d3a 67% 100%);
+        box-shadow:0 0 14px rgba(43,255,200,.42)}
 
 .scr{position:absolute;inset:0;z-index:3;display:none;padding:58px 14px 250px}
 .rail{position:absolute;left:-14px;right:auto;top:50%;transform:translateY(-50%);width:calc(100% - 10px);
@@ -125,7 +126,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
   .go{height:40px;font-size:14px;flex:0 0 58%;border-radius:10px}
   .back{top:20px;right:108px;left:auto;width:32px;height:32px;font-size:16px;line-height:30px}
   .top{top:20px;right:44px;left:44px}
-  .mark{font-size:14px;letter-spacing:.6px} .mark i{width:22px;height:22px;border-radius:5px}
+  .mark{font-size:16px;letter-spacing:.6px} .mark i{width:34px;height:34px;border-radius:7px}
   .tick{width:52px;height:52px;font-size:26px;line-height:50px;margin:16px 0 0}
   .pin{margin-top:14px}
 }
@@ -385,12 +386,15 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 
 /* ---- ticket card (reel 28-32s) ---- */
 .tkt{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:5;display:none;
-  width:min(560px,50vw);aspect-ratio:2.15/1;border-radius:18px;overflow:hidden;
+  width:min(605px,42vw);aspect-ratio:2.15/1;border-radius:18px;overflow:hidden;
   grid-template-columns:1.16fr 11px 1fr;
   background:rgba(9,15,17,.84);border:1px solid rgba(232,242,238,.30);
   box-shadow:0 34px 80px rgba(0,0,0,.66),0 0 140px 50px rgba(140,120,255,.10),0 0 100px 12px rgba(90,230,180,.09),inset 0 1px 0 rgba(255,255,255,.07);
   backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1)}
 .tkt.on{display:grid}
+.tkt{direction:ltr}
+.tl{direction:rtl;text-align:right}
+.tr{direction:ltr}
 .tkt:before{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(45deg,rgba(255,255,255,.055) 0 1px,transparent 1px 8px)}
 .tl{padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0;position:relative}
@@ -457,6 +461,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 .stephead .hr i{width:34px;height:1px;background:rgba(255,255,255,.55)}
 .stephead .hr b{width:6px;height:6px;background:rgba(255,255,255,.85);transform:rotate(45deg);border-radius:1px}
 @media (min-width:860px){
+  .tkt{top:57%}
   .stephead{top:52px}
   .stephead .eb{font-size:11px;gap:0}
   .stephead .eb i{width:40px}
@@ -500,6 +505,27 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
         transform:none!important;max-height:calc(100vh - 300px)!important;overflow:auto!important}
 }
 
+
+/* ---- stand cards: one compact card each, carousel starting off the left edge ---- */
+#s-stands .rail{left:0!important;right:0!important;width:100%!important;top:50%!important;
+  bottom:auto!important;transform:translateY(-50%)!important;max-height:none!important;overflow:visible!important}
+.scards{display:flex;gap:16px;overflow-x:auto;padding:4px 0 8px;margin-inline-start:-118px;
+  scrollbar-width:none;-ms-overflow-style:none}
+.scards::-webkit-scrollbar{display:none}
+.scard{flex:0 0 306px;position:relative;min-height:132px;padding:18px 18px 16px;border-radius:16px;
+  background:rgba(8,13,16,.92);border:1px solid rgba(232,242,238,.26);
+  box-shadow:0 22px 50px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter:blur(26px) saturate(1.15);-webkit-backdrop-filter:blur(26px) saturate(1.15);cursor:pointer}
+.scard.sold{cursor:default}
+.scard.sel{border-color:rgba(46,230,168,.85);box-shadow:0 22px 50px rgba(0,0,0,.6),0 0 0 2px rgba(46,230,168,.3)}
+.sname{font-size:19px;font-weight:800;color:#fff;line-height:1.2;max-width:190px}
+.schip{position:absolute;top:16px;inset-inline-end:16px;font-size:10px;font-weight:700;color:#ff7676;
+  border:1px solid rgba(255,118,118,.5);background:rgba(255,70,70,.16);border-radius:999px;padding:3px 9px}
+.sdots{position:absolute;bottom:16px;inset-inline-start:18px;display:flex;gap:7px}
+.sdots i{width:8px;height:8px;border-radius:50%;display:block}
+.sdots i:nth-child(1){background:#2bffc8} .sdots i:nth-child(2){background:#3aa7ff}
+.sdots i:nth-child(3){background:#ff9d3a} .sdots i:nth-child(4){background:#ff5f7e}
+
 </style>
 </head>
 <body>
@@ -521,7 +547,7 @@ body{font-family:Cairo,"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans
 
   <div class="navpill" id="navpill"><button class="tktbtn" id="navbtn" type="button">التالي</button></div>
   <section class="scr on" id="s-stands">
-    <div class="rail"><div class="list" id="stands"></div></div>
+    <div class="rail"><div class="scards" id="stands"></div></div>
   </section>
 
   <section class="scr" id="s-blocks">
@@ -624,7 +650,7 @@ let pickedSpot=null;
 const STANDS=[
  {id:'N',name:'المدرج الشمالي',tier:'الطابق الأول والثاني',from:1800},
  {id:'S',name:'المدرج الجنوبي',tier:'الطابق الأول',from:2400},
- {id:'E',name:'المدرج الشرقي',tier:'الطابق الأول',from:2100},
+ {id:'E',name:'المدرج الشرقي',tier:'الطابق الأول',from:2100,sold:true},
  {id:'W',name:'المدرج الغربي',tier:'الطابق الأول والثاني',from:2900}
 ];
 const SOLD=[104,109,111];
@@ -731,11 +757,12 @@ function nav(s){
 function renderStands(){
   const box=$('#stands'); box.innerHTML='';
   STANDS.forEach(s=>{
-    const r=el('div','row'+(st.stand===s.id?' sel':''));
-    r.appendChild(el('div','',`<div class="n">${s.name}</div><div class="m">${s.tier}</div>`));
-    r.appendChild(el('div','p g','من '+money(s.from)));
-    r.onclick=()=>{st.stand=s.id;st.block=null;nav('blocks');};
-    box.appendChild(r);
+    const c=el('div','scard'+(st.stand===s.id?' sel':'')+(s.sold?' sold':''));
+    c.innerHTML=`<div class="sname">${s.name}</div>`+
+      (s.sold?'<span class="schip">مكتمل</span>':'')+
+      `<div class="sdots"><i></i><i></i><i></i><i></i></div>`;
+    if(!s.sold) c.onclick=()=>{st.stand=s.id;st.block=null;nav('blocks');};
+    box.appendChild(c);
   });
 }
 function renderBlocks(){
@@ -818,11 +845,10 @@ function renderTicket(){
 function renderNav(){
   const p=$('#navpill'), b=$('#navbtn'); if(!p||!b) return;
   const cfg={
-    stands:['اختر البلوك',!!st.stand,()=>nav('blocks')],
-    blocks:['شوف المقعد',!!st.block,()=>nav('seat')],
     vip:['كمل الحجز',true,()=>nav('checkout')]
   }[st.scr];
   p.classList.toggle('on',!!cfg);
+  if(st.scr==='stands'||st.scr==='blocks'||st.scr==='vip') $('#card').style.display='none';
   if(!cfg) return;
   b.textContent=cfg[0]; b.disabled=!cfg[1]; b.onclick=cfg[2];
   $('#card').style.display='none';
