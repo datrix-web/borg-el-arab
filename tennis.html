@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Datrix Centre Court · Court 1 · Choose your seat</title>
+<link rel="icon" type="image/png" href="datrix_mark_360.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<script src="qrcode.js"></script>
+<script type="module">
+import * as THREE from './three.module.min.js';
+/* ============ Datrix ticketing core ============ */
+const CAPTURE = new URLSearchParams(location.search).has('capture');
+const $ = (s) => document.querySelector(s);
+
+const CSS = `
+:root{--ink:#eef6f5;--dim:#9db3b8;--teal:#2bffc8;--teal-d:#0f9c7d;--bg:#04070a;--card:rgba(8,14,17,.82)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body>canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
+.ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+.scrim{position:absolute;top:0;left:0;right:0;height:132px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(2,5,7,.94),rgba(2,5,7,.62) 45%,rgba(2,5,7,0))}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 30px;opacity:0;transform:translateY(-8px);transition:opacity .6s ease,transform .6s ease}
+.topbar.on{opacity:1;transform:none}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.brand .nm{font-weight:800;letter-spacing:.22em;font-size:13px}
+.brand .sb{font-size:9.5px;letter-spacing:.28em;color:var(--dim);margin-top:3px;text-transform:uppercase}
+.vname{font-size:12px;letter-spacing:.24em;color:rgba(226,240,240,.72);text-transform:uppercase}
+.steps{font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:7px 13px;background:rgba(4,8,10,.5)}
+h1.big{font-size:30px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+.panel{position:absolute;left:30px;bottom:30px;width:330px;background:var(--card);border:1px solid rgba(255,255,255,.10);
+  border-radius:16px;padding:18px 18px 16px;backdrop-filter:blur(14px);opacity:0;transform:translateY(14px);
+  transition:opacity .5s ease,transform .5s ease;pointer-events:auto;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.panel.on{opacity:1;transform:none}
+.panel .lab{font-size:9.5px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase}
+.panel .nm{font-size:19px;font-weight:700;margin-top:7px}
+.panel .sub{font-size:12px;color:var(--dim);margin-top:5px;line-height:1.5}
+.panel .row{display:flex;align-items:baseline;justify-content:space-between;margin-top:14px;
+  border-top:1px solid rgba(255,255,255,.09);padding-top:13px}
+.panel .price{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.panel .price span{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.12em;margin-left:5px}
+.btn{display:block;width:100%;margin-top:14px;padding:12px;border-radius:11px;border:0;cursor:pointer;
+  background:linear-gradient(180deg,#2bffc8,#12c79c);color:#02120e;font-weight:800;font-size:13.5px;
+  letter-spacing:.06em;font-family:inherit;text-transform:uppercase;transition:transform .18s ease,filter .18s ease}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid rgba(255,255,255,.14)}
+.sections{position:absolute;right:30px;bottom:30px;display:flex;flex-direction:column;gap:9px;
+  opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;pointer-events:auto}
+.sections.on{opacity:1;transform:none}
+.sec{display:flex;align-items:center;gap:11px;padding:11px 15px;border-radius:12px;cursor:pointer;
+  background:rgba(8,14,17,.78);border:1px solid rgba(255,255,255,.10);min-width:236px;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.sec:hover{border-color:rgba(43,255,200,.5);background:rgba(12,22,25,.9);transform:translateX(-3px)}
+.sec .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.sec .t{font-size:13px;font-weight:600;flex:1}
+.sec .p{font-size:12.5px;color:var(--teal);font-weight:700}
+.tip{position:absolute;transform:translate(14px,-34px);background:rgba(4,8,10,.92);border:1px solid rgba(255,255,255,.14);
+  border-radius:9px;padding:7px 11px;font-size:12px;font-weight:600;opacity:0;transition:opacity .15s ease;white-space:nowrap}
+.tip.on{opacity:1}
+.hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(210,228,228,.55);opacity:0;transition:opacity .5s ease}
+.hint.on{opacity:1}
+.modal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(2,5,7,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s ease}
+.modal.on{opacity:1;pointer-events:auto}
+.card{width:392px;background:linear-gradient(180deg,rgba(12,20,24,.97),rgba(6,11,14,.98));
+  border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:24px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.card h2{font-size:20px;margin:0 0 4px;font-weight:700}
+.card .cs{font-size:11.5px;color:var(--dim);letter-spacing:.16em;text-transform:uppercase}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.kv .k{color:var(--dim)}
+.kv .v{font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:13px;color:var(--dim)}
+.total b{font-size:26px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.ticket{width:392px;background:linear-gradient(160deg,#0d1a1d,#060d10);border:1px solid rgba(43,255,200,.28);
+  border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 1px rgba(43,255,200,.08) inset}
+.ticket .hd{padding:20px 24px 14px;border-bottom:1px dashed rgba(255,255,255,.16);display:flex;justify-content:space-between;align-items:flex-start}
+.ticket .bd{padding:18px 24px 22px;display:flex;gap:18px;align-items:center}
+.ticket canvas{border-radius:10px;background:#fff;padding:7px}
+.ticket .ok{font-size:10px;letter-spacing:.24em;color:var(--teal);text-transform:uppercase}
+.ticket .vn{font-size:17px;font-weight:700;margin-top:6px}
+.ticket .meta{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.6}
+.intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#04070a;z-index:20;
+  opacity:0;transition:opacity .7s ease;pointer-events:none}
+.intro.on{opacity:1}
+.intro .ic{text-align:center}
+.intro img{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))}
+.intro .nm{font-size:22px;font-weight:800;letter-spacing:.24em;margin-top:16px}
+.intro .tl{font-size:10px;letter-spacing:.34em;color:rgba(200,225,225,.65);margin-top:9px;text-transform:uppercase}
+.intro .bar{display:flex;gap:7px;justify-content:center;margin-top:18px}
+.intro .bar i{width:26px;height:6px;border-radius:2px;display:block}
+.endcard{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:15;
+  background:radial-gradient(circle at 50% 45%,rgba(6,14,16,.82),rgba(2,4,6,.96));opacity:0;transition:opacity .8s ease;pointer-events:none}
+.endcard.on{opacity:1}
+.endcard .in{text-align:center}
+.endcard img{width:76px;height:76px;object-fit:contain;opacity:.95}
+.endcard .t{font-size:26px;font-weight:800;letter-spacing:.2em;margin-top:14px}
+.endcard .u{font-size:12.5px;letter-spacing:.2em;color:var(--teal);margin-top:12px;text-transform:uppercase}
+.endcard .w{font-size:12px;color:var(--dim);margin-top:10px;letter-spacing:.04em}
+.cur{position:absolute;left:0;top:0;width:26px;height:26px;z-index:30;opacity:0;transition:opacity .25s ease;
+  will-change:transform;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+.cur.on{opacity:1}
+.ripple{position:absolute;width:34px;height:34px;border-radius:50%;border:2px solid rgba(43,255,200,.85);
+  transform:translate(-50%,-50%) scale(.25);opacity:0;z-index:29;pointer-events:none}
+.ripple.go{animation:rip .55s ease-out forwards}
+@keyframes rip{0%{opacity:.9;transform:translate(-50%,-50%) scale(.25)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+`;
+
+/* ---------- tiny helpers ---------- */
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+function mergeGeos(geos) {
+  const attrs = ['position', 'normal', 'uv'];
+  let total = 0;
+  const list = geos.map((g) => {
+    const n = g.index ? g.toNonIndexed() : g;
+    total += n.attributes.position.count;
+    return n;
+  });
+  const out = new THREE.BufferGeometry();
+  for (const a of attrs) {
+    const size = list[0].attributes[a].itemSize;
+    const arr = new Float32Array(total * size);
+    let off = 0;
+    for (const g of list) { arr.set(g.attributes[a].array, off); off += g.attributes[a].array.length; }
+    out.setAttribute(a, new THREE.BufferAttribute(arr, size));
+  }
+  return out;
+}
+function canvasTex(w, h, draw, rep) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+  return t;
+}
+const FX = [];
+function setOn(elm, on, dur = 0.45) {
+  if (!elm) return;
+  if (!CAPTURE) { elm.classList.toggle('on', on); return; }
+  const cur = parseFloat(elm.style.opacity || '0') || 0;
+  const target = on ? 1 : 0;
+  if (on) elm.classList.add('on');
+  for (let i = FX.length - 1; i >= 0; i--) if (FX[i].el === elm) FX.splice(i, 1);
+  FX.push({ el: elm, from: cur, to: target, t: 0, dur: Math.max(0.01, dur), drop: !on });
+}
+function stepFX(dt) {
+  for (let i = FX.length - 1; i >= 0; i--) {
+    const f = FX[i];
+    f.t += dt / f.dur;
+    const k = easeInOut(Math.min(1, f.t));
+    f.el.style.opacity = String(lerp(f.from, f.to, k));
+    if (f.t >= 1) { if (f.drop) f.el.classList.remove('on'); FX.splice(i, 1); }
+  }
+}
+function mulberry(seed) {
+  let a = seed >>> 0;
+  return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ---------- seat geometry ---------- */
+function seatGeometry() {
+  const parts = [];
+  const cush = new THREE.BoxGeometry(0.52, 0.13, 0.46);
+  cush.translate(0, 0.46, 0.02);
+  const back = new THREE.BoxGeometry(0.52, 0.58, 0.11);
+  back.rotateX(-0.10);
+  back.translate(0, 0.74, -0.20);
+  const base = new THREE.BoxGeometry(0.10, 0.42, 0.10);
+  base.translate(0, 0.21, -0.16);
+  parts.push(cush, back, base);
+  return mergeGeos(parts);
+}
+
+/* ================= app ================= */
+function createApp(venue) {
+  const style = el('style'); style.textContent = CSS; document.head.appendChild(style);
+  if (CAPTURE) {
+    document.documentElement.classList.add('cap');
+    const capCss = el('style');
+    capCss.textContent = `.cap *{transition:none!important;animation:none!important}
+      .cap .panel,.cap .sections,.cap .topbar,.cap .hint,.cap .tip{transform:none!important}
+      .cap .panel,.cap .sections,.cap .topbar,.cap .intro,.cap .endcard,.cap .modal,.cap .hint,.cap .tip{opacity:0}`;
+    document.head.appendChild(capCss);
+  }
+  const NOAA = new URLSearchParams(location.search).has('noaa');
+  const renderer = new THREE.WebGLRenderer({ antialias: !NOAA, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = NOAA ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = venue.exposure || 1.0;
+  document.body.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(venue.fov || 42, window.innerWidth / window.innerHeight, 0.15, 900);
+
+  const ui = el('div', 'ui');
+  ui.innerHTML = `
+    <div class="scrim"></div>
+    <div class="topbar">
+      <div class="brand"><img src="${venue.logo || 'datrix_mark_360.png'}" alt="">
+        <div><div class="nm">DATRIX</div><div class="sb">Ticketing</div></div></div>
+      <div class="vname">${venue.name}</div>
+      <div class="steps" id="steps">Step 1 of 3</div>
+    </div>
+    <div class="sections" id="sections"></div>
+    <div class="panel" id="panel">
+      <div class="lab" id="p-lab">Selected</div>
+      <div class="nm" id="p-nm"></div>
+      <div class="sub" id="p-sub"></div>
+      <div class="row"><div><div class="lab">Price</div></div><div class="price" id="p-price"></div></div>
+      <button class="btn" id="p-btn"></button>
+    </div>
+    <div class="hint" id="hint"></div>
+    <div class="tip" id="tip"></div>
+    <div class="modal" id="modal"></div>
+    <div class="intro" id="intro"><div class="ic"><img src="${venue.logo || 'datrix_mark_360.png'}" alt="">
+      <div class="nm">DATRIX</div><div class="tl">${venue.tagline || 'Ticketing for any venue'}</div>
+      <div class="bar"><i style="background:#2bffc8"></i><i style="background:#3aa7ff"></i><i style="background:#ff9d3a"></i></div>
+      </div></div>
+    <div class="endcard" id="endcard"><div class="in"><img src="${venue.logo || 'datrix_mark_360.png'}" alt="">
+      <div class="t">DATRIX</div><div class="u">datrix-web.github.io</div>
+      <div class="w">Ticketing sites for any venue</div></div></div>
+    <div class="ripple" id="ripple"></div>
+  `;
+  document.body.appendChild(ui);
+  const cur = el('div', 'cur');
+  cur.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.3 L11.4 14 L18 13.6 Z"
+      fill="#ffffff" stroke="#0a0f12" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+  document.body.appendChild(cur);
+
+  /* ---------- world ---------- */
+  const ctx = { THREE, scene, camera, renderer, venue, canvasTex, mergeGeos, el, lerp, easeInOut, CAPTURE, rand: mulberry(venue.seed || 7) };
+  const world = venue.build(ctx);
+  const sections = world.sections;
+  const geo = seatGeometry();
+
+  // instanced seats
+  const allMeshes = [];
+  for (const s of sections) {
+    const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+    const im = new THREE.InstancedMesh(geo, mat, s.seats.length);
+    im.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+    const m4 = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const up = new THREE.Vector3(0, 1, 0);
+    s.seats.forEach((seat, i) => {
+      q.setFromAxisAngle(up, seat.rot);
+      m4.compose(new THREE.Vector3(seat.p[0], seat.p[1], seat.p[2]), q, new THREE.Vector3(1, 1, 1));
+      im.setMatrixAt(i, m4);
+      const col = new THREE.Color(s.color);
+      if (seat.sold) col.multiplyScalar(0.28);
+      im.setColorAt(i, col);
+    });
+    im.instanceMatrix.needsUpdate = true;
+    im.userData.section = s;
+    scene.add(im);
+    s.mesh = im;
+    allMeshes.push(im);
+  }
+
+  /* ---------- camera rig ---------- */
+  const V = (v) => (v && v.isVector3) ? v.clone() : new THREE.Vector3().fromArray(v);
+  world.cams.map = { pos: V(world.cams.map.pos), tgt: V(world.cams.map.tgt) };
+  const cam = { pos: V(world.cams.map.pos), tgt: V(world.cams.map.tgt), fov: venue.fov || 42 };
+  const tween = { on: false, t: 0, dur: 1, from: null, to: null, fromFov: 0, toFov: 0 };
+  function setCamPose(pos, tgt, dur = 1.1, fov) {
+    tween.on = true; tween.t = 0; tween.dur = dur;
+    tween.from = { pos: cam.pos.clone(), tgt: cam.tgt.clone() };
+    tween.to = { pos: V(pos), tgt: V(tgt) };
+    tween.fromFov = cam.fov;
+    tween.toFov = fov == null ? cam.fov : fov;
+  }
+  function applyCam() {
+    camera.position.copy(cam.pos);
+    camera.lookAt(cam.tgt);
+    if (Math.abs(camera.fov - cam.fov) > 0.01) { camera.fov = cam.fov; camera.updateProjectionMatrix(); }
+  }
+
+  /* ---------- UI refs ---------- */
+  const topbar = $('.topbar'), panel = $('#panel'), secList = $('#sections'),
+    hint = $('#hint'), tip = $('#tip'), modal = $('#modal'), intro = $('#intro'),
+    endcard = $('#endcard'), ripple = $('#ripple'), steps = $('#steps');
+  const pLab = $('#p-lab'), pNm = $('#p-nm'), pSub = $('#p-sub'), pPrice = $('#p-price'), pBtn = $('#p-btn');
+
+  let state = 'intro';
+  let activeSection = null, activeSeat = null;
+  let drift = 0, driftAmp = 1;
+  let mouse = { x: 0, y: 0 };
+  const clock = { t: 0 };
+
+  /* section list */
+  sections.forEach((s, i) => {
+    const b = el('div', 'sec', `<span class="dot" style="background:#${new THREE.Color(s.color).getHexString()}"></span>
+      <span class="t">${s.name}</span><span class="p">$${s.price}</span>`);
+    b.dataset.i = i;
+    b.addEventListener('click', () => goSection(i));
+    secList.appendChild(b);
+  });
+
+  function showSections(on) { setOn(secList, on, 0.4); }
+  function setSteps(txt) { steps.textContent = txt; }
+
+  function hero() {
+    state = 'hero';
+    setCamPose(world.cams.map.pos, world.cams.map.tgt, 1.4);
+    showSections(true);
+    setOn(panel, false);
+    hint.textContent = venue.hint || 'Choose a section';
+    setOn(hint, true);
+    setSteps('Step 1 of 3');
+  }
+
+  function goSection(i) {
+    const s = sections[i];
+    activeSection = s;
+    state = 'section';
+    showSections(false);
+    const cp = s.cam || { pos: world.cams.section.pos, tgt: s.anchor };
+    setCamPose(cp.pos, cp.tgt, 1.15);
+    pLab.textContent = 'Section';
+    pNm.textContent = s.name;
+    pSub.textContent = venue.sectionSub ? venue.sectionSub(s) : `${s.seats.length} seats · choose your exact seat`;
+    pPrice.innerHTML = `$${s.price}<span>USD</span>`;
+    pBtn.textContent = 'Pick a seat';
+    pBtn.style.display = 'none';
+    setOn(panel, true);
+    hint.textContent = 'Click a seat to see the view';
+    setOn(hint, true);
+    setSteps('Step 2 of 3');
+  }
+
+  function goSeat(seat) {
+    activeSeat = seat;
+    state = 'seat';
+    const pov = { pos: V(seat.pov.pos), tgt: V(seat.pov.tgt), fov: seat.pov.fov || 58 };
+    activeSeat._pov = pov;
+    setCamPose(pov.pos, pov.tgt, 1.35, pov.fov);
+    pLab.textContent = 'Your seat';
+    pNm.textContent = `Row ${seat.row} · Seat ${seat.num}`;
+    pSub.textContent = venue.seatSub ? venue.seatSub(seat) : 'This is the view from your seat';
+    pPrice.innerHTML = `$${activeSection.price}<span>USD</span>`;
+    pBtn.textContent = 'Continue';
+    pBtn.style.display = 'block';
+    setOn(panel, true);
+    setOn(hint, false);
+    setSteps('Step 3 of 3');
+  }
+
+  function review() {
+    state = 'review';
+    modal.innerHTML = `<div class="card">
+      <div class="cs">${venue.name}</div>
+      <h2>Review your booking</h2>
+      <div style="margin-top:14px">
+        <div class="kv"><span class="k">Section</span><span class="v">${activeSection.name}</span></div>
+        <div class="kv"><span class="k">Seat</span><span class="v">Row ${activeSeat.row} · Seat ${activeSeat.num}</span></div>
+        <div class="kv"><span class="k">Tickets</span><span class="v">1</span></div>
+        <div class="kv"><span class="k">Booking fee</span><span class="v">$2</span></div>
+      </div>
+      <div class="total"><span>Total</span><b>$${activeSection.price + 2}</b></div>
+      <button class="btn" id="confirm">Confirm &amp; pay</button>
+      <button class="btn ghost" id="back">Back to seat</button>
+    </div>`;
+    setOn(modal, true, 0.4);
+    $('#confirm').addEventListener('click', ticket);
+    $('#back').addEventListener('click', () => { setOn(modal, false); state = 'seat'; });
+  }
+
+  function qrInto(canvas, text) {
+    const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+    const n = qr.getModuleCount();
+    const size = 132, cell = size / n;
+    canvas.width = size; canvas.height = size;
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, size, size);
+    g.fillStyle = '#04120f';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect(c * cell, r * cell, cell + 0.5, cell + 0.5);
+  }
+
+  function ticket() {
+    state = 'ticket';
+    const code = `DTX-${venue.code}-${activeSeat.row}${activeSeat.num}-${Math.abs(hash(venue.code + activeSeat.num + activeSeat.row)) % 900000 + 100000}`;
+    modal.innerHTML = `<div class="ticket">
+      <div class="hd"><div><div class="ok">✓ Confirmed</div><div class="vn">${venue.name}</div>
+        <div class="meta">${venue.when || ''}</div></div>
+        <div style="text-align:right"><div class="cs" style="font-size:9px">Total</div>
+        <div style="font-size:20px;font-weight:800">$${activeSection.price + 2}</div></div></div>
+      <div class="bd"><canvas id="qr"></canvas>
+        <div><div class="meta"><b style="color:#eef6f5">${activeSection.name}</b><br>
+          Row ${activeSeat.row} · Seat ${activeSeat.num}<br>
+          <span style="font-size:11px;color:#7d9498">${code}</span></div></div></div>
+    </div>`;
+    qrInto($('#qr'), code);
+  }
+  function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+
+  /* ---------- picking ---------- */
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  let hoverSeat = null, hoverSectionIdx = -1;
+  function pick(cx, cy) {
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.x = ((cx - r.left) / r.width) * 2 - 1;
+    ndc.y = -((cy - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects(allMeshes, false);
+    if (!hits.length) return null;
+    const h = hits[0];
+    const s = h.object.userData.section;
+    const seat = s.seats[h.instanceId];
+    return { section: s, seat, id: h.instanceId, obj: h.object };
+  }
+  function setHoverSeat(hit) {
+    if (hoverSeat && hoverSeat.obj) {
+      const s = hoverSeat.section;
+      const col = new THREE.Color(s.color);
+      if (s.seats[hoverSeat.id].sold) col.multiplyScalar(0.28);
+      hoverSeat.obj.setColorAt(hoverSeat.id, col);
+      hoverSeat.obj.instanceColor.needsUpdate = true;
+    }
+    hoverSeat = hit;
+    if (hit) {
+      hit.obj.setColorAt(hit.id, new THREE.Color(0xffffff));
+      hit.obj.instanceColor.needsUpdate = true;
+    }
+  }
+  if (!CAPTURE) {
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      if (state !== 'section') { setHoverSeat(null); setOn(tip, false); return; }
+      const hit = pick(e.clientX, e.clientY);
+      if (hit && !hit.seat.sold) {
+        setHoverSeat(hit);
+        tip.innerHTML = `Row ${hit.seat.row} · Seat ${hit.seat.num} <span style="color:#2bffc8">$${hit.section.price}</span>`;
+        tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px';
+        setOn(tip, true, 0.15);
+      } else { setHoverSeat(null); setOn(tip, false, 0.15); }
+    });
+    renderer.domElement.addEventListener('click', (e) => {
+      if (state === 'section') {
+        const hit = pick(e.clientX, e.clientY);
+        if (hit && !hit.seat.sold) { setHoverSeat(null); setOn(tip, false, 0.15); goSeat(hit.seat); }
+      }
+    });
+    pBtn.addEventListener('click', () => { if (state === 'seat') review(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { modal.classList.remove('on'); hero(); } });
+  }
+
+  /* ---------- simulation step ---------- */
+  function step(dt) {
+    clock.t += dt;
+    if (tween.on) {
+      tween.t += dt / tween.dur;
+      const k = easeInOut(Math.min(1, tween.t));
+      cam.pos.lerpVectors(tween.from.pos, tween.to.pos, k);
+      cam.tgt.lerpVectors(tween.from.tgt, tween.to.tgt, k);
+      cam.fov = lerp(tween.fromFov, tween.toFov, k);
+      if (tween.t >= 1) tween.on = false;
+    }
+    if (state === 'hero') {
+      drift += dt * 0.12;
+      const b = world.cams.map;
+      const a = Math.sin(drift) * 0.9 * driftAmp;
+      cam.pos.set(b.pos.x + a, b.pos.y + Math.sin(drift * 0.7) * 0.35, b.pos.z + Math.cos(drift) * 0.9);
+      cam.tgt.copy(b.tgt);
+    }
+    if (state === 'seat' && activeSeat) {
+      drift += dt * 0.5;
+      const p = activeSeat._pov.pos, t = activeSeat._pov.tgt;
+      cam.pos.set(p.x + Math.sin(drift) * 0.035, p.y + Math.sin(drift * 0.8) * 0.012, p.z + Math.cos(drift) * 0.03);
+      cam.tgt.copy(t);
+    }
+    applyCam();
+    if (world.update) world.update(clock.t, dt, state);
+    if (!window.__noRender) renderer.render(scene, camera);
+  }
+
+  /* ---------- capture ---------- */
+  const script = [];
+  let scriptIdx = 0, curPos = { x: 0, y: 0 }, curTween = null, curVisible = false;
+  const api = {
+    get t() { return clock.t; },
+    at(t, fn) { script.push({ t, fn }); },
+    cursorTo(x, y, dur = 1.0) {
+      curTween = { from: { ...curPos }, to: { x, y }, t: 0, dur };
+      cur.classList.add('on'); curVisible = true;
+    },
+    cursorHide() { cur.classList.remove('on'); curVisible = false; },
+    click() {
+      ripple.style.left = curPos.x + 'px'; ripple.style.top = curPos.y + 'px';
+      ripple.classList.remove('go'); void ripple.offsetWidth; ripple.classList.add('go');
+    },
+    introOn(on) { setOn(intro, on, 0.6); },
+    endcardOn(on) { setOn(endcard, on, 0.7); },
+    topbarOn(on) { setOn(topbar, on, 0.5); },
+    hero, goSection, goSeat, review, ticket,
+    showSections, setSteps,
+    panelOn(on) { setOn(panel, on); },
+    hint(text) { if (text) { hint.textContent = text; setOn(hint, true); } else setOn(hint, false); },
+    tipAt(x, y, html) { tip.innerHTML = html; tip.style.left = x + 'px'; tip.style.top = y + 'px'; setOn(tip, true, 0.15); },
+    tipOff() { setOn(tip, false, 0.15); },
+    rect(sel, idx = 0) {
+      const e = document.querySelectorAll(sel)[idx];
+      if (!e) return { x: 0, y: 0, w: 0, h: 0 };
+      const r = e.getBoundingClientRect();
+      return { x: r.left, y: r.top, w: r.width, h: r.height };
+    },
+    project(v) {
+      const p = new THREE.Vector3(v[0], v[1], v[2]).project(camera);
+      return { x: (p.x * 0.5 + 0.5) * window.innerWidth, y: (-p.y * 0.5 + 0.5) * window.innerHeight };
+    },
+    seatScreen(si, seatIdx) {
+      const s = sections[si], st = s.seats[seatIdx];
+      return api.project([st.p[0], st.p[1] + 0.5, st.p[2]]);
+    },
+    pickAtScreen(x, y) { return pick(x, y); },
+    hoverSeatAt(x, y) {
+      const hit = pick(x, y);
+      if (hit && !hit.seat.sold) { setHoverSeat(hit); return hit; }
+      setHoverSeat(null); return null;
+    },
+    state() { return state; },
+    info() { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, children: scene.children.length, cam: [camera.position.x, camera.position.y, camera.position.z], fov: camera.fov }; },
+    forceCam(p, t) { state = 'none'; cam.pos.set(p[0], p[1], p[2]); cam.tgt.set(t[0], t[1], t[2]); camera.position.copy(cam.pos); camera.lookAt(cam.tgt); renderer.render(scene, camera); },
+    venue, sections, world, scene, camera
+  };
+  window.__app = api;
+
+  if (CAPTURE) {
+    venue.script(api, sections);
+    script.sort((a, b) => a.t - b.t);
+    window.__advance = (dt, noRender) => {
+      window.__noRender = !!noRender;
+      while (scriptIdx < script.length && script[scriptIdx].t <= clock.t + 1e-9) {
+        try { script[scriptIdx].fn(); } catch (e) { window.__log = (window.__log || []).concat('err ' + script[scriptIdx].t + ' ' + e.message); }
+        scriptIdx++;
+      }
+      stepFX(dt);
+      if (curTween) {
+        curTween.t += dt / curTween.dur;
+        const k = easeInOut(Math.min(1, curTween.t));
+        curPos.x = lerp(curTween.from.x, curTween.to.x, k);
+        curPos.y = lerp(curTween.from.y, curTween.to.y, k);
+        if (curTween.t >= 1) curTween = null;
+        cur.style.transform = `translate(${curPos.x - 4}px,${curPos.y - 2}px)`;
+      }
+      step(dt);
+      window.__noRender = false;
+    };
+    // warm start
+    intro.classList.add('on');
+    setOn(intro, true, 0.6);
+    step(0.0001);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(() => { window.__ready = true; }); }
+    else window.__ready = true;
+  } else {
+    intro.classList.add('on');
+    setTimeout(() => { intro.classList.remove('on'); topbar.classList.add('on'); }, 900);
+    hero();
+    let last = performance.now();
+    (function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      step(dt);
+      requestAnimationFrame(loop);
+    })(performance.now());
+    window.__ready = true;
+  }
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+}
+/* ================= DATRIX CENTRE COURT — Court 1 ================= */
+const VENUE = {
+  name: 'Datrix Centre Court · Court 1',
+  tagline: 'Tennis ticketing',
+  code: 'DTC',
+  when: 'Friday · 19:30 · Centre Court',
+  exposure: 1.03,
+  seed: 34,
+  fov: 45,
+  hint: 'Choose your seats',
+  sectionSub: (s) => `${s.seats.length} seats · pick your exact seat`,
+  seatSub: () => 'This is the view from your seat',
+  build(ctx) {
+    const { THREE, scene, canvasTex, mergeGeos, rand } = ctx;
+    scene.background = new THREE.Color(0x05090f);
+    scene.fog = new THREE.Fog(0x05090f, 40, 96);
+
+    const COURT_HW = 5.49;      // half width (doubles)
+    const COURT_HL = 11.89;     // half length
+    const APRON = 7.4;          // run-off beyond the lines
+    const SIDE_X = 9.6;         // first row distance from centre line
+    const END_Z = 15.6;
+
+    /* ---- outer apron / concourse ---- */
+    const concTex = canvasTex(512, 512, (g, w, h) => {
+      g.fillStyle = '#0d1620'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 4000; i++) {
+        g.fillStyle = `rgba(150,180,210,${0.02 + Math.random() * 0.05})`;
+        g.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+      }
+    }, [8, 8]);
+    const apron = new THREE.Mesh(new THREE.PlaneGeometry(110, 130),
+      new THREE.MeshLambertMaterial({ map: concTex, color: 0x121c26 }));
+    apron.rotation.x = -Math.PI / 2;
+    scene.add(apron);
+
+    /* ---- court surface with painted lines ---- */
+    const courtTex = canvasTex(512, 1024, (g, w, h) => {
+      const grd = g.createLinearGradient(0, 0, 0, h);
+      grd.addColorStop(0, '#12525c'); grd.addColorStop(0.5, '#0f4650'); grd.addColorStop(1, '#12525c');
+      g.fillStyle = grd; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9000; i++) {
+        g.fillStyle = `rgba(255,255,255,${0.012 + Math.random() * 0.02})`;
+        g.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+      }
+      const px = w / 10.97, pz = h / 23.77;
+      const X = (m) => w / 2 + m * px, Z = (m) => h / 2 + m * pz;
+      g.strokeStyle = 'rgba(238,248,250,.92)'; g.lineWidth = 4;
+      const box = (x0, z0, x1, z1) => { g.strokeRect(X(x0), Z(z0), (x1 - x0) * px, (z1 - z0) * pz); };
+      box(-COURT_HW, -COURT_HL, COURT_HW, COURT_HL);          // doubles
+      box(-4.115, -COURT_HL, 4.115, COURT_HL);                 // singles
+      g.beginPath(); g.moveTo(X(-COURT_HW), Z(-6.4)); g.lineTo(X(COURT_HW), Z(-6.4)); g.stroke();
+      g.beginPath(); g.moveTo(X(-COURT_HW), Z(6.4)); g.lineTo(X(COURT_HW), Z(6.4)); g.stroke();
+      g.beginPath(); g.moveTo(X(0), Z(-6.4)); g.lineTo(X(0), Z(6.4)); g.stroke();
+      g.lineWidth = 5;
+      g.beginPath(); g.moveTo(X(-0.15), Z(-COURT_HL)); g.lineTo(X(-0.15), Z(COURT_HL)); g.stroke();
+      g.beginPath(); g.moveTo(X(-COURT_HW - 0.6), Z(0)); g.lineTo(X(-COURT_HW), Z(0)); g.stroke();
+      g.beginPath(); g.moveTo(X(COURT_HW), Z(0)); g.lineTo(X(COURT_HW + 0.6), Z(0)); g.stroke();
+      // painted surround band
+      g.strokeStyle = 'rgba(24,90,104,.55)'; g.lineWidth = 10;
+      g.strokeRect(X(-COURT_HW - 3.4), Z(-COURT_HL - 3.4), (COURT_HW * 2 + 6.8) * px, (COURT_HL * 2 + 6.8) * pz);
+    });
+    const court = new THREE.Mesh(new THREE.PlaneGeometry(COURT_HW * 2 + 7, COURT_HL * 2 + 7),
+      new THREE.MeshLambertMaterial({ map: courtTex }));
+    court.rotation.x = -Math.PI / 2;
+    court.position.y = 0.02;
+    scene.add(court);
+
+    /* ---- net ---- */
+    const netTex = canvasTex(256, 64, (g, w, h) => {
+      g.clearRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(226,238,242,.55)'; g.lineWidth = 1;
+      for (let x = 0; x < w; x += 6) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+      for (let y = 0; y < h; y += 6) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+      g.fillStyle = 'rgba(236,244,248,.95)'; g.fillRect(0, 0, w, 6);
+    });
+    const net = new THREE.Mesh(new THREE.PlaneGeometry(COURT_HW * 2 + 1.6, 1.07),
+      new THREE.MeshBasicMaterial({ map: netTex, transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+    net.rotation.y = Math.PI / 2;
+    net.position.set(0, 0.55, 0);
+    scene.add(net);
+    const postMat = new THREE.MeshLambertMaterial({ color: 0xdfe8ec });
+    for (const sx of [-1, 1]) {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.12, 8), postMat);
+      p.position.set(sx * (COURT_HW + 0.8), 0.56, 0);
+      scene.add(p);
+    }
+    // umpire chair
+    const chair = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.2, 0.9),
+      new THREE.MeshLambertMaterial({ color: 0x16303c }));
+    chair.position.set(COURT_HW + 3.2, 1.1, 0);
+    scene.add(chair);
+
+    /* ---- low hoarding between court and stands ---- */
+    const hoardGeos = [];
+    const HX = COURT_HW + 2.7, HZ = COURT_HL + 2.7;
+    for (const sx of [-1, 1]) {
+      const g = new THREE.BoxGeometry(0.28, 1.0, HZ * 2);
+      g.translate(sx * HX, 0.5, 0); hoardGeos.push(g);
+    }
+    for (const sz of [-1, 1]) {
+      const g = new THREE.BoxGeometry(HX * 2, 1.0, 0.28);
+      g.translate(0, 0.5, sz * HZ); hoardGeos.push(g);
+    }
+    scene.add(new THREE.Mesh(mergeGeos(hoardGeos),
+      new THREE.MeshLambertMaterial({ color: 0x0e2a33 })));
+
+    /* ---- stands on all four sides ---- */
+    const RISE = 0.42, STEP = 1.06;
+    const SIDE_ROWS = 9, END_ROWS = 6;
+    const PER_SIDE = 27, PER_END = 17;
+    const DZ = 0.68, DX = 0.68;
+
+    const tierGeos = [];
+    const seats = [];   // {p:[x,y,z], rot, row, num, zone}
+
+    function sideStand(sign) {                       // sign -1 west, +1 east
+      for (let r = 0; r < SIDE_ROWS; r++) {
+        const x = sign * (SIDE_X + r * STEP);
+        const y = 0.42 + r * RISE;
+        const g = new THREE.BoxGeometry(STEP + 0.2, y, (PER_SIDE * DZ) + 1.6);
+        g.translate(x, y / 2, 0);
+        tierGeos.push(g);
+        for (let i = 0; i < PER_SIDE; i++) {
+          const z = (i - (PER_SIDE - 1) / 2) * DZ;
+          seats.push({
+            p: [x + sign * 0.18, y + 0.02, z],
+            rot: sign > 0 ? Math.PI / 2 : -Math.PI / 2,
+            row: r, num: i + 1, side: sign > 0 ? 'E' : 'W',
+          });
+        }
+      }
+    }
+    function endStand(sign) {                        // sign -1 north, +1 south
+      for (let r = 0; r < END_ROWS; r++) {
+        const z = sign * (END_Z + r * STEP);
+        const y = 0.42 + r * RISE;
+        const g = new THREE.BoxGeometry((PER_END * DX) + 1.6, y, STEP + 0.2);
+        g.translate(0, y / 2, z);
+        tierGeos.push(g);
+        for (let i = 0; i < PER_END; i++) {
+          const x = (i - (PER_END - 1) / 2) * DX;
+          seats.push({
+            p: [x, y + 0.02, z - sign * 0.18],
+            rot: sign > 0 ? 0 : Math.PI,
+            row: r, num: i + 1, side: sign > 0 ? 'S' : 'N',
+          });
+        }
+      }
+    }
+    sideStand(-1); sideStand(1); endStand(-1); endStand(1);
+
+    const standMat = new THREE.MeshLambertMaterial({ map: concTex, color: 0x2c4352 });
+    scene.add(new THREE.Mesh(mergeGeos(tierGeos), standMat));
+
+    /* stand back walls */
+    const wallMat = new THREE.MeshLambertMaterial({ color: 0x101c25 });
+    function wall(w, h, x, y, z, ry) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat);
+      m.position.set(x, y, z); m.rotation.y = ry; scene.add(m);
+    }
+    wall(62, 9, -(SIDE_X + SIDE_ROWS * STEP + 0.4), 4.5, 0, Math.PI / 2);
+    wall(62, 9, (SIDE_X + SIDE_ROWS * STEP + 0.4), 4.5, 0, -Math.PI / 2);
+    wall(46, 9, 0, 4.5, -(END_Z + END_ROWS * STEP + 0.4), 0);
+    wall(46, 9, 0, 4.5, (END_Z + END_ROWS * STEP + 0.4), Math.PI);
+
+    /* ---- floodlight pylons ---- */
+    const poleMat = new THREE.MeshLambertMaterial({ color: 0x22323d });
+    const lampMat = new THREE.MeshBasicMaterial({ color: 0xfff6e2, toneMapped: false });
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        const px = sx * (SIDE_X + SIDE_ROWS * STEP + 2.4);
+        const pz = sz * (END_Z + END_ROWS * STEP + 2.4);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 15, 8), poleMat);
+        pole.position.set(px, 7.5, pz); scene.add(pole);
+      }
+    }
+
+    /* ---- roof + light bars ---- */
+    const roof = new THREE.Mesh(new THREE.PlaneGeometry(70, 80),
+      new THREE.MeshLambertMaterial({ color: 0x0b1620 }));
+    roof.rotation.x = Math.PI / 2;
+    roof.position.set(0, 15.4, 0);
+    scene.add(roof);
+    const barGeos = [];
+    for (const sz of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        const g = new THREE.BoxGeometry(26, 0.22, 0.5);
+        g.translate(0, 14.6, sz * (4.2 + i * 4.2));
+        barGeos.push(g);
+      }
+    }
+    scene.add(new THREE.Mesh(mergeGeos(barGeos),
+      new THREE.MeshBasicMaterial({ color: 0xfff2d8, toneMapped: false })));
+
+    /* ---- lighting ---- */
+    scene.add(new THREE.HemisphereLight(0x9fc4e0, 0x101c26, 1.4));
+    scene.add(new THREE.AmbientLight(0x33495a, 1.05));
+    const courtLight = new THREE.PointLight(0xdfefff, 150, 60, 2);
+    courtLight.position.set(0, 17, 0);
+    scene.add(courtLight);
+    const sideFill = new THREE.PointLight(0x9fd8ea, 55, 45, 2);
+    sideFill.position.set(-10, 9, -8);
+    scene.add(sideFill);
+    const warmFill = new THREE.PointLight(0xffd9a8, 40, 40, 2);
+    warmFill.position.set(12, 8, 10);
+    scene.add(warmFill);
+
+    /* ---- price zones ---- */
+    const zones = [
+      { name: 'Courtside', color: 0x2fe0b8, price: 85 },
+      { name: 'Sideline', color: 0x4aa6ea, price: 55 },
+      { name: 'Baseline', color: 0xe8ab5c, price: 38 },
+    ];
+    const rowsFor = (s) => {
+      if (s === 0) return (k) => k.side !== 'N' && k.side !== 'S' && k.row <= 3;
+      if (s === 1) return (k) => k.side !== 'N' && k.side !== 'S' && k.row >= 4;
+      return (k) => k.side === 'N' || k.side === 'S';
+    };
+    const sections = zones.map((z, zi) => {
+      const keep = rowsFor(zi);
+      const list = [];
+      for (const k of seats) {
+        if (!keep(k)) continue;
+        const sold = rand() < 0.16;
+        const pos = k.p;
+        // view from the seat: eyes look across the court, net in the middle
+        const tgt = [0, 2.3, 0];
+        list.push({
+          p: pos, rot: k.rot, sold,
+          row: String.fromCharCode(65 + k.row), num: k.num,
+          pov: {
+            pos: [pos[0] + (k.rot === 0 ? 0 : k.rot > 0 && Math.abs(k.rot - Math.PI / 2) < 0.01 ? -0.35 : (Math.abs(k.rot + Math.PI / 2) < 0.01 ? 0.35 : 0)), pos[1] + 1.28, pos[2] + (k.rot === 0 ? 0.35 : (Math.abs(k.rot - Math.PI) < 0.01 ? -0.35 : 0))],
+            tgt, fov: 60,
+          },
+        });
+      }
+      // anchor + camera framing per zone
+      const a = list[Math.floor(list.length / 2)];
+      return {
+        name: z.name, color: z.color, price: z.price, seats: list, anchor: a.p,
+        cam: zi === 2
+          ? { pos: [10, 11, a.p[2] + (a.p[2] > 0 ? 12 : -12)], tgt: [0, 1, 0] }
+          : { pos: [a.p[0] + (a.p[0] < 0 ? -7 : 7), 9.5, 9], tgt: [0, 1.2, 0] },
+      };
+    });
+
+    return {
+      sections,
+      cams: {
+        map: { pos: [14.2, 9.6, 19.5], tgt: [0, 1.4, -0.8] },
+        section: { pos: [15, 10.5, 14], tgt: [0, 1.0, 0] },
+      },
+      update(t) {
+        courtLight.intensity = 145 + Math.sin(t * 1.3) * 5;
+        lampMat.color.setScalar(0.95 + Math.sin(t * 2.1) * 0.05);
+      },
+    };
+  },
+
+  script(a, sections) {
+    a.at(0.0, () => { a.introOn(true); a.topbarOn(false); });
+    a.at(1.45, () => a.introOn(false));
+    a.at(1.60, () => { a.hero(); a.topbarOn(true); });
+    a.at(3.30, () => { const b = a.rect('.sec', 1); a.cursorTo(b.x + b.w / 2, b.y + b.h / 2, 1.15); });
+    a.at(4.55, () => a.click());
+    a.at(4.70, () => a.goSection(1));
+    a.at(6.60, () => {
+      const s = sections[1];
+      const mid = Math.floor(s.seats.length * 0.5) + 2;
+      const p = a.seatScreen(1, mid);
+      a.cursorTo(p.x, p.y, 1.05);
+    });
+    a.at(7.75, () => {
+      const s = sections[1];
+      const mid = Math.floor(s.seats.length * 0.5) + 2;
+      const p = a.seatScreen(1, mid);
+      a.hoverSeatAt(p.x, p.y);
+      a.tipAt(p.x, p.y, `Row ${s.seats[mid].row} · Seat ${s.seats[mid].num} <span style="color:#2bffc8">$${s.price}</span>`);
+    });
+    a.at(8.55, () => a.click());
+    a.at(8.70, () => {
+      const s = sections[1];
+      const mid = Math.floor(s.seats.length * 0.5) + 2;
+      a.tipOff(); a.goSeat(s.seats[mid]);
+    });
+    a.at(10.60, () => { const b = a.rect('#p-btn'); a.cursorTo(b.x + b.w / 2, b.y + b.h / 2, 1.0); });
+    a.at(11.70, () => a.click());
+    a.at(11.85, () => a.review());
+    a.at(12.90, () => { const b = a.rect('#confirm'); a.cursorTo(b.x + b.w / 2, b.y + b.h / 2, 0.85); });
+    a.at(13.85, () => a.click());
+    a.at(14.00, () => { a.ticket(); a.cursorHide(); });
+    a.at(18.30, () => a.endcardOn(true));
+  },
+};
+createApp(VENUE);
+</script>
+</body>
+</html>
